@@ -1,19 +1,26 @@
-import assert from "node:assert/strict";
-import test from "node:test";
+import { expect, test } from "vitest";
 import { cube3x3x3 } from "cubing/puzzles";
-import { normalizeScrambleNotation } from "./notation.ts";
+import { executionTurns, mirrorAlg, normalizeScrambleNotation } from "./notation.ts";
+
+test("ETM preserves written moves and counts rotations and half turns once", () => {
+  expect(executionTurns("R' U2 R R U R'")).toBe(6);
+  expect(executionTurns("y' r U2 M'")).toBe(4);
+});
+
+test("mirroring reflects moves without changing half-turn notation", () => {
+  expect(mirrorAlg("R U2 R' y'", "LR")).toBe("L' U2 L y");
+});
 
 test("scramble half turns never have prime ticks", async () => {
   const input = "R2' U2' F2' D2' L2' B2' R U' F2";
   const normalized = normalizeScrambleNotation(input);
-  assert.equal(normalized, "R2 U2 F2 D2 L2 B2 R U' F2");
+  expect(normalized).toBe("R2 U2 F2 D2 L2 B2 R U' F2");
   const kpuzzle = await cube3x3x3.kpuzzle();
-  assert.deepEqual(
-    kpuzzle.defaultPattern().applyAlg(normalized).patternData,
+  expect(kpuzzle.defaultPattern().applyAlg(normalized).patternData).toEqual(
     kpuzzle.defaultPattern().applyAlg(input).patternData,
   );
 });
 
 test("scramble notation preserves separate moves and quarter-turn primes", () => {
-  assert.equal(normalizeScrambleNotation("R R' U2' U2"), "R R' U2 U2");
+  expect(normalizeScrambleNotation("R R' U2' U2")).toBe("R R' U2 U2");
 });

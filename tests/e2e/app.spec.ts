@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { cube3x3x3 } from "cubing/puzzles";
 import type { TwistyPlayer } from "cubing/twisty";
-import { whiteDownSolved } from "../src/core/cube.ts";
+import { whiteDownSolved } from "../../src/core/cube.ts";
 
 test("uses the local catalog, calculates a path, and shows a selectable final state", async ({
   page,

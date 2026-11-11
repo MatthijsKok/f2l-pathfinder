@@ -103,12 +103,14 @@ No explicit redistribution license for SpeedCube Quest's combined ranking datase
 ## Checks
 
 ```sh
-pnpm test          # Node's test runner: core search, real cube, scraper guards
+pnpm test         # Vitest: run unit tests once
 pnpm test:e2e     # Playwright against a production build: calculation, playback, random scramble, mobile layout
 pnpm check        # oxlint, oxfmt check, unit tests, typecheck, production build
 pnpm format
 ```
 
+Unit tests follow [Vitest's simple co-located layout](https://vitest.dev/guide/learn/testing-in-practice): one `*.test.ts` file beside the module it tests (`src/core/` and `scripts/`). Playwright browser tests live separately in `tests/e2e/` and are excluded from Vitest discovery. `vitest.config.ts` uses the Node environment; `pnpm build` type-checks the tests as well as the app.
+
 The tests cover dynamic state-dependent costs, U alignment, restricted sets, cycles/duplicate states, invalid costs, budget exhaustion, literal ETM, actual cubing.js replay, catalog validation, constrained-state legality, and executable scrambles. The browser test blocks SpeedCube Quest requests to verify that runtime does not depend on scraping.
 
-Stack: React, TypeScript, Vite, cubing.js, oxfmt, oxlint, and Playwright. No routing/data-fetching/state-management library is needed for this single-screen prototype.
+Stack: React, TypeScript, Vite, cubing.js, Vitest, oxfmt, oxlint, and Playwright. No routing/data-fetching/state-management library is needed for this single-screen prototype.

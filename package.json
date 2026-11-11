@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --test \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+    "test": "vitest run",
     "test:e2e": "playwright test",
     "data:refresh": "node scripts/refresh-f2l.ts",
     "format": "oxfmt .",
@@ -29,7 +29,8 @@
     "oxfmt": "0.78.0",
     "oxlint": "1.93.0",
     "typescript": "7.0.2",
-    "vite": "8.3.8"
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
   },
   "engines": {
     "node": ">=22.18.0"
