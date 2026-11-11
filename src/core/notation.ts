@@ -1,4 +1,15 @@
 import { Alg, Move } from "cubing/alg";
+import { cube3x3x3 } from "cubing/puzzles";
+
+/** Use standard 3x3 notation without cancelling or combining scramble moves. */
+export function normalizeScrambleNotation(alg: string): string {
+  return new Alg(alg)
+    .experimentalSimplify({
+      cancel: { directional: "none", puzzleSpecificModWrap: "canonical-centered" },
+      puzzleLoader: cube3x3x3,
+    })
+    .toString();
+}
 
 /** Execution turn metric: each written move, including rotations, costs one. */
 export function executionTurns(alg: string): number {

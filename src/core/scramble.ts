@@ -2,6 +2,7 @@ import { KPattern } from "cubing/kpuzzle";
 import type { KPuzzle } from "cubing/kpuzzle";
 import { experimentalSolve3x3x3IgnoringCenters } from "cubing/search";
 import { hasWhiteCross, whiteDownSolved } from "./cube.ts";
+import { normalizeScrambleNotation } from "./notation.ts";
 
 export type RandomInt = (upperExclusive: number) => number;
 
@@ -59,7 +60,7 @@ export async function crossSolvedScramble(kpuzzle: KPuzzle): Promise<string> {
   // white-down frame. Geometric moves are independent of sticker colours.
   const target = randomCrossPattern(kpuzzle);
   const solution = await experimentalSolve3x3x3IgnoringCenters(target);
-  const scramble = solution.invert().toString();
+  const scramble = normalizeScrambleNotation(solution.invert().toString());
   const reproduced = kpuzzle.defaultPattern().applyAlg(scramble);
   for (const orbit of ["CORNERS", "EDGES"]) {
     if (
