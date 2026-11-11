@@ -11,11 +11,17 @@ import type { EngineRequest, EngineResponse } from "./messages.ts";
 const catalog = catalogJson as F2LCatalog;
 const port = self as unknown as Pick<Worker, "postMessage" | "onmessage">;
 const send = (response: EngineResponse) => port.postMessage(response);
-setSearchDebug({ logPerf: false, scramblePrefetchLevel: "none" });
+setSearchDebug({
+  logPerf: false,
+  scramblePrefetchLevel: "none",
+  prioritizeEsbuildWorkaroundForWorkerInstantiation: true,
+});
 const kpuzzlePromise = cube3x3x3.kpuzzle();
 const models = new Map<boolean, ReturnType<typeof createF2LModel>>();
 
 port.onmessage = async ({ data }: MessageEvent<EngineRequest>) => {
+  if (!data || !Number.isInteger(data.id) || (data.type !== "scramble" && data.type !== "solve"))
+    return;
   try {
     const kpuzzle = await kpuzzlePromise;
     if (data.type === "scramble") {
@@ -47,6 +53,7 @@ port.onmessage = async ({ data }: MessageEvent<EngineRequest>) => {
     });
     send({ id: data.id, type: "result", result, elapsedMs: performance.now() - started });
   } catch (error) {
+    console.error(error instanceof Error ? error.stack : error);
     send({
       id: data.id,
       type: "error",

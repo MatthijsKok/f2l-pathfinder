@@ -71,13 +71,19 @@ test("already solved, no path, and budget exhaustion are distinct results", () =
     shortestPath(graph({ start: [["insert", "F2L", 1]] }), "start", { maxExpanded: 0 }).status,
     "limit",
   );
+  assert.equal(
+    shortestPath(graph({}), "start", { signal: AbortSignal.abort() }).status,
+    "cancelled",
+  );
 });
 
 test("invalid costs are rejected", () => {
-  const problem: SearchProblem<string, string> = {
-    key: (s) => s,
-    isGoal: () => false,
-    expand: (): Transition<string, string>[] => [{ state: "bad", action: "bad", cost: -1 }],
-  };
-  assert.throws(() => shortestPath(problem, "start"), /non-negative/);
+  for (const cost of [-1, NaN, Infinity]) {
+    const problem: SearchProblem<string, string> = {
+      key: (s) => s,
+      isGoal: () => false,
+      expand: (): Transition<string, string>[] => [{ state: "bad", action: "bad", cost }],
+    };
+    assert.throws(() => shortestPath(problem, "start"), /non-negative/);
+  }
 });

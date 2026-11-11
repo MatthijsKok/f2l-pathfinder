@@ -49,9 +49,10 @@ export function App() {
   }
   const included = catalog.cases.filter((entry) => advanced || entry.basic);
   const caseCount = included.length;
-  const unavailableCount = included.filter((entry) =>
-    Object.values(entry.slots).every((alg) => alg === null),
-  ).length;
+  const unavailableCount = included.reduce(
+    (count, entry) => count + Object.values(entry.slots).filter((alg) => alg === null).length,
+    0,
+  );
   const status =
     engine.error ??
     (engine.result?.status === "unreachable"
@@ -84,7 +85,10 @@ export function App() {
             <span className="badge">White down · Green front</span>
           </div>
           <p className="scramble" data-testid="scramble">
-            {engine.scramble ?? "Generating a legal random state…"}
+            {engine.scramble ??
+              (engine.busy
+                ? "Generating a legal random state…"
+                : "No scramble loaded. Choose New scramble.")}
           </p>
           <div className="controls">
             <button
@@ -106,6 +110,7 @@ export function App() {
             <label className="checkbox-label" htmlFor="advanced-cases">
               <input
                 id="advanced-cases"
+                aria-describedby="algorithm-rules"
                 type="checkbox"
                 checked={advanced}
                 disabled={!!engine.busy}
@@ -117,14 +122,14 @@ export function App() {
               Include advanced wrong-slot cases
             </label>
           </div>
-          <p className="help">
+          <p className="help" id="algorithm-rules">
             {caseCount} cases · top Pro algorithm per slot · U / U2 / U′ = 1 · algorithms =
-            displayed ETM
+            displayed ETM. The toggle changes the algorithm set, not the scramble.
           </p>
           {unavailableCount > 0 && (
             <p className="help">
-              {unavailableCount} source cases currently have no algorithms; they are not legal
-              search moves.
+              {unavailableCount} of {caseCount * 4} slot algorithms are unavailable on the source.
+              No fallbacks are added.
             </p>
           )}
           {engine.busy && (
@@ -166,15 +171,18 @@ export function App() {
               )}
               <figcaption data-testid="cube-caption">
                 <strong>
-                  {position === 0 ? "After the scramble" : `After ${moves[position - 1]}`}
+                  {engine.scramble === null
+                    ? "Waiting for a scramble"
+                    : position === 0
+                      ? "After the scramble"
+                      : `After ${moves[position - 1]}`}
                 </strong>
                 <span>
-                  {pairCount} / 4 pairs solved ·{" "}
                   {cross === null
-                    ? "During a rotation"
-                    : cross
-                      ? "White cross solved"
-                      : "Cross temporarily disturbed"}
+                    ? engine.scramble === null
+                      ? "White down · Green front"
+                      : "Orientation changes inside this algorithm"
+                    : `${pairCount} / 4 pairs solved · ${cross ? "White cross solved" : "Cross temporarily disturbed"}`}
                 </span>
               </figcaption>
             </figure>

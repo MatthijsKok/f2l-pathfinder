@@ -28,6 +28,7 @@ test("snapshot algorithms match their source cases, costs, mirrors and all yaw f
   for (const yaw of ["", "y", "y2", "y'"]) {
     assert.ok(model.problem.isGoal(model.stateFromPattern(base.applyAlg(yaw))));
   }
+  assert.throws(() => model.stateFromPattern(base.applyAlg("R")), /cross/);
 });
 
 test("real-cube paths replay correctly and carry a source ETM cost", () => {

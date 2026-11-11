@@ -39,6 +39,7 @@ A preset is validated; it must leave the white cross solved. **New scramble** al
 - **`src/core/cube.ts`** — cubing.js adapter that compiles an arbitrary supplied `F2LCase[]` into transformations and corner/edge preconditions. Matching is repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames before being used.
 - **`src/core/scramble.ts`** — generates a legal random cubie state with the D-cross fixed, respecting corner twist, edge flip, and permutation parity. cubing.js solves it; the inverse is the scramble. The resulting scramble is verified before display.
 - **`src/engine/cube.worker.ts`** — runs generation and search off the UI thread. Cancellation terminates the worker.
+- **`scripts/cubing-worker-plugin.ts`** — binds cubing.js's worker URL through Vite's `?worker&url`. This avoids the library's `import.meta.url` fallback pointing back to the enclosing application-worker bundle in production. No dependency files are copied or modified.
 
 The cube search state tracks the eight F2L pieces plus yaw. Last-layer differences are safely merged: they affect neither case matching, future F2L transitions, costs, nor the goal. Yaw is retained because front/back algorithm choices can differ. Centre sticker orientation is ignored for a normal, non-picture cube.
 
@@ -55,7 +56,7 @@ Only the cube adapter knows case geometry. The generic search engine can also be
 
 ## Stable algorithm snapshot
 
-**`src/data/f2l.json`** is the committed runtime source. The app never scrapes SpeedCube Quest at startup or during a solve.
+**`src/data/f2l.json`** is the local runtime source. The app never scrapes SpeedCube Quest at startup or during a solve.
 
 The snapshot stores case codes, canonical setups, basic/advanced flags, per-case source dates, and the first **rendered Pro usage row** for FR and BR, with each algorithm's literal moves, displayed ETM, AUF, usage count, and source link. The source's default reduction folding is retained. FL/BL are mirrored from FR/BR because the default ranking pools mirror-slot usage.
 
@@ -103,7 +104,7 @@ No explicit redistribution license for SpeedCube Quest's combined ranking datase
 
 ```sh
 pnpm test          # Node's test runner: core search, real cube, scraper guards
-pnpm test:e2e     # Playwright: local catalog, calculation, playback, random scramble, mobile layout
+pnpm test:e2e     # Playwright against a production build: calculation, playback, random scramble, mobile layout
 pnpm check        # oxlint, oxfmt check, unit tests, typecheck, production build
 pnpm format
 ```

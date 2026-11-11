@@ -18,10 +18,29 @@ test("uses the local catalog, calculates a path, and shows a selectable final st
   await expect(move).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("cube-caption")).toContainText("After R");
   await expect(page.locator("twisty-player")).toHaveCount(1);
+  // TwistyPlayer uses closed shadow DOM; inspect its public canvas API.
+  await expect
+    .poll(() =>
+      page
+        .locator("twisty-player")
+        .evaluate(async (element) =>
+          Math.max(
+            0,
+            ...[...(await (element as TwistyPlayer).experimentalCurrentCanvases())].map(
+              (canvas) => canvas.height,
+            ),
+          ),
+        ),
+    )
+    .toBeGreaterThan(100);
   const base = whiteDownSolved(await cube3x3x3.kpuzzle());
-  const renderedPattern = () => page.locator("twisty-player").evaluate(async (element) =>
-    (await (element as TwistyPlayer).experimentalModel.currentPattern.get()).patternData,
-  );
+  const renderedPattern = () =>
+    page
+      .locator("twisty-player")
+      .evaluate(
+        async (element) =>
+          (await (element as TwistyPlayer).experimentalModel.currentPattern.get()).patternData,
+      );
   await expect.poll(renderedPattern).toEqual(base.applyAlg("R U' R' R").patternData);
   await page.getByRole("button", { name: "Final state", exact: true }).click();
   await expect(page.getByTestId("cube-caption")).toContainText("4 / 4 pairs solved");

@@ -36,6 +36,9 @@ export function useEngine() {
         }
       };
       worker.onerror = (event) => {
+        if (workerRef.current !== worker) return;
+        worker.terminate();
+        workerRef.current = null;
         setBusy(null);
         setError(event.message || "The cube worker could not start");
       };

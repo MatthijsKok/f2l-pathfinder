@@ -219,7 +219,8 @@ progress {
   place-items: center;
 }
 .cube-host twisty-player {
-  display: block;
+  /* Preserve its native grid: the size-contained shadow wrapper must stretch. */
+  display: grid;
   inline-size: 100%;
   block-size: 100%;
 }
