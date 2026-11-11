@@ -1,0 +1,5896 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "2026-11-11T20:44:25.017Z",
+  "algDataDate": "2026-08-29",
+  "sourceDataDates": [
+    "2026-07-18",
+    "2026-07-24",
+    "2026-07-26",
+    "2026-08-07",
+    "2026-08-10",
+    "2026-08-11",
+    "2026-08-16",
+    "2026-08-29"
+  ],
+  "source": "https://speedcube.quest/algorithms/3x3/f2l",
+  "ranking": "First rendered Pro usage row; mirror slots pooled, front/back separate; default reductions enabled",
+  "metric": "Displayed ETM, excluding separate AUF; U, U2, U' each cost 1 separately",
+  "cases": [
+    {
+      "code": "Ca",
+      "name": "corner oriented on top, edge oriented on top (edge opposite z-face)",
+      "basic": true,
+      "setup": "R U R' U' R U2' R' U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U2 R' U R U' R'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 1068,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ca"
+        },
+        "FL": {
+          "alg": "L' U2 L U' L' U L",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 1068,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ca?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U2 R U' R' U R",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 603,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ca?slot=br"
+        },
+        "BL": {
+          "alg": "L U2 L' U L U' L'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 603,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ca?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cb",
+      "name": "corner oriented on top, edge oriented on top (edge adjacent x-face)",
+      "basic": true,
+      "setup": "R U' R' U R U2' R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U2 R' U' R U R'",
+          "auf": "",
+          "etm": 7,
+          "proUses": 939,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cb"
+        },
+        "FL": {
+          "alg": "L' U2 L U L' U' L",
+          "auf": "",
+          "etm": 7,
+          "proUses": 939,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U2 R U R' U' R",
+          "auf": "",
+          "etm": 7,
+          "proUses": 698,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cb?slot=br"
+        },
+        "BL": {
+          "alg": "L U2 L' U' L U L'",
+          "auf": "",
+          "etm": 7,
+          "proUses": 698,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cc",
+      "name": "corner oriented on top, edge oriented on top (edge adjacent z-face)",
+      "basic": true,
+      "setup": "R U' R' U R U' R' U2' R U' R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U' R U' R' U R U' R'",
+          "auf": "U",
+          "etm": 11,
+          "proUses": 440,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cc"
+        },
+        "FL": {
+          "alg": "L' U L U L' U L U' L' U L",
+          "auf": "U'",
+          "etm": 11,
+          "proUses": 440,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cc?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U R U R' U R U' R' U R",
+          "auf": "U'",
+          "etm": 11,
+          "proUses": 107,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cc?slot=br"
+        },
+        "BL": {
+          "alg": "L U' L' U' L U' L' U L U' L'",
+          "auf": "U",
+          "etm": 11,
+          "proUses": 107,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cc?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cd",
+      "name": "corner oriented on top, edge oriented on top (edge opposite x-face)",
+      "basic": true,
+      "setup": "R U' R' U2' R U R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U R' U R U' R'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 1068,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cd"
+        },
+        "FL": {
+          "alg": "L' U' L U' L' U L",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 1068,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cd?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U' R U' R' U R",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 746,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cd?slot=br"
+        },
+        "BL": {
+          "alg": "L U L' U L U' L'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 746,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cd?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ce",
+      "name": "corner oriented on top, edge misoriented on top (edge opposite x-face)",
+      "basic": true,
+      "setup": "R U R' F R' F' R2' U R' U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U2 L U' L' U L",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 510,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ce"
+        },
+        "FL": {
+          "alg": "y' R U2 R' U R U' R'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 510,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ce?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U2 L' U L U' L'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 326,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ce?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U2 R U' R' U R",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 326,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ce?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cf",
+      "name": "corner oriented on top, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "U' F' R' F R U F L2' U2' F' U2' F U2' B' U2' B L2'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' B L B' L' U' L",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 71,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cf"
+        },
+        "FL": {
+          "alg": "y' R B' R' B R U R'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 71,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L F' L' F L U L'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 30,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cf?slot=br"
+        },
+        "BL": {
+          "alg": "y R' F R F' R' U' R",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 30,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ch",
+      "name": "corner oriented on top, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "U' F' R' F R U' D2' L2' F U2' F' L2' U2' B' L2' B D2' F",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' y U' L' U L",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 34,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ch"
+        },
+        "FL": {
+          "alg": "R' U R y' U R U' R'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 34,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ch?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L y' U L U' L'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 80,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ch?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' y U' R' U R",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 80,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ch?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ci",
+      "name": "corner oriented on top, edge misoriented on top (edge adjacent z-face)",
+      "basic": true,
+      "setup": "R U R' U' R U R' F R' F' R",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U2 L U L' U' L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 428,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ci"
+        },
+        "FL": {
+          "alg": "y' R U2 R' U' R U R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 428,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ci?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U2 L' U' L U L'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 318,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ci?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U2 R U R' U' R",
+          "auf": "",
+          "etm": 8,
+          "proUses": 318,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ci?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cj",
+      "name": "corner oriented on top, edge oriented in slot",
+      "basic": true,
+      "setup": "R U' R' U R U' R' U R U' R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U R U' R' U R U' R'",
+          "auf": "U",
+          "etm": 11,
+          "proUses": 243,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cj"
+        },
+        "FL": {
+          "alg": "L' U L U' L' U L U' L' U L",
+          "auf": "U'",
+          "etm": 11,
+          "proUses": 243,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U' R U R' U' R U R' U' R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 75,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cj?slot=br"
+        },
+        "BL": {
+          "alg": "L U L' U' L U L' U' L U L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 75,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cl",
+      "name": "corner oriented on top, edge oriented in x-slot",
+      "basic": false,
+      "setup": "U' F2' U' F2' L2' U2' L2' U' F2' U2' L2' U' L R' F2' L R U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L U' L2' U L",
+          "auf": "U",
+          "etm": 6,
+          "proUses": 226,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cl"
+        },
+        "FL": {
+          "alg": "y' R' U R2 U' R'",
+          "auf": "U'",
+          "etm": 6,
+          "proUses": 226,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cl?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L2 U' L'",
+          "auf": "U'",
+          "etm": 6,
+          "proUses": 93,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cl?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R2 U R",
+          "auf": "U",
+          "etm": 6,
+          "proUses": 93,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cm",
+      "name": "corner oriented on top, edge misoriented on top (edge adjacent x-face)",
+      "basic": true,
+      "setup": "R U R' F R U R' U' F'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U L U L' U L U' L' U L",
+          "auf": "U'",
+          "etm": 12,
+          "proUses": 225,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cm"
+        },
+        "FL": {
+          "alg": "y' R U' R' U' R U' R' U R U' R'",
+          "auf": "U",
+          "etm": 12,
+          "proUses": 225,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U' L' U' L U' L' U L U' L'",
+          "auf": "U",
+          "etm": 12,
+          "proUses": 185,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cm?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U R U R' U R U' R' U R",
+          "auf": "U'",
+          "etm": 12,
+          "proUses": 185,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cn",
+      "name": "corner oriented on top, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "U' F' R' F R U' R2' B' R2' B R2' U2' D2' B' L2' B D2' F",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y R' F R2 U' R' U2 F'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 21,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cn"
+        },
+        "FL": {
+          "alg": "y' L F' L2 U L U2 F",
+          "auf": "",
+          "etm": 8,
+          "proUses": 21,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cn?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' F R F' R' U' R",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 114,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cn?slot=br"
+        },
+        "BL": {
+          "alg": "L F' L' F L U L'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 114,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cp",
+      "name": "corner oriented on top, edge misoriented in slot",
+      "basic": true,
+      "setup": "R U R' F R' F' R U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' y U L' U L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 294,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cp"
+        },
+        "FL": {
+          "alg": "L' U L y' U' R U' R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 294,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U R y' U' L U' L'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 161,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cp?slot=br"
+        },
+        "BL": {
+          "alg": "L U' L' y U R' U R",
+          "auf": "",
+          "etm": 8,
+          "proUses": 161,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cq",
+      "name": "corner oriented on top, edge misoriented on top (edge opposite z-face)",
+      "basic": true,
+      "setup": "F' L' U2' L F",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U' L U' L' U L",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 539,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cq"
+        },
+        "FL": {
+          "alg": "y' R U R' U R U' R'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 539,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cq?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U L' U L U' L'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 351,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cq?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U' R U' R' U R",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 351,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cq?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Cr",
+      "name": "corner oriented on top, edge oriented in d-slot",
+      "basic": false,
+      "setup": "U' F2' U L2' U2' F2' U F2' U2' F2' L2' U' L R' F2' L R U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y R' U' R U R' U' R U' L' U' L",
+          "auf": "U2",
+          "etm": 12,
+          "proUses": 25,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cr"
+        },
+        "FL": {
+          "alg": "y' L U L' U' L U L' U R U R'",
+          "auf": "U2",
+          "etm": 12,
+          "proUses": 25,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cr?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L U' L' U L R' U2 R",
+          "auf": "U",
+          "etm": 10,
+          "proUses": 98,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cr?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U R U' R' L U2 L'",
+          "auf": "U'",
+          "etm": 10,
+          "proUses": 98,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/cr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ct",
+      "name": "corner oriented on top, edge oriented in z-slot",
+      "basic": false,
+      "setup": "D' L2' D' B2' R2' D2' L2' U' F2' U2' L2' U' L R' F2' L R U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R' U R R U' R'",
+          "auf": "U'",
+          "etm": 6,
+          "proUses": 177,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ct"
+        },
+        "FL": {
+          "alg": "L U' L' L' U L",
+          "auf": "U",
+          "etm": 6,
+          "proUses": 177,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ct?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' R' U R",
+          "auf": "U",
+          "etm": 6,
+          "proUses": 516,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ct?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L L U' L'",
+          "auf": "U'",
+          "etm": 6,
+          "proUses": 516,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ct?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Gb",
+      "name": "corner white on side (X) in x-slot, edge oriented on top",
+      "basic": false,
+      "setup": "L' U' R U R' B2' D2' R' D2' L B2' R' U2' R U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L U R U' R'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 123,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gb"
+        },
+        "FL": {
+          "alg": "R U R' U' L' U L",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 123,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L U L' U' R' U R",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 15,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gb?slot=br"
+        },
+        "BL": {
+          "alg": "R' U' R U L U' L'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 15,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Gf",
+      "name": "corner white on side (X) in x-slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "F2' L2' U' L2' F2' D' L2' D B2' D F2' R2' L D' L' B' L2' B' U2'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "L' U L y U2 L' U2 L U' L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gf"
+        },
+        "FL": {
+          "alg": "R U' R' y' U2 R U2 R' U R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U L' U' L U' y' L' U L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gf?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U' R U R' U y R U' R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Gh",
+      "name": "corner white on side (X) in x-slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "R U' F U' F' U R L2' F' U2' F' R2' B' L2' D2' F2' D2' F D2'",
+      "algDataDate": "2026-07-18",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Gj",
+      "name": "corner white on side (X) in x-slot, edge oriented in slot",
+      "basic": false,
+      "setup": "R2' U2' F2' U B2' U' F2' U B2' L2' U R' U' L2' U R'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L U' R U' R' U2 R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 14,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gj"
+        },
+        "FL": {
+          "alg": "R U R' U L' U L U2 L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 14,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U' D L' U L D'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gj?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U D' R U' R' D",
+          "auf": "",
+          "etm": 10,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Gl",
+      "name": "corner white on side (X) in x-slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "U2' L2' F2' D F2' U' F2' D2' F2' R2' U' B2' R' U' L2' U R'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L U L' U L U R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gl"
+        },
+        "FL": {
+          "alg": "R U R' U' R U' R' U' L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gl?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L2 U L' U L U L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gl?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R2 U' R U' R' U' R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Gm",
+      "name": "corner white on side (X) in x-slot, edge misoriented on top",
+      "basic": false,
+      "setup": "U' R L2' B' R B L2' U' R2' D R2' D' F2' U F2' R2' U",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L y L' U' L",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 68,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gm"
+        },
+        "FL": {
+          "alg": "R U R' y' R U R'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 68,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U L U L'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 22,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gm?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U' R' U' R",
+          "auf": "",
+          "etm": 8,
+          "proUses": 22,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Gn",
+      "name": "corner white on side (X) in x-slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "L2' U2' R' U R2' U' R' U2' R2' F2' L2' B' L2' F' U2' L2' B R2' D2'",
+      "algDataDate": "2026-07-18",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Gp",
+      "name": "corner white on side (X) in x-slot, edge misoriented in slot",
+      "basic": false,
+      "setup": "R' D2' L' D2' F2' L2' D2' L2' D2' R F L U L F L U'",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L U' R U R' U y' R' U' R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gp"
+        },
+        "FL": {
+          "alg": "R U R' U L' U' L U' y L U L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U' L U L' B L B' L U' L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gp?slot=br"
+        },
+        "BL": {
+          "alg": "y R U R' U' R B' R' B R' U R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Gr",
+      "name": "corner white on side (X) in x-slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "U2' L2' F2' U L2' U' L2' U2' R2' B2' D' B2' R' U' L2' U R'",
+      "algDataDate": "2026-07-18",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Gt",
+      "name": "corner white on side (X) in x-slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "U2' L2' F2' U L2' D' B2' U2' F2' R2' U' B2' R' U' L2' U R'",
+      "algDataDate": "2026-08-11",
+      "slots": {
+        "FR": {
+          "alg": "R' U L' R2 U' R' U' L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gt"
+        },
+        "FL": {
+          "alg": "L U' R L2 U L U R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/gt?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Hb",
+      "name": "corner white on side (X) in d-slot, edge oriented on top",
+      "basic": false,
+      "setup": "U' F' R' F R U F D2' F' L2' F' L2' D2' B2' U2' B U2' B U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "L U L' U R U R'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 37,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hb"
+        },
+        "FL": {
+          "alg": "R' U' R U' L' U' L",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 37,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L U' R' U' R",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 109,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hb?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' U L U L'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 109,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Hf",
+      "name": "corner white on side (X) in d-slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "U' F' R' F R U F D2' F' L2' F' D2' B2' U2' R2' B U2' B",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L U' L' L' U' L y R U' R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hf?slot=br"
+        },
+        "BL": {
+          "alg": "R' U R R U R' y' L' U L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Hh",
+      "name": "corner white on side (X) in d-slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "U2' B' R2' B U2' L2' D2' F D2' F' D2' F L' U' F' U F L'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "y R' U R y' R U' R' U' R U R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hh"
+        },
+        "FL": {
+          "alg": "y' L U' L' y L' U L U L' U' L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hh?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L y' L U L' U L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hh?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' y R' U' R U' R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hh?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Hj",
+      "name": "corner white on side (X) in d-slot, edge oriented in slot",
+      "basic": false,
+      "setup": "F' U2' B L2' B2' F' L2' B D2' F2' U' F D2' F' U'",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": {
+          "alg": "L U L' U2 R U R' U2 R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hj"
+        },
+        "FL": {
+          "alg": "R' U' R U2 L' U' L U2 L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L U D' R U' R' D",
+          "auf": "",
+          "etm": 9,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hj?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' U' D L' U L D'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Hl",
+      "name": "corner white on side (X) in d-slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "U' F2' L2' B2' U' F2' R2' D' B2' U2' B2' U' B' D' F2' D B' U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U' L L U L' R' U R",
+          "auf": "",
+          "etm": 9,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hl?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' R' U' R L U' L'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Hm",
+      "name": "corner white on side (X) in d-slot, edge misoriented on top",
+      "basic": false,
+      "setup": "B2' D2' L' F2' R F2' R' D2' L' F U F' U' L2' B2' R' U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y R' U R U L' U L",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 11,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hm"
+        },
+        "FL": {
+          "alg": "y' L U' L' U' R U' R'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 11,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L y' L U' L'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 48,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hm?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' y R' U R",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 48,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Hn",
+      "name": "corner white on side (X) in d-slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "F2' D' F' L' F L D R2' D2' F' L2' U2' B2' U2' B R2' U2' B' L2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U' L U' R U' R' U y R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hn?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' U L' U L U' y' L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Hp",
+      "name": "corner white on side (X) in d-slot, edge misoriented in slot",
+      "basic": false,
+      "setup": "U' F' R' F R U R2' F D2' F2' R2' F2' R2' D2' F' R2'",
+      "algDataDate": "2026-08-07",
+      "slots": {
+        "FR": {
+          "alg": "y R' U R L' U L U y L U L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hp"
+        },
+        "FL": {
+          "alg": "y' L U' L' R U' R' U' y' R' U' R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L y' U2 L U L' U y' L' U' L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hp?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' y U2 R' U' R U' y R U R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Hr",
+      "name": "corner white on side (X) in d-slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "U' B2' R2' U R2' D' F2' U2' R2' F2' D R2' B' D' F2' D B' U'",
+      "algDataDate": "2026-08-07",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U L U R' U2 R U' R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 7,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hr?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U' L U2 L' U L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 7,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/hr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ht",
+      "name": "corner white on side (X) in d-slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "D' R2' F2' D R2' U' R2' U2' B2' R2' U R2' B' D' F2' D B' U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U L U' R U' R2' U R",
+          "auf": "",
+          "etm": 9,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ht?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U L' U L2 U' L'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ht?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ja",
+      "name": "corner white front/back (Z) on top, edge oriented on top (edge opposite z-face)",
+      "basic": true,
+      "setup": "R U R' U2' R U' R' U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U R' U2 R U' R'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 821,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ja"
+        },
+        "FL": {
+          "alg": "L' U' L U2 L' U L",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 821,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ja?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U' R U2 R' U R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 492,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ja?slot=br"
+        },
+        "BL": {
+          "alg": "L U L' U2 L U' L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 492,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ja?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jb",
+      "name": "corner white front/back (Z) on top, edge oriented on top (edge adjacent x-face)",
+      "basic": true,
+      "setup": "F R' F' R",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R'",
+          "auf": "U",
+          "etm": 3,
+          "proUses": 11210,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jb"
+        },
+        "FL": {
+          "alg": "L' U L",
+          "auf": "U'",
+          "etm": 3,
+          "proUses": 11210,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U R",
+          "auf": "U'",
+          "etm": 3,
+          "proUses": 6299,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jb?slot=br"
+        },
+        "BL": {
+          "alg": "L U' L'",
+          "auf": "U",
+          "etm": 3,
+          "proUses": 6299,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jc",
+      "name": "corner white front/back (Z) on top, edge oriented on top (edge adjacent z-face)",
+      "basic": true,
+      "setup": "R U R' U' R U R' U2' R U' R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L' U L U R U R'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 256,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jc"
+        },
+        "FL": {
+          "alg": "R U' R' U' L' U' L",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 256,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jc?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' U R' U' R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 507,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jc?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L U' L U L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 507,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jc?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jd",
+      "name": "corner white front/back (Z) on top, edge oriented on top (edge opposite x-face)",
+      "basic": true,
+      "setup": "R U R' U2' R U2' R' U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U2 R' U2 R U' R'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 808,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jd"
+        },
+        "FL": {
+          "alg": "L' U2 L U2 L' U L",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 808,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jd?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U2 R U2 R' U R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 472,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jd?slot=br"
+        },
+        "BL": {
+          "alg": "L U2 L' U2 L U' L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 472,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jd?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Je",
+      "name": "corner white front/back (Z) on top, edge misoriented on top (edge opposite x-face)",
+      "basic": true,
+      "setup": "F' U F",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U' L",
+          "auf": "",
+          "etm": 4,
+          "proUses": 2850,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/je"
+        },
+        "FL": {
+          "alg": "y' R U R'",
+          "auf": "",
+          "etm": 4,
+          "proUses": 2850,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/je?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U L'",
+          "auf": "",
+          "etm": 4,
+          "proUses": 1700,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/je?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U' R",
+          "auf": "",
+          "etm": 4,
+          "proUses": 1700,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/je?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jf",
+      "name": "corner white front/back (Z) on top, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "F2' R2' B2' D' B2' L2' U F2' U' F2' U' R2' B' U2' B U2' L U' L",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L y U L' U' L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 101,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jf"
+        },
+        "FL": {
+          "alg": "R U R' y' U' R U R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 101,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U' y' L' U L",
+          "auf": "",
+          "etm": 9,
+          "proUses": 39,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jf?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U y R U' R'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 39,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jh",
+      "name": "corner white front/back (Z) on top, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "F2' L2' D' L2' F2' U R2' U' B2' U' R2' B' U2' B U2' L U' L'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "L U L' y U' L' U' L",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 48,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jh"
+        },
+        "FL": {
+          "alg": "R' U' R y' U R U R'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 48,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jh?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L y' U L U L'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 114,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jh?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' y U' R' U' R",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 114,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jh?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ji",
+      "name": "corner white front/back (Z) on top, edge misoriented on top (edge adjacent z-face)",
+      "basic": true,
+      "setup": "r U2' R' U R U' R' U M",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U L U' L' U' L",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 511,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ji"
+        },
+        "FL": {
+          "alg": "y' R U' R' U R U R'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 511,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ji?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U' L' U L U L'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 300,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ji?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U R U' R' U' R",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 300,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ji?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jj",
+      "name": "corner white front/back (Z) on top, edge oriented in slot",
+      "basic": true,
+      "setup": "R U R' U2' R U R' U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U2 R U' R'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 845,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jj"
+        },
+        "FL": {
+          "alg": "L' U L U2 L' U L",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 845,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U R U2 R' U R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 245,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jj?slot=br"
+        },
+        "BL": {
+          "alg": "L U' L' U2 L U' L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 245,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jl",
+      "name": "corner white front/back (Z) on top, edge oriented in x-slot",
+      "basic": false,
+      "setup": "B2' L' F2' L' F2' L' F2' L2' B' L F2' L' B'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L U L2' U' L",
+          "auf": "",
+          "etm": 6,
+          "proUses": 225,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jl"
+        },
+        "FL": {
+          "alg": "y' R' U' R2 U R'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 225,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jl?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U' L2 U L'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 94,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jl?slot=br"
+        },
+        "BL": {
+          "alg": "y R U R2 U' R",
+          "auf": "",
+          "etm": 6,
+          "proUses": 94,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jm",
+      "name": "corner white front/back (Z) on top, edge misoriented on top (edge adjacent x-face)",
+      "basic": true,
+      "setup": "F' U F U' R U2' R' U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U2 R' y U L' U' L",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 284,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jm"
+        },
+        "FL": {
+          "alg": "L' U2 L y' U' R U R'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 284,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U2 L2 U L'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 142,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jm?slot=br"
+        },
+        "BL": {
+          "alg": "y R U2 R2 U' R",
+          "auf": "",
+          "etm": 6,
+          "proUses": 142,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jn",
+      "name": "corner white front/back (Z) on top, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "F2' D2' L2' D' B2' D2' L2' B2' D B2' D F2' L' B2' L U2' B U' B' U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y R U' R' U' F U' F'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 63,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jn"
+        },
+        "FL": {
+          "alg": "y' L' U L U F' U F",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 63,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jn?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R' U R y R' U2 R",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 84,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jn?slot=br"
+        },
+        "BL": {
+          "alg": "y L U' L' y' L U2 L'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 84,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jp",
+      "name": "corner white front/back (Z) on top, edge misoriented in slot",
+      "basic": true,
+      "setup": "F' U F U' R U' R' U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U R' y U L' U' L",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 345,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jp"
+        },
+        "FL": {
+          "alg": "L' U' L y' U' R U R'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 345,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U' R y' U' L U L'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 158,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jp?slot=br"
+        },
+        "BL": {
+          "alg": "L U L' y U R' U' R",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 158,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jq",
+      "name": "corner white front/back (Z) on top, edge misoriented on top (edge opposite z-face)",
+      "basic": true,
+      "setup": "F' U F U' R U R' U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U L U L' U' L",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 405,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jq"
+        },
+        "FL": {
+          "alg": "y' R U' R' U' R U R'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 405,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jq?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' U L U L' U L U L'",
+          "auf": "U2",
+          "etm": 9,
+          "proUses": 264,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jq?slot=br"
+        },
+        "BL": {
+          "alg": "y U' R' U' R U' R' U' R",
+          "auf": "U2",
+          "etm": 9,
+          "proUses": 264,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jq?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jr",
+      "name": "corner white front/back (Z) on top, edge oriented in d-slot",
+      "basic": false,
+      "setup": "D2' B2' U2' R' F2' U2' F2' D2' R D2' R' B' L F2' L' B'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' R U' R'",
+          "auf": "U",
+          "etm": 6,
+          "proUses": 135,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jr"
+        },
+        "FL": {
+          "alg": "R' U R L' U L",
+          "auf": "U'",
+          "etm": 6,
+          "proUses": 135,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jr?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L R' U R",
+          "auf": "U'",
+          "etm": 6,
+          "proUses": 323,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jr?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' L U' L'",
+          "auf": "U",
+          "etm": 6,
+          "proUses": 323,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Jt",
+      "name": "corner white front/back (Z) on top, edge oriented in z-slot",
+      "basic": false,
+      "setup": "R B2' L D2' B2' R' F2' U2' B2' L2' B' L F2' L' B'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y R U R' L' U L",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 104,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jt"
+        },
+        "FL": {
+          "alg": "y' L' U' L R U' R'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 104,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jt?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R' U' R L U' L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 107,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jt?slot=br"
+        },
+        "BL": {
+          "alg": "y L U L' R' U R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 107,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/jt?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Kb",
+      "name": "corner white front/back (Z) in slot, edge oriented on top",
+      "basic": true,
+      "setup": "R U R' U' R U R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U R U' R'",
+          "auf": "",
+          "etm": 7,
+          "proUses": 1973,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kb"
+        },
+        "FL": {
+          "alg": "L' U L U' L' U L",
+          "auf": "",
+          "etm": 7,
+          "proUses": 1973,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U R U' R' U R",
+          "auf": "",
+          "etm": 7,
+          "proUses": 525,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kb?slot=br"
+        },
+        "BL": {
+          "alg": "L U' L' U L U' L'",
+          "auf": "",
+          "etm": 7,
+          "proUses": 525,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Kf",
+      "name": "corner white front/back (Z) in slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "U R2' U R2' D' F2' U F2' U R U' R' F' U2' F' D U2'",
+      "algDataDate": "2026-08-07",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L y L' U' L U L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kf"
+        },
+        "FL": {
+          "alg": "R U R' y' R U R' U' R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U L R U L' y' U' L U L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kf?slot=br"
+        },
+        "BL": {
+          "alg": "L U' R' L' U' R y U R' U' R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Kh",
+      "name": "corner white front/back (Z) in slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "D2' R2' B2' U2' B2' U B2' R2' D L2' B2' U B' L2' B' L' U' L' D",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' y2 U R U R' U' y R' U' R",
+          "auf": "",
+          "etm": 13,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kh"
+        },
+        "FL": {
+          "alg": "L' U L y2 U' L' U' L U y' L U L'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kh?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L y' L U L' U' L U L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kh?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' y R' U' R U R' U' R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kh?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Kj",
+      "name": "corner white front/back (Z) in slot, edge oriented in slot",
+      "basic": true,
+      "setup": "R U' R' U R U2' R' U R U' R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U' R U R' U2 R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 63,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kj"
+        },
+        "FL": {
+          "alg": "L' U L U L' U' L U2 L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 63,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U' R U R' U2 R U R' U' R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 7,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kj?slot=br"
+        },
+        "BL": {
+          "alg": "L U L' U' L U2 L' U' L U L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 7,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Kl",
+      "name": "corner white front/back (Z) in slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "F D' B2' D F L2' D F2' R2' D2' L2' U B2' D' R2' B2' D2'",
+      "algDataDate": "2026-08-11",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L U' R U' R' U R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kl"
+        },
+        "FL": {
+          "alg": "R U R' U L' U L U' L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kl?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U' L U L' U' L U L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kl?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U R' U' R U R' U' R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Km",
+      "name": "corner white front/back (Z) in slot, edge misoriented on top",
+      "basic": true,
+      "setup": "F R' F' R F R' F' R U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y L' U' L U L' U' L",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 343,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/km"
+        },
+        "FL": {
+          "alg": "y' R U R' U' R U R'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 343,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/km?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U L' U' L U L'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 181,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/km?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U' R U R' U' R",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 181,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/km?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Kn",
+      "name": "corner white front/back (Z) in slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "U R2' D B2' U' B2' U B2' U L U' L' B' U2' B' D'",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": {
+          "alg": "y L' U L U2 y L F' L' F L U L'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kn"
+        },
+        "FL": {
+          "alg": "y' R U' R' U2 y' R' F R F' R' U' R",
+          "auf": "",
+          "etm": 13,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kn?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U R' R' U R y R U R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kn?slot=br"
+        },
+        "BL": {
+          "alg": "L' U' L L U' L' y' L' U' L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Kp",
+      "name": "corner white front/back (Z) in slot, edge misoriented in slot",
+      "basic": true,
+      "setup": "R U R' F U R U' R' F' R U R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U' R U' R' d R' U' R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 57,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kp"
+        },
+        "FL": {
+          "alg": "L' U L U L' U L d' L U L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 57,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U' L' U2 y' L' U' L U' L' U L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 9,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kp?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U R U2 y R U R' U R U' R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 9,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Kr",
+      "name": "corner white front/back (Z) in slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "R U2' R' F2' D2' R' B2' R D2' B2' L' F' L B2' L' F'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U L U' L' R U' R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 10,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kr"
+        },
+        "FL": {
+          "alg": "L' U L U' R' U R L' U L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 10,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kr?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U R U' L' U L R' U R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kr?slot=br"
+        },
+        "BL": {
+          "alg": "L U' L' U R U' R' L U' L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Kt",
+      "name": "corner white front/back (Z) in slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "L F2' R' F2' R F2' D2' R D2' B2' L' F' L B2' L' F'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "R' U R U' R U' R' U R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kt"
+        },
+        "FL": {
+          "alg": "L U' L' U L' U L U' L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kt?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' U R' U R U' R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kt?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L U' L U' L' U L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/kt?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Lb",
+      "name": "corner white front/back (Z) in x-slot, edge oriented on top",
+      "basic": false,
+      "setup": "F2' U F2' U' F2' U' R2' U R2' F2' U' R D U' R D' R' U",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "L' U L U' R U R'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 151,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lb"
+        },
+        "FL": {
+          "alg": "R U' R' U L' U' L",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 151,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L U' L' U R' U' R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 23,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lb?slot=br"
+        },
+        "BL": {
+          "alg": "R' U R U' L U L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 23,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Lf",
+      "name": "corner white front/back (Z) in x-slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "U R U2' R B U B D F2' U B2' R2' D2' R2' D' B2' L2' B2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L' U L U L' U' L U F' U F",
+          "auf": "",
+          "etm": 11,
+          "proUses": 10,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lf"
+        },
+        "FL": {
+          "alg": "R U' R' U' R U R' U' F U' F'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 10,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L U' L' y' L U L' U2 L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lf?slot=br"
+        },
+        "BL": {
+          "alg": "R' U R y R' U' R U2 R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Lh",
+      "name": "corner white front/back (Z) in x-slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "U R U2' R B U B D R2' B2' U' R2' D2' B2' U B2' R2' B2' D2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L' U L y U2 R' U' R U y' R U R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lh"
+        },
+        "FL": {
+          "alg": "R U' R' y' U2 L U L' U' y L' U' L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lh?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Lj",
+      "name": "corner white front/back (Z) in x-slot, edge oriented in slot",
+      "basic": false,
+      "setup": "F2' D R2' F2' L2' B2' U R2' B2' U' B2' U L' D' R2' D L'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L' U L R U R' U2 R U R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 8,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lj"
+        },
+        "FL": {
+          "alg": "R U' R' L' U' L U2 L' U' L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 8,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U' L U D L' U' L D'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lj?slot=br"
+        },
+        "BL": {
+          "alg": "y R U R' U' D' R U R' D",
+          "auf": "",
+          "etm": 10,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ll",
+      "name": "corner white front/back (Z) in x-slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "F2' U F2' U2' F2' U' F2' U F2' U' F2' U B' U F2' U' B U2'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "L' U L U R U' R' U' R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 13,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ll"
+        },
+        "FL": {
+          "alg": "R U' R' U' L' U L U L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 13,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ll?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U' L U L' U L U' L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ll?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U R' U' R U' R' U R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ll?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Lm",
+      "name": "corner white front/back (Z) in x-slot, edge misoriented on top",
+      "basic": false,
+      "setup": "U2' R2' F2' U F2' U' F2' U F2' D2' B2' U2' L' B' L B' D2' R2' U",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y L U L2' U2 L",
+          "auf": "U2",
+          "etm": 6,
+          "proUses": 57,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lm"
+        },
+        "FL": {
+          "alg": "y' R' U' R2 U2 R'",
+          "auf": "U2",
+          "etm": 6,
+          "proUses": 57,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U' L2 U2 L'",
+          "auf": "U2",
+          "etm": 6,
+          "proUses": 25,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lm?slot=br"
+        },
+        "BL": {
+          "alg": "y R U R2 U2 R",
+          "auf": "U2",
+          "etm": 6,
+          "proUses": 25,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ln",
+      "name": "corner white front/back (Z) in x-slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "U R U2' R B U B U L2' D B2' R2' D2' R2' D' B2' L2' B2'",
+      "algDataDate": "2026-07-18",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Lp",
+      "name": "corner white front/back (Z) in x-slot, edge misoriented in slot",
+      "basic": false,
+      "setup": "U R2' B2' R2' F2' R2' U B2' U2' L2' B2' D L U' L' B' U2' B' R2' D2'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "L' U L U F' U' F U R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lp"
+        },
+        "FL": {
+          "alg": "R U' R' U' F U F' U' L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U L U' L F' L' F L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lp?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U' R' U R' F R F' R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/lp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Lr",
+      "name": "corner white front/back (Z) in x-slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "D' L U2' L' D L D2' B2' R B2' U2' L' D2' R F2' R' F2'",
+      "algDataDate": "2026-07-18",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Lt",
+      "name": "corner white front/back (Z) in x-slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "D' L U2' L' D' R D2' R2' D2' L B2' U2' L2' D2' L' F2' L2'",
+      "algDataDate": "2026-07-18",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Ma",
+      "name": "corner white on side (X) on top, edge oriented on top (edge opposite z-face)",
+      "basic": true,
+      "setup": "R U' R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U R'",
+          "auf": "",
+          "etm": 3,
+          "proUses": 8924,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ma"
+        },
+        "FL": {
+          "alg": "L' U' L",
+          "auf": "",
+          "etm": 3,
+          "proUses": 8924,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ma?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U' R",
+          "auf": "",
+          "etm": 3,
+          "proUses": 9184,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ma?slot=br"
+        },
+        "BL": {
+          "alg": "L U L'",
+          "auf": "",
+          "etm": 3,
+          "proUses": 9184,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ma?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mb",
+      "name": "corner white on side (X) on top, edge oriented on top (edge adjacent x-face)",
+      "basic": true,
+      "setup": "R U' R' U' R U R' U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U R U R'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 1058,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mb"
+        },
+        "FL": {
+          "alg": "L' U L U' L' U' L",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 1058,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U R U' R' U' R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 704,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mb?slot=br"
+        },
+        "BL": {
+          "alg": "L U' L' U L U L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 704,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mc",
+      "name": "corner white on side (X) on top, edge oriented on top (edge adjacent z-face)",
+      "basic": true,
+      "setup": "R U R' U2' R U R' U' R U R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R' U2 R R U R'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 272,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mc"
+        },
+        "FL": {
+          "alg": "L U2 L' L' U' L",
+          "auf": "",
+          "etm": 6,
+          "proUses": 272,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mc?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U2 R' R' U' R",
+          "auf": "",
+          "etm": 6,
+          "proUses": 450,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mc?slot=br"
+        },
+        "BL": {
+          "alg": "L' U2 L L U L'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 450,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mc?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Md",
+      "name": "corner white on side (X) on top, edge oriented on top (edge opposite x-face)",
+      "basic": true,
+      "setup": "R U' R' U' R U' R' U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U' R U R'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 576,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/md"
+        },
+        "FL": {
+          "alg": "L' U L U L' U' L",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 576,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/md?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U' R U' R' U' R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 271,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/md?slot=br"
+        },
+        "BL": {
+          "alg": "L U L' U L U L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 271,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/md?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Me",
+      "name": "corner white on side (X) on top, edge misoriented on top (edge opposite x-face)",
+      "basic": true,
+      "setup": "F' U' F U2' F' U F U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U' L U2 L' U L",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 356,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/me"
+        },
+        "FL": {
+          "alg": "y' R U R' U2 R U' R'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 356,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/me?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U L' U2 L U' L'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 262,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/me?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U' R U2 R' U R",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 262,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/me?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mf",
+      "name": "corner white on side (X) on top, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "F2' U2' B' D2' B' U2' F2' D2' R2' F R2' F' U R' D2' L D2' R U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L' U L y U L' U L",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 194,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mf"
+        },
+        "FL": {
+          "alg": "R U' R' y' U' R U' R'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 194,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L U' L' y' U' L U' L'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 32,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mf?slot=br"
+        },
+        "BL": {
+          "alg": "R' U R y U R' U R",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 32,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mh",
+      "name": "corner white on side (X) on top, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "F' U2' L U' L2' U L R2' F' D2' R2' B' R2' B D2' F R2' U2' F2'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y R' U' R U y' R U R'",
+          "auf": "U'",
+          "etm": 9,
+          "proUses": 66,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mh"
+        },
+        "FL": {
+          "alg": "y' L U L' U' y L' U' L",
+          "auf": "U",
+          "etm": 9,
+          "proUses": 66,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mh?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R U R' U' y R' U' R",
+          "auf": "U",
+          "etm": 9,
+          "proUses": 68,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mh?slot=br"
+        },
+        "BL": {
+          "alg": "y L' U' L U y' L U L'",
+          "auf": "U'",
+          "etm": 9,
+          "proUses": 68,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mh?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mi",
+      "name": "corner white on side (X) on top, edge misoriented on top (edge adjacent z-face)",
+      "basic": true,
+      "setup": "R' F R F'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U L",
+          "auf": "U'",
+          "etm": 4,
+          "proUses": 2664,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mi"
+        },
+        "FL": {
+          "alg": "y' R U' R'",
+          "auf": "U",
+          "etm": 4,
+          "proUses": 2664,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mi?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U' L'",
+          "auf": "U",
+          "etm": 4,
+          "proUses": 1775,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mi?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U R",
+          "auf": "U'",
+          "etm": 4,
+          "proUses": 1775,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mi?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mj",
+      "name": "corner white on side (X) on top, edge oriented in slot",
+      "basic": true,
+      "setup": "R U' R' U2' R U' R' U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U R' U2 R U R'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 205,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mj"
+        },
+        "FL": {
+          "alg": "L' U' L U2 L' U' L",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 205,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U' L' U2 L U' L'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 149,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mj?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U R U2 R' U R",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 149,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ml",
+      "name": "corner white on side (X) on top, edge oriented in x-slot",
+      "basic": false,
+      "setup": "R2' F R2' F' R2' D2' U2' B' L2' B D2' F' D' F U2' F' D",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L R U' R'",
+          "auf": "U'",
+          "etm": 6,
+          "proUses": 183,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ml"
+        },
+        "FL": {
+          "alg": "R U R' L' U L",
+          "auf": "U",
+          "etm": 6,
+          "proUses": 183,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ml?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L U' L' R' U' R",
+          "auf": "U",
+          "etm": 6,
+          "proUses": 40,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ml?slot=br"
+        },
+        "BL": {
+          "alg": "R' U R L U L'",
+          "auf": "U'",
+          "etm": 6,
+          "proUses": 40,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ml?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mm",
+      "name": "corner white on side (X) on top, edge misoriented on top (edge adjacent x-face)",
+      "basic": true,
+      "setup": "F' U F U2' R U R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' y U2 L' U' L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 293,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mm"
+        },
+        "FL": {
+          "alg": "L' U L y' U2 R U R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 293,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U' L U L'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 216,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mm?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U R' U' R",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 216,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mn",
+      "name": "corner white on side (X) on top, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "F' U2' L U' L2' U L' F' D2' B D2' R2' B D2' L2' B' R2' F2'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "R' U R y U' L' U L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 83,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mn"
+        },
+        "FL": {
+          "alg": "L U' L' y' U R U' R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 83,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mn?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' y' U L U' L'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 120,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mn?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L y U' R' U R",
+          "auf": "",
+          "etm": 8,
+          "proUses": 120,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mp",
+      "name": "corner white on side (X) on top, edge misoriented in slot",
+      "basic": true,
+      "setup": "R U' R' U2' F R' F' R U2'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U' L U' y L U L'",
+          "auf": "U",
+          "etm": 9,
+          "proUses": 261,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mp"
+        },
+        "FL": {
+          "alg": "y' R U R' U y' R' U' R",
+          "auf": "U'",
+          "etm": 9,
+          "proUses": 261,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U L' U y' L' U' L",
+          "auf": "U'",
+          "etm": 9,
+          "proUses": 245,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mp?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U' R U' y R U R'",
+          "auf": "U",
+          "etm": 9,
+          "proUses": 245,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mq",
+      "name": "corner white on side (X) on top, edge misoriented on top (edge opposite z-face)",
+      "basic": true,
+      "setup": "r' U' R2 U' R2' U2' r",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U2 L U2 L' U L",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 450,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mq"
+        },
+        "FL": {
+          "alg": "y' R U2 R' U2 R U' R'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 450,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mq?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U2 L' U2 L U' L'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 278,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mq?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U2 R U2 R' U R",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 278,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mq?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mr",
+      "name": "corner white on side (X) on top, edge oriented in d-slot",
+      "basic": false,
+      "setup": "F' U2' F' R2' F' D2' B D2' F R2' F2' D' F U2' F' D",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y R' U R L' U L",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 59,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mr"
+        },
+        "FL": {
+          "alg": "y' L U' L' R U' R'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 59,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mr?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L R' U' R",
+          "auf": "U",
+          "etm": 6,
+          "proUses": 163,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mr?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' L U L'",
+          "auf": "U'",
+          "etm": 6,
+          "proUses": 163,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Mt",
+      "name": "corner white on side (X) on top, edge oriented in z-slot",
+      "basic": false,
+      "setup": "F2' L2' B' U2' L2' B U2' B' L2' U2' L2' R B' L2' B R' F2'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "R' U' R R U R'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 201,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mt"
+        },
+        "FL": {
+          "alg": "L U L' L' U' L",
+          "auf": "",
+          "etm": 6,
+          "proUses": 201,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mt?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U R' R' U' R",
+          "auf": "",
+          "etm": 6,
+          "proUses": 415,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mt?slot=br"
+        },
+        "BL": {
+          "alg": "L' U' L L U L'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 415,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/mt?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ob",
+      "name": "corner white on side (X) in z-slot, edge oriented on top",
+      "basic": false,
+      "setup": "F2' R D' L D R' B2' R' U2' R U2' L' U2' L U2' F2' B2' U'",
+      "algDataDate": "2026-08-07",
+      "slots": {
+        "FR": {
+          "alg": "R' U' R U' R U' R'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 36,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ob"
+        },
+        "FL": {
+          "alg": "L U L' U L' U L",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 36,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ob?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U R' U R' U R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 160,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ob?slot=br"
+        },
+        "BL": {
+          "alg": "L' U' L U' L U' L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 160,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ob?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Of",
+      "name": "corner white on side (X) in z-slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "F2' D2' L' D L2' D' L U2' D2' F R2' F' R2' F' U2' F2' U2' R2' U2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L U' L' y' U R' U R U' L U L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/of?slot=br"
+        },
+        "BL": {
+          "alg": "R' U R y U' L U' L' U R' U' R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/of?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Oh",
+      "name": "corner white on side (X) in z-slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "U R2' D B2' L2' B2' D2' R2' D' F2' U' L2' F' U2' F' L' U' L' D2'",
+      "algDataDate": "2026-08-07",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U' L U' R U R' U2 y R U R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/oh?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' U L' U' L U2 y' L' U' L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/oh?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Oj",
+      "name": "corner white on side (X) in z-slot, edge oriented in slot",
+      "basic": false,
+      "setup": "U R2' U L2' U' B2' U F2' U' B2' U F2' L' U' R2' U L' U2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "y R U' R' U D R U' R' D'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/oj"
+        },
+        "FL": {
+          "alg": "y' L' U L U' D' L' U L D",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/oj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U R' U' R' U R U2 R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 10,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/oj?slot=br"
+        },
+        "BL": {
+          "alg": "L' U' L U L U' L' U2 L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 10,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/oj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ol",
+      "name": "corner white on side (X) in z-slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "D B' U2' B D F' D2' F2' D2' B' L2' U2' B2' D2' B R2' B2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "R U' R' y' U2 L' U L2 U' L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ol?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L y U2 R U' R2 U R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ol?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Om",
+      "name": "corner white on side (X) in z-slot, edge misoriented on top",
+      "basic": false,
+      "setup": "U' R B' R B U R2' B2' D L2' D L2' D2' B2' R2' U' R2' U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y R U' R' U L' U' L",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 24,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/om"
+        },
+        "FL": {
+          "alg": "y' L' U L U' R U R'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 24,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/om?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U R' y' U2 L U L'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 39,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/om?slot=br"
+        },
+        "BL": {
+          "alg": "L' U' L y U2 R' U' R",
+          "auf": "",
+          "etm": 8,
+          "proUses": 39,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/om?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "On",
+      "name": "corner white on side (X) in z-slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "D2' R2' F2' D' F2' R2' F2' D R2' D' F2' D' R' D' R' F' R2' F'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "y' R' U R y R' U' R U R' U2 R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/on?slot=br"
+        },
+        "BL": {
+          "alg": "y L U' L' y' L U L' U' L U2 L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/on?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Op",
+      "name": "corner white on side (X) in z-slot, edge misoriented in slot",
+      "basic": false,
+      "setup": "R2' U B2' U2' B2' R2' U R2' U2' B2' U' B' U2' B' R' U' R' U2'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' y U' R U' R' U L' U' L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/op"
+        },
+        "FL": {
+          "alg": "L' U L y' U L' U L U' R U R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/op?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R' U R U B' U' B U L U' L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/op?slot=br"
+        },
+        "BL": {
+          "alg": "y L U' L' U' B U B' U' R' U R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/op?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Or",
+      "name": "corner white on side (X) in z-slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "D B' U2' B D' B' D2' L2' F' L2' U2' B D2' F' R2' F R2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "d' R U' R' L U' L' d' R U' R' L U' L'",
+          "auf": "",
+          "etm": 14,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/or"
+        },
+        "FL": {
+          "alg": "d L' U L R' U R d L' U L R' U R",
+          "auf": "",
+          "etm": 14,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/or?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L R U R2' U2 R",
+          "auf": "",
+          "etm": 8,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/or?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' L' U' L2 U2 L'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/or?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ot",
+      "name": "corner white on side (X) in z-slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "R2' U' R2' U2' R2' U R2' U' R2' U R2' U' L U' R2' U L' U2'",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": {
+          "alg": "R' U R U' R U R' U R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ot"
+        },
+        "FL": {
+          "alg": "L U' L' U L' U' L U' L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ot?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' U R' U' R U' R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 12,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ot?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L U' L U L' U L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 12,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ot?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Pb",
+      "name": "corner white on side (X) in slot, edge oriented on top",
+      "basic": true,
+      "setup": "R U' R' U R U' R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U R' U' R U R'",
+          "auf": "",
+          "etm": 7,
+          "proUses": 904,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pb"
+        },
+        "FL": {
+          "alg": "L' U' L U L' U' L",
+          "auf": "",
+          "etm": 7,
+          "proUses": 904,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U' R U R' U' R",
+          "auf": "",
+          "etm": 7,
+          "proUses": 567,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pb?slot=br"
+        },
+        "BL": {
+          "alg": "L U L' U' L U L'",
+          "auf": "",
+          "etm": 7,
+          "proUses": 567,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Pf",
+      "name": "corner white on side (X) in slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "U' F' R' F R U F' R2' F' R2' U2' B2' D2' B D2' B U2' F'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "R U R' U L' U L U F' U F",
+          "auf": "",
+          "etm": 11,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pf"
+        },
+        "FL": {
+          "alg": "L' U' L U' R U' R' U' F U' F'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Ph",
+      "name": "corner white on side (X) in slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "U' F' R' F R U F' U2' F U2' R2' F' D2' B D2' F R2' F2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' y L' U L U' L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ph"
+        },
+        "FL": {
+          "alg": "R' U R y' R U' R' U R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ph?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L y' L U' L' U L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ph?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' y R' U R U' R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ph?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Pj",
+      "name": "corner white on side (X) in slot, edge oriented in slot",
+      "basic": true,
+      "setup": "R U' R' U' R U R' U2' R U' R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U R U2 R' U R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 61,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pj"
+        },
+        "FL": {
+          "alg": "L' U L U' L' U2 L U' L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 61,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U R U' R' U2 R U' R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 14,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pj?slot=br"
+        },
+        "BL": {
+          "alg": "L U' L' U L U2 L' U L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 14,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Pl",
+      "name": "corner white on side (X) in slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "B2' R2' B U2' B2' D2' L2' B' U2' F2' U2' F' U B D2' B' U",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L U' R U R' U' R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pl"
+        },
+        "FL": {
+          "alg": "R U R' U L' U' L U L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pl?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U' L U' L' U L U' L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pl?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U R' U R U' R' U R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Pm",
+      "name": "corner white on side (X) in slot, edge misoriented on top",
+      "basic": true,
+      "setup": "R' F R F' U R U' R' U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y L' U L U' L' U L",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 515,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pm"
+        },
+        "FL": {
+          "alg": "y' R U' R' U R U' R'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 515,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U' L' U L U' L'",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 240,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pm?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U R U' R' U R",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 240,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Pn",
+      "name": "corner white on side (X) in slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "L2' U' F' R' F R U R2' F D2' F' D2' F2' R2' F L2' U2' B2' U2'",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": {
+          "alg": "R' U R y L' U L U' L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pn"
+        },
+        "FL": {
+          "alg": "L U' L' y' R U' R' U R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pn?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' y' L U' L' U L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pn?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L y R' U R U' R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Pp",
+      "name": "corner white on side (X) in slot, edge misoriented in slot",
+      "basic": true,
+      "setup": "R F U R U' R' F' U' R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' y U2 L' U' L U' L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 39,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pp"
+        },
+        "FL": {
+          "alg": "L' U L y' U2 R U R' U R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 39,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U' L' U' L U' L' U y' L' U' L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 13,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pp?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U R U R' U R U' y R U R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 13,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Pr",
+      "name": "corner white on side (X) in slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "R2' F R2' F' U2' B D2' L2' F' L2' U2' B' U' B D2' B' U",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' U' R U R' U' R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pr"
+        },
+        "FL": {
+          "alg": "R' U R U L' U' L U L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pr?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L U' R' U' R U R' U' R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pr?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' U L U L' U' L U L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Pt",
+      "name": "corner white on side (X) in slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "F2' D2' R2' F' R2' D2' F2' D2' B' D2' B U F D2' F' D2' U'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "R' U R U' R U R' U' R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pt"
+        },
+        "FL": {
+          "alg": "L U' L' U L' U' L U L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pt?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' U R' U' R U R' U' R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pt?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L U' L U L' U' L U L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/pt?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Sb",
+      "name": "corner white front/back (Z) in d-slot, edge oriented on top",
+      "basic": false,
+      "setup": "U2' F2' U' F2' D F2' U R2' U' R2' F2' U2' L' U' R U L R' D' U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' U' R U' R'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 15,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sb"
+        },
+        "FL": {
+          "alg": "R' U R U L' U L",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 15,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L R' U2 R",
+          "auf": "U2",
+          "etm": 6,
+          "proUses": 167,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sb?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' L U2 L'",
+          "auf": "U2",
+          "etm": 6,
+          "proUses": 167,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Sf",
+      "name": "corner white front/back (Z) in d-slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "U2' R B' U' B U R F' R2' U2' L2' B' D2' L2' D2' F' L2' D2'",
+      "algDataDate": "2026-07-18",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Sh",
+      "name": "corner white front/back (Z) in d-slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "R2' U' L2' F2' D' U' R2' U L2' B2' L2' U' F' U2' F' L' U' L' D'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' y L' U L U L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sh"
+        },
+        "FL": {
+          "alg": "R' U R y' R U' R' U' R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sh?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L U' R' U R U' y R U R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sh?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U L U' L' U y' L' U' L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sh?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Sj",
+      "name": "corner white front/back (Z) in d-slot, edge oriented in slot",
+      "basic": false,
+      "setup": "R' D2' R F2' L B2' L' F2' L B2' L' U R' D2' R U'",
+      "algDataDate": "2026-08-07",
+      "slots": {
+        "FR": {
+          "alg": "y R' U' R U' D R U' R' D'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sj"
+        },
+        "FL": {
+          "alg": "y' L U L' U D' L' U L D",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L U' R' U R U2 R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sj?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U L U' L' U2 L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Sl",
+      "name": "corner white front/back (Z) in d-slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "F2' L2' U L2' D' B2' D B2' F2' U' B2' U2' F' U' B2' U F' U'",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "y' R U' R' U L' U L2 U' L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sl?slot=br"
+        },
+        "BL": {
+          "alg": "y L' U L U' R U' R2 U R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Sm",
+      "name": "corner white front/back (Z) in d-slot, edge misoriented on top",
+      "basic": false,
+      "setup": "L B2' L' D2' R D2' R' D2' F2' R2' D2' L2' B' U B' U L2' R' U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y R' U' R U' L' U' L",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 11,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sm"
+        },
+        "FL": {
+          "alg": "y' L U L' U R U R'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 11,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R U R' U L U L'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 28,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sm?slot=br"
+        },
+        "BL": {
+          "alg": "y L' U' L U' R' U' R",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 28,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Sn",
+      "name": "corner white front/back (Z) in d-slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "R2' U' B2' U R2' B2' R2' U' R2' B2' U2' R' B2' R' B' U' B' U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U L R U R' U y R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sn?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' L' U' L U' y' L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Sp",
+      "name": "corner white front/back (Z) in d-slot, edge misoriented in slot",
+      "basic": false,
+      "setup": "U R2' B2' D' B2' L2' D2' F2' U' R2' D' F2' L' U2' L' B' U' B' R2' U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' U R U R' U y' R' U' R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sp"
+        },
+        "FL": {
+          "alg": "R' U R U' L' U' L U' y L U L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L U' R' U' R U' y R U R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sp?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U L U L' U y' L' U' L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Sr",
+      "name": "corner white front/back (Z) in d-slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "F2' L2' D F2' U' F2' D B2' F2' U' F2' D2' F' U' B2' U F' U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' U R U R' U2 R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sr"
+        },
+        "FL": {
+          "alg": "R' U R U' L' U' L U2 L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sr?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L U' R' U' R U2 R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 11,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sr?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U L U L' U2 L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 11,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/sr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "St",
+      "name": "corner white front/back (Z) in d-slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "U R2' B2' L2' U R2' F2' D L2' U2' L2' U L D R2' D' L U",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U' R L U' R' R' U R",
+          "auf": "",
+          "etm": 9,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/st?slot=br"
+        },
+        "BL": {
+          "alg": "R U L' R' U L L U' L'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/st?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Tb",
+      "name": "corner white front/back (Z) in z-slot, edge oriented on top",
+      "basic": false,
+      "setup": "R2' U L U2' R' U' F2' R' F2' U2' R B2' L' D2' R D2' B2' R' U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "R' U R U R U R'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 25,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tb"
+        },
+        "FL": {
+          "alg": "L U' L' U' L' U' L",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 25,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' U' R' U' R",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 127,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tb?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L U L U L'",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 127,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Tf",
+      "name": "corner white front/back (Z) in z-slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "F2' D L2' D' F2' R2' U B2' U2' R' U F' R' F' R F R'",
+      "algDataDate": "2026-07-18",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Th",
+      "name": "corner white front/back (Z) in z-slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "L2' U B2' D B2' U' F2' D' U2' B2' U' B2' F' D' F L B' L B U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U L U R U' R' y R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/th?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U' L' U L y' L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/th?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Tj",
+      "name": "corner white front/back (Z) in z-slot, edge oriented in slot",
+      "basic": false,
+      "setup": "U R2' U B2' U' R2' D L2' D' F2' U R D' L2' D R' U2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "y R U R' U' D R U R' D'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tj"
+        },
+        "FL": {
+          "alg": "y' L' U' L U D' L' U' L D",
+          "auf": "",
+          "etm": 10,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' U D' R U' R' D",
+          "auf": "",
+          "etm": 9,
+          "proUses": 16,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tj?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L U' D L' U L D'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 16,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Tl",
+      "name": "corner white front/back (Z) in z-slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "U2' B2' R2' U' B2' D L2' U2' R2' F2' U L2' F U B2' U' F",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "R' U' R y U' L U' L2' U L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tl"
+        },
+        "FL": {
+          "alg": "L U L' y' U R' U R2 U' R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tl?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Tm",
+      "name": "corner white front/back (Z) in z-slot, edge misoriented on top",
+      "basic": false,
+      "setup": "R2' U2' B' D B' D R F2' U2' R B2' R' U2' D2' B2' L F2' R U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y R U R' U' L' U L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 34,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tm"
+        },
+        "FL": {
+          "alg": "y' L' U' L U R U' R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 34,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' y' L U' L'",
+          "auf": "",
+          "etm": 7,
+          "proUses": 91,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tm?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L y R' U R",
+          "auf": "",
+          "etm": 7,
+          "proUses": 91,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Tn",
+      "name": "corner white front/back (Z) in z-slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "U' R' U' R' U R' U F U2' L2' B R2' D2' F D2' F' L2' U2'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "R U' R' U' R U R' U y R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tn?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L U L' U' L U' y' L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Tp",
+      "name": "corner white front/back (Z) in z-slot, edge misoriented in slot",
+      "basic": false,
+      "setup": "F2' U' L2' D B2' U' B2' U R2' B' R D' L2' R2' U F' R'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "y' R' U' R U' L U L' U y' L' U' L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tp?slot=br"
+        },
+        "BL": {
+          "alg": "y L U L' U R' U' R U' y R U R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Tr",
+      "name": "corner white front/back (Z) in z-slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "U2' B2' R2' U' B2' U B2' U2' F2' L2' D L2' F U B2' U' F",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "R U' R' L' U' L R' U' R",
+          "auf": "",
+          "etm": 9,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tr?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L R U R' L U L'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Tt",
+      "name": "corner white front/back (Z) in z-slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "U2' B2' R2' D' R2' U R2' D2' R2' F2' U L2' F U B2' U' F",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "R' U R U' R U' R' U' R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tt"
+        },
+        "FL": {
+          "alg": "L U' L' U L' U L U L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tt?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' R' U' R U' R' U' R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 20,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tt?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L L U L' U L U L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 20,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/tt?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ub",
+      "name": "corner oriented in x-slot, edge oriented on top",
+      "basic": false,
+      "setup": "D2' B2' D' R2' U2' R2' B2' D' R2' U R2' U R F2' U2' F2' R' U2'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "L' U L R U' R'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 172,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ub"
+        },
+        "FL": {
+          "alg": "R U' R' L' U L",
+          "auf": "",
+          "etm": 6,
+          "proUses": 172,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ub?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L U' L' R' U R",
+          "auf": "",
+          "etm": 6,
+          "proUses": 27,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ub?slot=br"
+        },
+        "BL": {
+          "alg": "R' U R L U' L'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 27,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ub?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Uf",
+      "name": "corner oriented in x-slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "L2' U2' L2' F2' U F2' D' L2' D L2' U2' F' L D F2' D' F' L'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L y U' L' U L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 15,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uf"
+        },
+        "FL": {
+          "alg": "R U R' y' U R U' R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 15,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U' L d L' U L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uf?slot=br"
+        },
+        "BL": {
+          "alg": "y R U R' d' R U' R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Uh",
+      "name": "corner oriented in x-slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "R' F' D' F2' D R F U D R2' B2' U B2' U' B2' U R2' U' D'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L y U' R' U' R U y' R U R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uh"
+        },
+        "FL": {
+          "alg": "R U R' y' U L U L' U' y L' U' L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uh?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Uj",
+      "name": "corner oriented in x-slot, edge oriented in slot",
+      "basic": false,
+      "setup": "F2' U' L2' D R2' B2' D' L2' U R2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L U R U R' U2 R U R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 9,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uj"
+        },
+        "FL": {
+          "alg": "R U R' U' L' U' L U2 L' U' L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 9,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U' L D L' U L D'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uj?slot=br"
+        },
+        "BL": {
+          "alg": "y R U R' D' R U' R' D",
+          "auf": "",
+          "etm": 9,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/uj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ul",
+      "name": "corner oriented in x-slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "F2' U F2' R2' U2' L2' U B2' U B2' U' B2' L' R' F2' L' R' U'",
+      "algDataDate": "2026-08-07",
+      "slots": {
+        "FR": {
+          "alg": "L' U L U2 R U2 R' U2 R U' R'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 7,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ul"
+        },
+        "FL": {
+          "alg": "R U' R' U2 L' U2 L U2 L' U L",
+          "auf": "",
+          "etm": 11,
+          "proUses": 7,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ul?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L2 U2 L' U' L U2 L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ul?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R2 U2 R U R' U2 R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ul?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Um",
+      "name": "corner oriented in x-slot, edge misoriented on top",
+      "basic": false,
+      "setup": "U2' R2' F' L2' F L2' U2' B R2' F L2' D2' L' F2' L' F2' U' F U2'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y L U' L' U2 L' U L",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 68,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/um"
+        },
+        "FL": {
+          "alg": "y' R' U R U2 R U' R'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 68,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/um?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L U' L U2 L'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 23,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/um?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R' U R' U2 R",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 23,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/um?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Un",
+      "name": "corner oriented in x-slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "R' F' D' F2' D R F D2' B2' L2' D F2' D' L2' U B2' D2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L' U L y2 U L' U' L U' y' L' U' L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/un"
+        },
+        "FL": {
+          "alg": "R U' R' y2 U' R U R' U y R U R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/un?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Up",
+      "name": "corner oriented in x-slot, edge misoriented in slot",
+      "basic": false,
+      "setup": "F2' U2' R2' U' F2' U R2' U2' F2' U' R2' U F R D R2' D' F' R'",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": {
+          "alg": "L' U L U2 R U R' U y' R' U' R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/up"
+        },
+        "FL": {
+          "alg": "R U' R' U2 L' U' L U' y L U L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/up?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U L2 U L' U B' U' B",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/up?slot=br"
+        },
+        "BL": {
+          "alg": "y R U' R2 U' R U' B U B'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/up?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Ur",
+      "name": "corner oriented in x-slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "F2' D R2' B2' D2' B2' D B2' U B2' U' B2' L' R' F2' L' R' U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' U' L' U L R U' R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ur"
+        },
+        "FL": {
+          "alg": "R' U R U R U' R' L' U L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ur?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Ut",
+      "name": "corner oriented in x-slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "F2' D' L2' B2' U' B2' D L2' U' F2' R2' U2' L R F2' L' R' U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L' U' R' L U' R R U R'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ut"
+        },
+        "FL": {
+          "alg": "R U L R' U L' L' U' L",
+          "auf": "",
+          "etm": 9,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/ut?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Vb",
+      "name": "corner oriented in slot, edge oriented on top",
+      "basic": true,
+      "setup": "F' R U R' U' R' F R",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "y L' U L U y' R U' R'",
+          "auf": "U'",
+          "etm": 9,
+          "proUses": 93,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vb"
+        },
+        "FL": {
+          "alg": "y' R U' R' U' y L' U L",
+          "auf": "U",
+          "etm": 9,
+          "proUses": 93,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U' L' U' y' L' U L",
+          "auf": "U",
+          "etm": 9,
+          "proUses": 80,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vb?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U R U y R U' R'",
+          "auf": "U'",
+          "etm": 9,
+          "proUses": 80,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Vf",
+      "name": "corner oriented in slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "R F D R2' D' R' F' U' R2' B2' D L2' D' L2' D F2' D' L2' B2'",
+      "algDataDate": "2026-08-07",
+      "slots": {
+        "FR": {
+          "alg": "L' U' L U R U' R' U' y L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vf"
+        },
+        "FL": {
+          "alg": "R U R' U' L' U L U y' R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' u' L u L",
+          "auf": "",
+          "etm": 5,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vf?slot=br"
+        },
+        "BL": {
+          "alg": "R u R' u' R'",
+          "auf": "",
+          "etm": 5,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Vh",
+      "name": "corner oriented in slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "U' L2' F2' D' F2' R2' U F2' L2' B2' D2' L2' F L D F2' D' F' L",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' U R U' R' U' y L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vh"
+        },
+        "FL": {
+          "alg": "R' U R U' L' U L U y' R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vh?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L U R' U R U y R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vh?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' U' L U' L' U' y' L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vh?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Vl",
+      "name": "corner oriented in slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "R2' U F2' L2' D2' R2' D B2' U R2' U' B2' L' R' F2' L' R' U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "y L2 U L2' U' L2",
+          "auf": "",
+          "etm": 6,
+          "proUses": 13,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vl"
+        },
+        "FL": {
+          "alg": "y' R2 U' R2 U R2",
+          "auf": "",
+          "etm": 6,
+          "proUses": 13,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vl?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L2 U' L2' U L2",
+          "auf": "",
+          "etm": 6,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vl?slot=br"
+        },
+        "BL": {
+          "alg": "y R2 U R2 U' R2",
+          "auf": "",
+          "etm": 6,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Vm",
+      "name": "corner oriented in slot, edge misoriented on top",
+      "basic": true,
+      "setup": "F' U' F U R U R' U2'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' y U' L' U L",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 269,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vm"
+        },
+        "FL": {
+          "alg": "L' U L y' U R U' R'",
+          "auf": "U2",
+          "etm": 8,
+          "proUses": 269,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' D' L U L' D",
+          "auf": "U2",
+          "etm": 6,
+          "proUses": 110,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vm?slot=br"
+        },
+        "BL": {
+          "alg": "y D R' U' R D'",
+          "auf": "U2",
+          "etm": 6,
+          "proUses": 110,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Vn",
+      "name": "corner oriented in slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "D2' B2' L2' F2' U' L2' B2' D R2' F2' D F' R D R2' D' F' R",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "y R' u' R u R",
+          "auf": "",
+          "etm": 6,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vn"
+        },
+        "FL": {
+          "alg": "y' L u L' u' L'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vn?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R u R' u' R'",
+          "auf": "",
+          "etm": 6,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vn?slot=br"
+        },
+        "BL": {
+          "alg": "y L' u' L u L",
+          "auf": "",
+          "etm": 6,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Vp",
+      "name": "corner oriented in slot, edge misoriented in slot",
+      "basic": true,
+      "setup": "R U' R U2' F R2' F' U2' R2'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' y U L' U2 L U2 L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 27,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vp"
+        },
+        "FL": {
+          "alg": "L' U L y' U' R U2 R' U2 R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 27,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R' U R y' U' L U2 L' U2 L U' L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 17,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vp?slot=br"
+        },
+        "BL": {
+          "alg": "L U' L' y U R' U2 R U2 R' U R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 17,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Vr",
+      "name": "corner oriented in slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "R2' D R2' F2' D2' B2' U B2' U R2' U' B2' L' R' F2' L' R' U'",
+      "algDataDate": "2026-07-26",
+      "slots": {
+        "FR": {
+          "alg": "R U' R' U' L U L' R U R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vr"
+        },
+        "FL": {
+          "alg": "L' U L U R' U' R L' U' L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vr?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L D R' U' R D'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vr?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' D' L U L' D",
+          "auf": "",
+          "etm": 8,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Vt",
+      "name": "corner oriented in slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "R2' U F2' L2' D2' R2' U R2' D R2' U' B2' L' R' F2' L' R' U'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "R2 U' R2' U R2",
+          "auf": "",
+          "etm": 5,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vt"
+        },
+        "FL": {
+          "alg": "L2 U L2 U' L2",
+          "auf": "",
+          "etm": 5,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vt?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L U L' U' y R U R2' U' R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vt?slot=br"
+        },
+        "BL": {
+          "alg": "y R' U' R U y' L' U' L2 U L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/vt?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Wb",
+      "name": "corner oriented in z-slot, edge oriented on top",
+      "basic": false,
+      "setup": "R2' D B2' L2' U L2' D' B2' U F2' D2' B2' L B2' D2' F2' R' U2'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": {
+          "alg": "R' U R U2 R U' R'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 37,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wb"
+        },
+        "FL": {
+          "alg": "L U' L' U2 L' U L",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 37,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' U2 R' U R",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 137,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wb?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L U2 L U' L'",
+          "auf": "U2",
+          "etm": 7,
+          "proUses": 137,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Wf",
+      "name": "corner oriented in z-slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "R F D R2' D' R' F U' R2' B2' D' L2' F2' D B2' R2' F2' U2' R2'",
+      "algDataDate": "2026-07-18",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": null,
+        "BL": null
+      }
+    },
+    {
+      "code": "Wh",
+      "name": "corner oriented in z-slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "R F D R2' D' R' F U' R2' B2' U' F2' R2' U B2' R2' F2' U2' R2'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U' L y' U2 R' U R L U' L'",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wh?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' y U2 L U' L' R' U R",
+          "auf": "",
+          "etm": 11,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wh?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Wj",
+      "name": "corner oriented in z-slot, edge oriented in slot",
+      "basic": false,
+      "setup": "U F2' D L2' D' F2' R2' U B2' U' R2' U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "R U R' D' R U' R' D",
+          "auf": "",
+          "etm": 8,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wj?slot=br"
+        },
+        "BL": {
+          "alg": "L' U' L D L' U L D'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Wl",
+      "name": "corner oriented in z-slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "R2' D B2' U2' B2' R2' U R2' U' R2' D' F2' L R F2' L' R' U'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "R U R' U' L U L' R' U R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wl?slot=br"
+        },
+        "BL": {
+          "alg": "L' U' L U R' U' R L U' L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Wm",
+      "name": "corner oriented in z-slot, edge misoriented on top",
+      "basic": false,
+      "setup": "D R2' F2' D F2' D' F2' U L2' B2' D2' L2' F R' U R U2' F U R U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y R U' R' L' U L",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 32,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wm"
+        },
+        "FL": {
+          "alg": "y' L' U L R U' R'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 32,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R' U R L U' L'",
+          "auf": "U'",
+          "etm": 7,
+          "proUses": 58,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wm?slot=br"
+        },
+        "BL": {
+          "alg": "y L U' L' R' U R",
+          "auf": "U",
+          "etm": 7,
+          "proUses": 58,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Wn",
+      "name": "corner oriented in z-slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "U F2' L2' D B2' R2' D' L2' F2' R2' U2' F R' D' F2' D F R'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "y R U R' U y' R U' R'",
+          "auf": "",
+          "etm": 9,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wn"
+        },
+        "FL": {
+          "alg": "y' L' U' L U' y L' U L",
+          "auf": "",
+          "etm": 9,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wn?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U R' y' U' L U' L'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 16,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wn?slot=br"
+        },
+        "BL": {
+          "alg": "L' U' L y U R' U R",
+          "auf": "",
+          "etm": 8,
+          "proUses": 16,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Wp",
+      "name": "corner oriented in z-slot, edge misoriented in slot",
+      "basic": false,
+      "setup": "U B2' U2' R2' U R2' U B2' U' F R D R2' D' F' R'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "y R U' R' U' L' U' L d R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wp"
+        },
+        "FL": {
+          "alg": "y' L' U L U R U R' d' L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R' U R U L U L' d' R' U R",
+          "auf": "",
+          "etm": 12,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wp?slot=br"
+        },
+        "BL": {
+          "alg": "y L U' L' U' R' U' R d L U' L'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Wr",
+      "name": "corner oriented in z-slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "R2' D L2' U L2' F2' U2' L2' D F2' L2' U' L R D2' L R' U'",
+      "algDataDate": "2026-08-07",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "R U' R' U2 L' U L R' U R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wr?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L U2 R U' R' L U' L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Wt",
+      "name": "corner oriented in z-slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "R2' U R2' U2' R2' F2' U F2' U' F2' U' F2' L R F2' L' R' U'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "R' U R R U2 R' U2 R U' R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wt"
+        },
+        "FL": {
+          "alg": "L U' L' L' U2 L U2 L' U L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 3,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wt?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "R U' R' R' U2 R U2 R' U R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 11,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wt?slot=br"
+        },
+        "BL": {
+          "alg": "L' U L L U2 L' U2 L U' L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 11,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/wt?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xb",
+      "name": "corner oriented in d-slot, edge oriented on top",
+      "basic": false,
+      "setup": "F2' L2' D2' L2' D' L2' F2' U2' B2' U R2' F2' L' B2' D2' F2' R' U2'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "y R' U R U' F U' F'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 18,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xb"
+        },
+        "FL": {
+          "alg": "y' L U' L' U F' U F",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 18,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xb?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R U' R' d L' U L",
+          "auf": "U'",
+          "etm": 8,
+          "proUses": 29,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xb?slot=br"
+        },
+        "BL": {
+          "alg": "y L' U L d' R U' R'",
+          "auf": "U",
+          "etm": 8,
+          "proUses": 29,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xb?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xf",
+      "name": "corner oriented in d-slot, edge misoriented in x-slot",
+      "basic": false,
+      "setup": "L2' U2' F2' U' F2' L2' U2' L2' U L2' F2' U' F L D F2' D' F' L'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' L' U L U F' U F",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xf"
+        },
+        "FL": {
+          "alg": "R' U R R U' R' U' F U' F'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xf?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' R U' R' U2 L' U L U' y' L' U L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xf?slot=br"
+        },
+        "BL": {
+          "alg": "y L' U L U2 R U' R' U y R U' R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 2,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xf?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xh",
+      "name": "corner oriented in d-slot, edge misoriented in d-slot",
+      "basic": false,
+      "setup": "U' B2' D' B2' U L2' R2' F2' U' F2' R2' U F' L D F2' D' F' L",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U L U2 R U2 R' U y R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xh?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U2 L' U2 L U' y' L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 5,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xh?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xj",
+      "name": "corner oriented in d-slot, edge oriented in slot",
+      "basic": false,
+      "setup": "R2' D R2' D2' L2' U' R2' U' L2' D B2' L R' U2' L' R'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L U L' R U' R' U2 R U' R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xj"
+        },
+        "FL": {
+          "alg": "R' U' R L' U L U2 L' U L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xj?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L R' U R U2 R' U R",
+          "auf": "",
+          "etm": 10,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xj?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' L U' L' U2 L U' L'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 4,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xj?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xl",
+      "name": "corner oriented in d-slot, edge oriented in x-slot",
+      "basic": false,
+      "setup": "D' F2' R2' U2' L2' U' L2' U2' B2' U' B2' U2' L' R' F2' L R'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "L U L' y U L U L2' U' L",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xl"
+        },
+        "FL": {
+          "alg": "R' U' R y' U' R' U' R2 U R'",
+          "auf": "",
+          "etm": 10,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xl?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "y' L' U' L y R U' R' U' L' U L y' L U2 L'",
+          "auf": "",
+          "etm": 16,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xl?slot=br"
+        },
+        "BL": {
+          "alg": "y R U R' y' L' U L U R U' R' y R' U2 R",
+          "auf": "",
+          "etm": 16,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xl?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xm",
+      "name": "corner oriented in d-slot, edge misoriented on top",
+      "basic": false,
+      "setup": "R' U' B' R2' B R U' B D2' F L2' F' U2' D2' R2' B R2' B' R2' U'",
+      "algDataDate": "2026-08-29",
+      "slots": {
+        "FR": {
+          "alg": "L U' L' y U L' U L",
+          "auf": "",
+          "etm": 8,
+          "proUses": 16,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xm"
+        },
+        "FL": {
+          "alg": "R' U R y' U' R U' R'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 16,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xm?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L y' U' L U' L'",
+          "auf": "",
+          "etm": 8,
+          "proUses": 94,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xm?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' y U R' U R",
+          "auf": "",
+          "etm": 8,
+          "proUses": 94,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xm?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xn",
+      "name": "corner oriented in d-slot, edge misoriented in z-slot",
+      "basic": false,
+      "setup": "D' B2' L2' U F2' D2' R2' D' F2' U L2' U F' R' D' F2' D F R'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "L' U L U2 R U' R' U y R U' R'",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xn?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' U2 L' U L U' y' L' U L",
+          "auf": "",
+          "etm": 12,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xn?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xp",
+      "name": "corner oriented in d-slot, edge misoriented in slot",
+      "basic": false,
+      "setup": "L2' U' R2' U R2' U' R2' U L2' U' R2' U F R D R2' D' F' R'",
+      "algDataDate": "2026-07-24",
+      "slots": {
+        "FR": {
+          "alg": "y R' U R U y L U L' U y' L' U' L",
+          "auf": "",
+          "etm": 14,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xp"
+        },
+        "FL": {
+          "alg": "y' L U' L' U' y' R' U' R U' y R U R'",
+          "auf": "",
+          "etm": 14,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xp?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U L y' U L U L' U y' L' U' L",
+          "auf": "",
+          "etm": 13,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xp?slot=br"
+        },
+        "BL": {
+          "alg": "R U' R' y U' R' U' R U' y R U R'",
+          "auf": "",
+          "etm": 13,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xp?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xr",
+      "name": "corner oriented in d-slot, edge oriented in d-slot",
+      "basic": false,
+      "setup": "D R2' U2' B2' U R2' D2' R2' B2' U' B2' U2' L' R' F2' L R'",
+      "algDataDate": "2026-08-16",
+      "slots": {
+        "FR": {
+          "alg": "L U2 L' U R U' R'",
+          "auf": "",
+          "etm": 7,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xr"
+        },
+        "FL": {
+          "alg": "R' U2 R U' L' U L",
+          "auf": "",
+          "etm": 7,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xr?slot=fl",
+          "mirroredFrom": "FR"
+        },
+        "BR": {
+          "alg": "L' U' L U2 R' U R",
+          "auf": "",
+          "etm": 7,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xr?slot=br"
+        },
+        "BL": {
+          "alg": "R U R' U2 L U' L'",
+          "auf": "",
+          "etm": 7,
+          "proUses": 6,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xr?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    },
+    {
+      "code": "Xt",
+      "name": "corner oriented in d-slot, edge oriented in z-slot",
+      "basic": false,
+      "setup": "U' R2' B2' D2' B2' D' R2' D2' B2' U' B2' U2' L' R' F2' L R'",
+      "algDataDate": "2026-08-10",
+      "slots": {
+        "FR": null,
+        "FL": null,
+        "BR": {
+          "alg": "R U R' y' L' U L U R U' R' y R' U2 R",
+          "auf": "",
+          "etm": 15,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xt?slot=br"
+        },
+        "BL": {
+          "alg": "L' U' L y R U' R' U' L' U L y' L U2 L'",
+          "auf": "",
+          "etm": 15,
+          "proUses": 1,
+          "sourceUrl": "https://speedcube.quest/algorithms/3x3/f2l/xt?slot=bl",
+          "mirroredFrom": "BR"
+        }
+      }
+    }
+  ]
+}

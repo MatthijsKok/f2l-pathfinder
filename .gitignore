@@ -1,0 +1,10 @@
+.agents/skills/modern-web-guidance/
+
+node_modules/
+dist/
+
+.cache/
+playwright-report/
+test-results/
+.DS_Store
+*.tmp
