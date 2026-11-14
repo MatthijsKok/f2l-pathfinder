@@ -11,10 +11,10 @@ interface ScramblePanelProps {
   result: SearchResult<unknown, unknown> | null;
   cases: readonly F2LCase[];
   advanced: boolean;
-  onCalculate(): void;
-  onGenerate(): void;
-  onCancel(): void;
-  onAdvancedChange(advanced: boolean): void;
+  onCalculate: () => void;
+  onGenerate: () => void;
+  onCancel: () => void;
+  onAdvancedChange: (advanced: boolean) => void;
 }
 
 export function ScramblePanel({

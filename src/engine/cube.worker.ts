@@ -20,7 +20,7 @@ const models = new Map<boolean, ReturnType<typeof createF2LModel>>();
 type ProgressCallback = ((expanded: number) => void) & ProxyMarked;
 
 const engine = {
-  async generate(preset?: string): Promise<string> {
+  generate: async (preset?: string): Promise<string> => {
     const kpuzzle = await kpuzzlePromise;
     if (preset === undefined) return crossSolvedScramble(kpuzzle);
     if (preset.length > 5000) throw new Error("Scramble is too long");
@@ -30,7 +30,7 @@ const engine = {
     return scramble;
   },
 
-  async solve(scramble: string, advanced: boolean, onProgress: Remote<ProgressCallback>) {
+  solve: async (scramble: string, advanced: boolean, onProgress: Remote<ProgressCallback>) => {
     try {
       const kpuzzle = await kpuzzlePromise;
       const initial = whiteDownSolved(kpuzzle).applyAlg(scramble);

@@ -45,7 +45,7 @@ export function App() {
           cases={catalog.cases}
           advanced={advanced}
           onCalculate={() => {
-            if (engine.scramble !== null) engine.solve(engine.scramble, advanced);
+            if (engine.scramble !== null) void engine.solve(engine.scramble, advanced);
           }}
           onGenerate={engine.generate}
           onCancel={engine.cancel}

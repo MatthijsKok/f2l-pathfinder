@@ -6,7 +6,7 @@ interface StateViewerProps {
   scramble: string | null;
   moves: readonly string[];
   position: number;
-  onSelect(position: number): void;
+  onSelect: (position: number) => void;
 }
 
 function describeInspection(inspection: CubeInspectionState): string {

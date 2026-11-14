@@ -4,7 +4,7 @@ interface SolutionPathProps {
   result: { cost: number; expanded: number } | null;
   groups: readonly PlaybackGroup[];
   position: number;
-  onSelect(position: number): void;
+  onSelect: (position: number) => void;
 }
 
 export function SolutionPath({ result, groups, position, onSelect }: SolutionPathProps) {

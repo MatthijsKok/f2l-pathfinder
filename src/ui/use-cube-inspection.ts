@@ -16,6 +16,7 @@ export type CubeInspectionState =
 
 export function useCubeInspection(scramble: string | null, prefix: string): CubeInspectionState {
   const [puzzle, setPuzzle] = useState<PuzzleLoad>({ status: "loading" });
+
   useEffect(() => {
     let disposed = false;
     void cube3x3x3.kpuzzle().then(
@@ -35,6 +36,7 @@ export function useCubeInspection(scramble: string | null, prefix: string): Cube
       disposed = true;
     };
   }, []);
+
   if (scramble === null) return { status: "waiting" };
   if (puzzle.status !== "ready") return puzzle;
   try {
