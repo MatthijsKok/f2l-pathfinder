@@ -16,6 +16,7 @@
     "check": "pnpm lint && pnpm format:check && pnpm test && pnpm build"
   },
   "dependencies": {
+    "comlink": "4.4.2",
     "cubing": "0.66.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

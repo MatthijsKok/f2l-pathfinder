@@ -1,3 +1,4 @@
+import { expose, releaseProxy, type ProxyMarked, type Remote } from "comlink";
 import { cube3x3x3 } from "cubing/puzzles";
 import { setSearchDebug } from "cubing/search";
 import catalogJson from "../data/f2l.json";
@@ -6,11 +7,8 @@ import { createF2LModel, hasWhiteCross, whiteDownSolved } from "../core/cube.ts"
 import { crossSolvedScramble } from "../core/scramble.ts";
 import { normalizeScrambleNotation } from "../core/notation.ts";
 import { shortestPath } from "../core/search.ts";
-import type { EngineRequest, EngineResponse } from "./messages.ts";
 
 const catalog = catalogJson as F2LCatalog;
-const port = self as unknown as Pick<Worker, "postMessage" | "onmessage">;
-const send = (response: EngineResponse) => port.postMessage(response);
 setSearchDebug({
   logPerf: false,
   scramblePrefetchLevel: "none",
@@ -19,43 +17,43 @@ setSearchDebug({
 const kpuzzlePromise = cube3x3x3.kpuzzle();
 const models = new Map<boolean, ReturnType<typeof createF2LModel>>();
 
-port.onmessage = async ({ data }: MessageEvent<EngineRequest>) => {
-  if (!data || !Number.isInteger(data.id) || (data.type !== "scramble" && data.type !== "solve"))
-    return;
-  try {
+type ProgressCallback = ((expanded: number) => void) & ProxyMarked;
+
+const engine = {
+  async generate(preset?: string): Promise<string> {
     const kpuzzle = await kpuzzlePromise;
-    if (data.type === "scramble") {
-      let scramble: string;
-      if (data.preset !== undefined) {
-        if (data.preset.length > 5000) throw new Error("Scramble is too long");
-        scramble = normalizeScrambleNotation(data.preset);
-        if (!hasWhiteCross(whiteDownSolved(kpuzzle).applyAlg(scramble)))
-          throw new Error("This scramble does not leave the white cross solved");
-      } else scramble = await crossSolvedScramble(kpuzzle);
-      send({ id: data.id, type: "scramble", scramble });
-      return;
+    if (preset === undefined) return crossSolvedScramble(kpuzzle);
+    if (preset.length > 5000) throw new Error("Scramble is too long");
+    const scramble = normalizeScrambleNotation(preset);
+    if (!hasWhiteCross(whiteDownSolved(kpuzzle).applyAlg(scramble)))
+      throw new Error("This scramble does not leave the white cross solved");
+    return scramble;
+  },
+
+  async solve(scramble: string, advanced: boolean, onProgress: Remote<ProgressCallback>) {
+    try {
+      const kpuzzle = await kpuzzlePromise;
+      const initial = whiteDownSolved(kpuzzle).applyAlg(scramble);
+      if (!hasWhiteCross(initial)) throw new Error("The initial white cross is not solved");
+      const model = models.getOrInsertComputed(advanced, (advanced) =>
+        createF2LModel(
+          kpuzzle,
+          catalog.cases.filter((entry) => advanced || entry.basic),
+        ),
+      );
+      return shortestPath(model.problem, model.stateFromPattern(initial), {
+        maxExpanded: 750_000,
+        maxDurationMs: 30_000,
+        onProgress: (expanded) => {
+          void onProgress(expanded);
+        },
+      });
+    } finally {
+      onProgress[releaseProxy]();
     }
-    const initial = whiteDownSolved(kpuzzle).applyAlg(data.scramble);
-    if (!hasWhiteCross(initial)) throw new Error("The initial white cross is not solved");
-    const model = models.getOrInsertComputed(data.advanced, (advanced) =>
-      createF2LModel(
-        kpuzzle,
-        catalog.cases.filter((entry) => advanced || entry.basic),
-      ),
-    );
-    const started = performance.now();
-    const result = shortestPath(model.problem, model.stateFromPattern(initial), {
-      maxExpanded: 750_000,
-      maxDurationMs: 30_000,
-      onProgress: (expanded) => send({ id: data.id, type: "progress", expanded }),
-    });
-    send({ id: data.id, type: "result", result, elapsedMs: performance.now() - started });
-  } catch (error) {
-    console.error(error instanceof Error ? error.stack : error);
-    send({
-      id: data.id,
-      type: "error",
-      message: error instanceof Error ? error.message : String(error),
-    });
-  }
+  },
 };
+
+export type CubeEngine = typeof engine;
+
+expose(engine);

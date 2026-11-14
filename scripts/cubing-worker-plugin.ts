@@ -3,7 +3,7 @@ import type { Plugin } from "vite";
 
 /** Bind cubing.js's worker URL to an actual bundled worker, not the caller's bundle.
  * Its esbuild fallback exports import.meta.url; when inlined into our worker,
- * that can point back to our own protocol instead of cubing.js's Comlink API.
+ * that can point back to our application's API instead of cubing.js's search API.
  */
 export function cubingWorkerPlugin(): Plugin {
   const virtualId = "\0cubing-search-worker-url";

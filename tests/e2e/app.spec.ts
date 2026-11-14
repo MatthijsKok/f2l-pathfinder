@@ -56,6 +56,67 @@ test("uses the local catalog, calculates a path, and shows a selectable final st
   expect(errors).toEqual([]);
 });
 
+test("invalid presets surface worker exceptions and allow generating a new scramble", async ({
+  page,
+}) => {
+  await page.goto("/?scramble=R");
+  await expect(page.locator(".scramble-panel").getByRole("status")).toHaveText(
+    "This scramble does not leave the white cross solved",
+  );
+  await page.getByRole("button", { name: "New scramble" }).click();
+  await expect(page.getByRole("button", { name: "Calculate best path" })).toBeEnabled();
+  await expect(page.getByTestId("cube-caption")).toContainText("White cross solved");
+  await expect(page.locator(".scramble-panel").getByRole("status")).toBeEmpty();
+});
+
+test("a worker startup failure clears busy state and can be retried", async ({ page }) => {
+  await page.route("**/assets/cube.worker-*.js", (route) => route.abort());
+  await page.goto("/?scramble=");
+  await expect(page.locator(".scramble-panel").getByRole("status")).toHaveText(
+    "The cube worker could not start",
+  );
+  await expect(page.getByRole("button", { name: "New scramble" })).toBeEnabled();
+  await page.unroute("**/assets/cube.worker-*.js");
+  await page.getByRole("button", { name: "New scramble" }).click();
+  await expect(page.getByRole("button", { name: "Calculate best path" })).toBeEnabled();
+  await expect(page.getByTestId("cube-caption")).toContainText("White cross solved");
+});
+
+test("a cancelled search can be restarted without stale results or errors", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.addInitScript(() => {
+    const NativeWorker = window.Worker;
+    window.Worker = class extends NativeWorker {
+      postMessage(message: unknown, transfer: Transferable[]): void;
+      postMessage(message: unknown, options?: StructuredSerializeOptions): void;
+      postMessage(message: unknown, options: Transferable[] | StructuredSerializeOptions = []) {
+        const send = () => {
+          if (Array.isArray(options)) super.postMessage(message, options);
+          else super.postMessage(message, options);
+        };
+        // Give the cancel button a deterministic window, even for a tiny search.
+        const request = message as { path?: string[] };
+        if (request.path?.[0] === "solve") setTimeout(send, 500);
+        else send();
+      }
+    };
+  });
+  await page.goto(`/?scramble=${encodeURIComponent("R U' R'")}`);
+  const calculate = page.getByRole("button", { name: "Calculate best path" });
+  await calculate.click();
+  await page.getByRole("button", { name: "Cancel search" }).click();
+  await expect(page.locator(".scramble-panel").getByRole("status")).toHaveText("Search cancelled.");
+  await expect(calculate).toBeEnabled();
+  await expect(page.getByTestId("path-cost")).toHaveCount(0);
+  await calculate.click();
+  await expect(page.getByTestId("path-cost")).toHaveText("3 ETM");
+  await expect(page.locator(".scramble-panel").getByRole("status")).toHaveText(
+    "Lowest-cost path found: 3 ETM.",
+  );
+  expect(errors).toEqual([]);
+});
+
 test("an already-solved cube reports zero action counts", async ({ page }) => {
   await page.goto("/?scramble=");
   await page.getByRole("button", { name: "Calculate best path" }).click();

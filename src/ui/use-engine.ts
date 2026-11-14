@@ -1,79 +1,91 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { EngineRequest, EngineResponse } from "../engine/messages.ts";
+import { createEngineClient, type EngineClient } from "../engine/engine-client.ts";
 import type { CubeState, F2LAction } from "../core/cube.ts";
 import type { SearchResult } from "../core/search.ts";
 
-type Request =
-  | { type: "scramble"; preset?: string }
-  | { type: "solve"; scramble: string; advanced: boolean };
+type Operation = "scramble" | "solve";
 
 export function useEngine() {
-  const workerRef = useRef<Worker | null>(null);
-  const requestId = useRef(0);
+  const clientRef = useRef<EngineClient | null>(null);
+  const activeTask = useRef<object | null>(null);
   const [scramble, setScramble] = useState<string | null>(null);
-  const [busy, setBusy] = useState<"scramble" | "solve" | null>("scramble");
+  const [busy, setBusy] = useState<Operation | null>("scramble");
   const [error, setError] = useState<string | null>(null);
   const [expanded, setExpanded] = useState(0);
   const [result, setResult] = useState<SearchResult<CubeState, F2LAction> | null>(null);
 
-  const send = useCallback((request: Request) => {
-    if (!workerRef.current) {
-      const worker = new Worker(new URL("../engine/cube.worker.ts", import.meta.url), {
-        type: "module",
-      });
-      worker.onmessage = ({ data }: MessageEvent<EngineResponse>) => {
-        if (data.id !== requestId.current) return;
-        if (data.type === "progress") {
-          setExpanded(data.expanded);
-          return;
-        }
-        setBusy(null);
-        if (data.type === "error") setError(data.message);
-        else if (data.type === "scramble") setScramble(data.scramble);
-        else {
-          setResult(data.result);
-          setExpanded(data.result.expanded);
-        }
-      };
-      worker.onerror = (event) => {
-        if (workerRef.current !== worker) return;
-        worker.terminate();
-        workerRef.current = null;
-        setBusy(null);
-        setError(event.message || "The cube worker could not start");
-      };
-      workerRef.current = worker;
-    }
-    setError(null);
-    setResult(null);
-    setExpanded(0);
-    setBusy(request.type);
-    workerRef.current.postMessage({ ...request, id: ++requestId.current } satisfies EngineRequest);
+  const stop = useCallback(() => {
+    activeTask.current = null;
+    clientRef.current?.dispose();
+    clientRef.current = null;
   }, []);
-  const generate = useCallback(() => send({ type: "scramble" }), [send]);
+
+  const run = useCallback(
+    async <T>(
+      operation: Operation,
+      task: (client: EngineClient, onProgress: (expanded: number) => void) => Promise<T>,
+      onSuccess: (value: T) => void,
+    ) => {
+      const current = {};
+      activeTask.current = current;
+      const isCurrent = () => activeTask.current === current;
+      setError(null);
+      setResult(null);
+      setExpanded(0);
+      setBusy(operation);
+      try {
+        const client = (clientRef.current ??= createEngineClient());
+        const value = await task(client, (expanded) => {
+          if (isCurrent()) setExpanded(expanded);
+        });
+        if (isCurrent()) onSuccess(value);
+      } catch (error) {
+        if (isCurrent()) {
+          setError(error instanceof Error ? error.message : String(error));
+          stop();
+          setBusy(null);
+        }
+      } finally {
+        if (isCurrent()) {
+          activeTask.current = null;
+          setBusy(null);
+        }
+      }
+    },
+    [stop],
+  );
+
+  const generate = useCallback(
+    () => run("scramble", (client) => client.generate(), setScramble),
+    [run],
+  );
   const solve = useCallback(
-    (scramble: string, advanced: boolean) => send({ type: "solve", scramble, advanced }),
-    [send],
+    (scramble: string, advanced: boolean) =>
+      run(
+        "solve",
+        (client, onProgress) => client.solve(scramble, advanced, onProgress),
+        (result) => {
+          setResult(result);
+          setExpanded(result.expanded);
+        },
+      ),
+    [run],
   );
   const clearResult = useCallback(() => {
     setResult(null);
     setError(null);
   }, []);
   const cancel = useCallback(() => {
-    requestId.current++;
-    workerRef.current?.terminate();
-    workerRef.current = null;
+    stop();
     setBusy(null);
     setError("Search cancelled.");
-  }, []);
+  }, [stop]);
+
   useEffect(() => {
     const preset = new URLSearchParams(window.location.search).get("scramble") ?? undefined;
-    send({ type: "scramble", preset });
-    return () => {
-      requestId.current++;
-      workerRef.current?.terminate();
-      workerRef.current = null;
-    };
-  }, [send]);
+    void run("scramble", (client) => client.generate(preset), setScramble);
+    return stop;
+  }, [run, stop]);
+
   return { scramble, busy, error, expanded, result, generate, solve, cancel, clearResult };
 }
