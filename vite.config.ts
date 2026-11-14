@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [react(), cubingWorkerPlugin()],
   // cubing.js resolves its own worker entry relative to its ESM modules.
   optimizeDeps: { exclude: ["cubing"] },
-  build: { target: "es2022" },
+  build: { target: "esnext" },
   worker: { format: "es", plugins: () => [cubingWorkerPlugin()] },
 });

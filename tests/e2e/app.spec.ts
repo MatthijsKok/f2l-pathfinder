@@ -13,6 +13,7 @@ test("uses the local catalog, calculates a path, and shows a selectable final st
   await expect(page.getByTestId("scramble")).toHaveText("R U' R'");
   await page.getByRole("button", { name: "Calculate best path" }).click();
   await expect(page.getByTestId("path-cost")).toHaveText("3 ETM");
+  await expect(page.getByText(/1 case applications · 0 U turns/)).toBeVisible();
   const move = page.getByRole("button", { name: "Move 1: R", exact: true });
   await move.click();
   await expect(move).toHaveAttribute("aria-pressed", "true");
@@ -45,7 +46,22 @@ test("uses the local catalog, calculates a path, and shows a selectable final st
   await page.getByRole("button", { name: "Final state", exact: true }).click();
   await expect(page.getByTestId("cube-caption")).toContainText("4 / 4 pairs solved");
   await expect.poll(renderedPattern).toEqual(base.patternData);
+  // Compile the restricted model, then reuse the cached advanced model.
+  for (const advanced of [false, true]) {
+    await page.getByLabel("Include advanced wrong-slot cases").setChecked(advanced);
+    await page.getByRole("button", { name: "Calculate best path" }).click();
+    await expect(page.getByTestId("path-cost")).toHaveText("3 ETM");
+    await expect(page.getByText(/1 case applications · 0 U turns/)).toBeVisible();
+  }
   expect(errors).toEqual([]);
+});
+
+test("an already-solved cube reports zero action counts", async ({ page }) => {
+  await page.goto("/?scramble=");
+  await page.getByRole("button", { name: "Calculate best path" }).click();
+  await expect(page.getByTestId("path-cost")).toHaveText("0 ETM");
+  await expect(page.getByText(/0 case applications · 0 U turns/)).toBeVisible();
+  await expect(page.getByText("The first two layers are already solved.")).toBeVisible();
 });
 
 test("generates a real random cross-solved scramble and fits a narrow viewport", async ({

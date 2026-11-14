@@ -37,14 +37,12 @@ port.onmessage = async ({ data }: MessageEvent<EngineRequest>) => {
     }
     const initial = whiteDownSolved(kpuzzle).applyAlg(data.scramble);
     if (!hasWhiteCross(initial)) throw new Error("The initial white cross is not solved");
-    let model = models.get(data.advanced);
-    if (!model) {
-      model = createF2LModel(
+    const model = models.getOrInsertComputed(data.advanced, (advanced) =>
+      createF2LModel(
         kpuzzle,
-        catalog.cases.filter((entry) => data.advanced || entry.basic),
-      );
-      models.set(data.advanced, model);
-    }
+        catalog.cases.filter((entry) => advanced || entry.basic),
+      ),
+    );
     const started = performance.now();
     const result = shortestPath(model.problem, model.stateFromPattern(initial), {
       maxExpanded: 750_000,

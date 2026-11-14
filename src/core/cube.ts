@@ -209,7 +209,7 @@ export function createF2LModel(kpuzzle: KPuzzle, cases: readonly F2LCase[]) {
         }
         const lookup = lookups[frame]![slotIndex]!;
         const key = c * 24 + e;
-        lookup.set(key, [...(lookup.get(key) ?? []), move]);
+        lookup.getOrInsertComputed(key, () => []).push(move);
       }
     }
   }

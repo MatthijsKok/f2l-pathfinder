@@ -84,9 +84,10 @@ export async function readLiveTopAlgorithm(
   else await cell.locator(".sa-run, .sa-move").first().click();
   await page.locator("twisty-player").first().waitFor({ state: "attached" });
   const parsed = await page.evaluate(async () => {
-    const table = [...document.querySelectorAll("table")].find((table) =>
-      table.querySelector("thead")?.textContent?.includes("ETM"),
-    );
+    const table = document
+      .querySelectorAll("table")
+      .values()
+      .find((table) => table.querySelector("thead")?.textContent?.includes("ETM"));
     const headers = [...(table?.querySelectorAll("thead th") ?? [])];
     const metricIndex = headers.findIndex((cell) => cell.textContent?.trim() === "ETM");
     const row = table?.querySelector<HTMLTableRowElement>("tbody tr[data-alg-row]");

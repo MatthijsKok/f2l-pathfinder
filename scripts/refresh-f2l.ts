@@ -29,11 +29,13 @@ try {
       const doc = new DOMParser().parseFromString(html, "text/html");
       return [
         ...new Set(
-          [...doc.querySelectorAll("a[href]")]
+          doc
+            .querySelectorAll("a[href]")
+            .values()
             .map(
               (a) => /^\/algorithms\/3x3\/f2l\/([a-z]{2})$/.exec(a.getAttribute("href") ?? "")?.[1],
             )
-            .filter((code): code is string => !!code),
+            .filter((code) => code !== undefined),
         ),
       ].sort();
     },
@@ -41,9 +43,8 @@ try {
   );
   if (codes.length < 167)
     throw new Error(`Only found ${codes.length} cases; source overview may have changed`);
-  const selected = values.case
-    ? codes.filter((code) => code === values.case!.toLowerCase())
-    : codes;
+  const requestedCase = values.case?.toLowerCase();
+  const selected = requestedCase ? codes.filter((code) => code === requestedCase) : codes;
   if (!selected.length) throw new Error(`Unknown case ${values.case}`);
 
   async function scrapeSlot(code: string, slot: "FR" | "BR") {
@@ -130,11 +131,12 @@ try {
   // Verify costs, all four orientations, cross preservation and the actual source
   // case's corner/edge preconditions before atomically replacing a good snapshot.
   createF2LModel(await cube3x3x3.kpuzzle(), cases);
+  const sourceDataDates = [...dates].sort();
   const catalog: F2LCatalog = {
     schemaVersion: 1,
     fetchedAt: new Date().toISOString(),
-    algDataDate: [...dates].sort().at(-1)!,
-    sourceDataDates: [...dates].sort(),
+    algDataDate: sourceDataDates.at(-1)!,
+    sourceDataDates,
     source: base,
     ranking:
       "First rendered Pro usage row; mirror slots pooled, front/back separate; default reductions enabled",

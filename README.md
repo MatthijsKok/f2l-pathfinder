@@ -4,7 +4,9 @@ A small TypeScript/React app for exploring the **lowest-cost CFOP F2L path** on 
 
 ## Run
 
-Use a recent Node.js version (22.18+; Node 24/26 recommended) and pnpm.
+Use Node.js 26 LTS and pnpm.
+
+This personal project supports only the latest stable browser versions. TypeScript's `target` and `lib`, and Vite's build target, are all `ESNext`.
 
 ```sh
 pnpm install

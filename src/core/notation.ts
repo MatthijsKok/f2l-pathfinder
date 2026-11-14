@@ -28,12 +28,13 @@ export function mirrorAlg(alg: string, plane: "LR" | "FB"): string {
       ? { R: "L", L: "R", r: "l", l: "r", Rw: "Lw", Lw: "Rw" }
       : { F: "B", B: "F", f: "b", b: "f", Fw: "Bw", Bw: "Fw" };
   const unchangedDirection = new Set(plane === "LR" ? ["M", "x"] : ["S", "z"]);
-  return [...new Alg(alg).experimentalExpand()]
+  return Iterator.from(new Alg(alg).experimentalExpand())
     .map((node) => {
       if (!(node instanceof Move)) throw new Error("Only move algorithms can be mirrored");
       const family = node.family;
       const amount = unchangedDirection.has(family) ? node.amount : -node.amount;
       return new Move(swapped[family] ?? family, amount === -2 ? 2 : amount).toString();
     })
+    .toArray()
     .join(" ");
 }

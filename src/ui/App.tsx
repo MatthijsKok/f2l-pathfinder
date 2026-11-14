@@ -25,9 +25,10 @@ export function App() {
   const groups = useMemo(() => {
     let offset = 0;
     return (solved?.actions ?? []).map((action) => {
-      const moves = [...new Alg(action.alg).experimentalExpand()]
-        .filter((node): node is Move => node instanceof Move)
-        .map((move) => move.toString());
+      const moves = Iterator.from(new Alg(action.alg).experimentalExpand())
+        .filter((node) => node instanceof Move)
+        .map((move) => move.toString())
+        .toArray();
       const start = offset;
       offset += moves.length;
       return { action, moves, start, end: offset };
@@ -49,10 +50,10 @@ export function App() {
   }
   const included = catalog.cases.filter((entry) => advanced || entry.basic);
   const caseCount = included.length;
-  const unavailableCount = included.reduce(
-    (count, entry) => count + Object.values(entry.slots).filter((alg) => alg === null).length,
-    0,
-  );
+  const unavailableCount = included
+    .flatMap((entry) => Object.values(entry.slots))
+    .filter((alg) => alg === null).length;
+  const actionsByKind = Object.groupBy(solved?.actions ?? [], (action) => action.kind);
   const status =
     engine.error ??
     (engine.result?.status === "unreachable"
@@ -242,9 +243,9 @@ export function App() {
             ) : (
               <>
                 <p className="help">
-                  {solved.actions.filter((action) => action.kind === "case").length} case
-                  applications · {solved.actions.filter((action) => action.kind === "u").length} U
-                  turns · {solved.expanded.toLocaleString()} states expanded
+                  {actionsByKind.case?.length ?? 0} case applications ·{" "}
+                  {actionsByKind.u?.length ?? 0} U turns · {solved.expanded.toLocaleString()} states
+                  expanded
                 </p>
                 {groups.length === 0 && <p>The first two layers are already solved.</p>}
                 <ol className="path-list" role="list">
