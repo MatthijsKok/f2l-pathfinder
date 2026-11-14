@@ -1,4 +1,3 @@
-import { Alg, Move } from "cubing/alg";
 import type { KPuzzle } from "cubing/kpuzzle";
 import { cube3x3x3 } from "cubing/puzzles";
 import { useEffect, useMemo, useState } from "react";
@@ -6,6 +5,7 @@ import catalogJson from "../data/f2l.json";
 import type { F2LCatalog } from "../core/catalog.ts";
 import { hasWhiteCross, solvedSlots, whiteDownSolved } from "../core/cube.ts";
 import { CubeView } from "./CubeView.tsx";
+import { buildPlayback } from "./playback.ts";
 import { useEngine } from "./use-engine.ts";
 
 const catalog = catalogJson as F2LCatalog;
@@ -22,19 +22,7 @@ export function App() {
     setSelected(0);
   }, [engine.result, engine.scramble]);
   const solved = engine.result?.status === "solved" ? engine.result : null;
-  const groups = useMemo(() => {
-    let offset = 0;
-    return (solved?.actions ?? []).map((action) => {
-      const moves = Iterator.from(new Alg(action.alg).experimentalExpand())
-        .filter((node) => node instanceof Move)
-        .map((move) => move.toString())
-        .toArray();
-      const start = offset;
-      offset += moves.length;
-      return { action, moves, start, end: offset };
-    });
-  }, [solved]);
-  const moves = groups.flatMap((group) => group.moves);
+  const { groups, moves } = useMemo(() => buildPlayback(solved?.actions ?? []), [solved]);
   const position = Math.min(selected, moves.length);
   const prefix = moves.slice(0, position).join(" ");
   let pairCount = 0;
