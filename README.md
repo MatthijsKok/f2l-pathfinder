@@ -116,6 +116,10 @@ pnpm check        # oxlint, oxfmt check, Vitest tests, typecheck, production bui
 pnpm format
 ```
 
+React Compiler is enabled for the app and browser component tests, with recoverable diagnostics logged so skipped components and hooks remain visible.
+Rely on compiler memoization for derived values and event handlers.
+Oxlint enforces hook order and dependencies alongside React correctness rules.
+
 Tests are co-located with the code they exercise. Vitest runs `*.test.ts` in Node and `*.browser.test.tsx` in Chromium using [Vitest Browser Mode and `vitest-browser-react`](https://vitest.dev/guide/browser/component-testing). Component tests use real interactions, not mocked React hooks or HTML-string assertions. Playwright E2E tests remain in `tests/e2e/`; `pnpm build` type-checks all tests as well as the app.
 
 The tests cover dynamic state-dependent costs, U alignment, restricted sets, cycles/duplicate states, invalid costs, budget exhaustion, literal ETM, actual cubing.js replay, catalog validation, constrained-state legality, and executable scrambles. The browser test blocks SpeedCube Quest requests to verify that runtime does not depend on scraping.

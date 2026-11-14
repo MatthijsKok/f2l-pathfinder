@@ -13,7 +13,7 @@ export default defineConfig({
         },
       },
       {
-        plugins: [react({ compiler: true })],
+        plugins: [react({ compiler: { logDiagnostics: true } })],
         optimizeDeps: { exclude: ["cubing"] },
         test: {
           name: "browser",

@@ -55,31 +55,31 @@ export function useEngine() {
     [stop],
   );
 
-  const generate = useCallback(
-    () => run("scramble", (client) => client.generate(), setScramble),
-    [run],
-  );
-  const solve = useCallback(
-    (scramble: string, advanced: boolean) =>
-      run(
-        "solve",
-        (client, onProgress) => client.solve(scramble, advanced, onProgress),
-        (result) => {
-          setResult(result);
-          setExpanded(result.expanded);
-        },
-      ),
-    [run],
-  );
-  const clearResult = useCallback(() => {
+  function generate() {
+    return run("scramble", (client) => client.generate(), setScramble);
+  }
+
+  function solve(scramble: string, advanced: boolean) {
+    return run(
+      "solve",
+      (client, onProgress) => client.solve(scramble, advanced, onProgress),
+      (result) => {
+        setResult(result);
+        setExpanded(result.expanded);
+      },
+    );
+  }
+
+  function clearResult() {
     setResult(null);
     setError(null);
-  }, []);
-  const cancel = useCallback(() => {
+  }
+
+  function cancel() {
     stop();
     setBusy(null);
     setError("Search cancelled.");
-  }, [stop]);
+  }
 
   useEffect(() => {
     const preset = new URLSearchParams(window.location.search).get("scramble") ?? undefined;

@@ -1,6 +1,6 @@
 import type { KPuzzle } from "cubing/kpuzzle";
 import { cube3x3x3 } from "cubing/puzzles";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { inspectCube } from "./cube-inspection.ts";
 import type { CubeInspection } from "./cube-inspection.ts";
 
@@ -35,16 +35,14 @@ export function useCubeInspection(scramble: string | null, prefix: string): Cube
       disposed = true;
     };
   }, []);
-  return useMemo<CubeInspectionState>(() => {
-    if (scramble === null) return { status: "waiting" };
-    if (puzzle.status !== "ready") return puzzle;
-    try {
-      return inspectCube(puzzle.kpuzzle, scramble, prefix);
-    } catch (error) {
-      return {
-        status: "error",
-        message: `Could not inspect cube state: ${error instanceof Error ? error.message : String(error)}`,
-      };
-    }
-  }, [puzzle, scramble, prefix]);
+  if (scramble === null) return { status: "waiting" };
+  if (puzzle.status !== "ready") return puzzle;
+  try {
+    return inspectCube(puzzle.kpuzzle, scramble, prefix);
+  } catch (error) {
+    return {
+      status: "error",
+      message: `Could not inspect cube state: ${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
 }

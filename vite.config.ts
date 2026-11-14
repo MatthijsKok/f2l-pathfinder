@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { cubingWorkerPlugin } from "./scripts/cubing-worker-plugin.ts";
 
 export default defineConfig({
-  plugins: [react({ compiler: true }), cubingWorkerPlugin()],
+  plugins: [react({ compiler: { logDiagnostics: true } }), cubingWorkerPlugin()],
   // cubing.js resolves its own worker entry relative to its ESM modules.
   optimizeDeps: { exclude: ["cubing"] },
   build: { target: "esnext" },

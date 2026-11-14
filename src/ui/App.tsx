@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import catalogJson from "../data/f2l.json";
 import type { F2LCatalog } from "../core/catalog.ts";
 import { buildPlayback } from "./playback.ts";
@@ -17,7 +17,7 @@ export function App() {
     setSelected(0);
   }, [engine.result, engine.scramble]);
   const solved = engine.result?.status === "solved" ? engine.result : null;
-  const { groups, moves } = useMemo(() => buildPlayback(solved?.actions ?? []), [solved]);
+  const { groups, moves } = buildPlayback(solved?.actions ?? []);
   const position = Math.min(selected, moves.length);
   return (
     <>
