@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { F2LCatalog } from "../core/catalog.ts";
 import catalogJson from "../data/f2l.json";
 import { buildPlayback } from "./playback.ts";
@@ -10,15 +10,26 @@ import { useEngine } from "./use-engine.ts";
 const catalog = catalogJson as F2LCatalog;
 
 export function App() {
-  const engine = useEngine();
+  const [preset] = useState(
+    () => new URLSearchParams(window.location.search).get("scramble") ?? undefined,
+  );
+  const engine = useEngine(preset);
   const [advanced, setAdvanced] = useState(true);
-  const [selected, setSelected] = useState(0);
-  useEffect(() => {
-    setSelected(0);
-  }, [engine.result, engine.scramble]);
+  const [selection, setSelection] = useState({
+    scramble: engine.scramble,
+    result: engine.result,
+    position: 0,
+  });
   const solved = engine.result?.status === "solved" ? engine.result : null;
   const { groups, moves } = buildPlayback(solved?.actions ?? []);
-  const position = Math.min(selected, moves.length);
+  const position =
+    selection.scramble === engine.scramble && selection.result === engine.result
+      ? selection.position
+      : 0;
+
+  function handlePositionChange(position: number) {
+    setSelection({ scramble: engine.scramble, result: engine.result, position });
+  }
   return (
     <>
       <header className="page-header">
@@ -44,9 +55,7 @@ export function App() {
           result={engine.result}
           cases={catalog.cases}
           advanced={advanced}
-          onCalculate={() => {
-            if (engine.scramble !== null) void engine.solve(engine.scramble, advanced);
-          }}
+          onCalculate={() => void engine.solve(advanced)}
           onGenerate={engine.generate}
           onCancel={engine.cancel}
           onAdvancedChange={(value) => {
@@ -59,13 +68,13 @@ export function App() {
             scramble={engine.scramble}
             moves={moves}
             position={position}
-            onSelect={setSelected}
+            onPositionChange={handlePositionChange}
           />
           <SolutionPath
             result={solved}
             groups={groups}
             position={position}
-            onSelect={setSelected}
+            onPositionChange={handlePositionChange}
           />
         </div>
       </main>

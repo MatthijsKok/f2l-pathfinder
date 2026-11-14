@@ -6,7 +6,7 @@ interface StateViewerProps {
   scramble: string | null;
   moves: readonly string[];
   position: number;
-  onSelect: (position: number) => void;
+  onPositionChange: (position: number) => void;
 }
 
 function describeInspection(inspection: CubeInspectionState): string {
@@ -24,7 +24,7 @@ function describeInspection(inspection: CubeInspectionState): string {
   }
 }
 
-export function StateViewer({ scramble, moves, position, onSelect }: StateViewerProps) {
+export function StateViewer({ scramble, moves, position, onPositionChange }: StateViewerProps) {
   const prefix = moves.slice(0, position).join(" ");
   const inspection = useCubeInspection(scramble, prefix);
   const caption =
@@ -56,23 +56,27 @@ export function StateViewer({ scramble, moves, position, onSelect }: StateViewer
         {inspection.status === "error" ? inspection.message : ""}
       </p>
       <div className="playback-controls">
-        <button type="button" disabled={position === 0} onClick={() => onSelect(0)}>
+        <button type="button" disabled={position === 0} onClick={() => onPositionChange(0)}>
           Start
         </button>
-        <button type="button" disabled={position === 0} onClick={() => onSelect(position - 1)}>
+        <button
+          type="button"
+          disabled={position === 0}
+          onClick={() => onPositionChange(position - 1)}
+        >
           Previous move
         </button>
         <button
           type="button"
           disabled={position >= moves.length}
-          onClick={() => onSelect(position + 1)}
+          onClick={() => onPositionChange(position + 1)}
         >
           Next move
         </button>
         <button
           type="button"
           disabled={!moves.length || position === moves.length}
-          onClick={() => onSelect(moves.length)}
+          onClick={() => onPositionChange(moves.length)}
         >
           Final state
         </button>

@@ -6,7 +6,14 @@ import "../style.css";
 
 function PlaybackViewer() {
   const [position, setPosition] = useState(0);
-  return <StateViewer scramble="" moves={["x", "x'"]} position={position} onSelect={setPosition} />;
+  return (
+    <StateViewer
+      scramble=""
+      moves={["x", "x'"]}
+      position={position}
+      onPositionChange={setPosition}
+    />
+  );
 }
 
 test("playback reports intermediate orientation changes and returns to the inspectable state", async () => {

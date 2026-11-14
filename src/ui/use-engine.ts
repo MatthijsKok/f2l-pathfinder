@@ -5,7 +5,7 @@ import { createEngineClient, type EngineClient } from "../engine/engine-client.t
 
 type Operation = "scramble" | "solve";
 
-export function useEngine() {
+export function useEngine(initialScramble?: string) {
   const clientRef = useRef<EngineClient | null>(null);
   const activeTask = useRef<object | null>(null);
   const [scramble, setScramble] = useState<string | null>(null);
@@ -59,7 +59,8 @@ export function useEngine() {
     return run("scramble", (client) => client.generate(), setScramble);
   }
 
-  function solve(scramble: string, advanced: boolean) {
+  function solve(advanced: boolean) {
+    if (scramble === null) return;
     return run(
       "solve",
       (client, onProgress) => client.solve(scramble, advanced, onProgress),
@@ -82,10 +83,9 @@ export function useEngine() {
   }
 
   useEffect(() => {
-    const preset = new URLSearchParams(window.location.search).get("scramble") ?? undefined;
-    void run("scramble", (client) => client.generate(preset), setScramble);
+    void run("scramble", (client) => client.generate(initialScramble), setScramble);
     return stop;
-  }, [run, stop]);
+  }, [initialScramble, run, stop]);
 
   return { scramble, busy, error, expanded, result, generate, solve, cancel, clearResult };
 }

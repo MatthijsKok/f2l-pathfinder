@@ -1,13 +1,14 @@
 import type { PlaybackGroup } from "./playback.ts";
+import { SolutionStep } from "./SolutionStep.tsx";
 
 interface SolutionPathProps {
   result: { cost: number; expanded: number } | null;
   groups: readonly PlaybackGroup[];
   position: number;
-  onSelect: (position: number) => void;
+  onPositionChange: (position: number) => void;
 }
 
-export function SolutionPath({ result, groups, position, onSelect }: SolutionPathProps) {
+export function SolutionPath({ result, groups, position, onPositionChange }: SolutionPathProps) {
   const groupsByKind = Object.groupBy(groups, (group) => group.action.kind);
   return (
     <section className="panel path-panel">
@@ -42,46 +43,14 @@ export function SolutionPath({ result, groups, position, onSelect }: SolutionPat
           </p>
           {groups.length === 0 && <p>The first two layers are already solved.</p>}
           <ol className="path-list" role="list">
-            {groups.map(({ action, moves, start, end }, index) => (
-              <li
+            {groups.map((group, index) => (
+              <SolutionStep
                 key={index}
-                className={position > start && position <= end ? "current-group" : ""}
-              >
-                <div className="step-heading">
-                  <h3>
-                    <span className="step-number">{index + 1}</span>
-                    {action.kind === "case" ? `${action.code} · ${action.slot}` : "U alignment"}
-                    {action.kind === "case" && action.advanced && (
-                      <span className="small-badge">advanced</span>
-                    )}
-                  </h3>
-                  <span className="step-cost">{action.cost} ETM</span>
-                </div>
-                <div className="move-list">
-                  {moves.map((move, moveIndex) => (
-                    <button
-                      type="button"
-                      key={moveIndex}
-                      className="move-button"
-                      aria-label={`Move ${start + moveIndex + 1}: ${move}`}
-                      aria-pressed={position === start + moveIndex + 1}
-                      onClick={() => onSelect(start + moveIndex + 1)}
-                    >
-                      {move}
-                    </button>
-                  ))}
-                </div>
-                {action.kind === "case" && (
-                  <a
-                    className="source-link"
-                    href={action.sourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {action.code} {action.slot} on SpeedCube Quest ↗
-                  </a>
-                )}
-              </li>
+                group={group}
+                stepNumber={index + 1}
+                position={position}
+                onPositionChange={onPositionChange}
+              />
             ))}
           </ol>
           <p className="help">
