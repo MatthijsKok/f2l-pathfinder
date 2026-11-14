@@ -20,14 +20,21 @@ export function whiteDownSolved(kpuzzle: KPuzzle): KPattern {
   return kpuzzle.defaultPattern().applyAlg("z2");
 }
 
-export function referenceFor(pattern: KPattern): KPattern {
+/** Intermediate rotations and slices can temporarily leave the white-down frame. */
+export function tryReferenceFor(pattern: KPattern): KPattern | null {
   const base = whiteDownSolved(pattern.kpuzzle);
   const centers = pattern.patternData.CENTERS!.pieces.join(",");
   for (const yaw of YAWS) {
     const ref = base.applyAlg(yaw);
     if (ref.patternData.CENTERS!.pieces.join(",") === centers) return ref;
   }
-  throw new Error("Expected a white-down cube orientation");
+  return null;
+}
+
+export function referenceFor(pattern: KPattern): KPattern {
+  const reference = tryReferenceFor(pattern);
+  if (!reference) throw new Error("Expected a white-down cube orientation");
+  return reference;
 }
 
 function piecesSolved(

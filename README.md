@@ -41,6 +41,9 @@ A preset is validated; it must leave the white cross solved. **New scramble** al
 - **`src/core/cube.ts`** — cubing.js adapter that compiles an arbitrary supplied `F2LCase[]` into transformations and corner/edge preconditions. Matching is repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames before being used.
 - **`src/core/scramble.ts`** — generates a legal random cubie state with the D-cross fixed, respecting corner twist, edge flip, and permutation parity. cubing.js solves it; the inverse is the scramble. The resulting scramble is verified before display.
 - **`src/engine/cube.worker.ts`** — runs generation and search off the UI thread. Cancellation terminates the worker.
+- **`src/ui/App.tsx`** — connects the engine to the scramble, state-viewer, and solution-path panels, owning the shared configuration and playback selection.
+- **`src/ui/playback.ts`** — pure expansion of actions into move groups and playback offsets, preserving literal execution order.
+- **`src/ui/cube-inspection.ts`** — pure state inspection that explicitly distinguishes intermediate orientation changes from inspectable states. `use-cube-inspection.ts` owns puzzle loading and surfaces unexpected failures separately.
 - **`scripts/cubing-worker-plugin.ts`** — binds cubing.js's worker URL through Vite's `?worker&url`. This avoids the library's `import.meta.url` fallback pointing back to the enclosing application-worker bundle in production. No dependency files are copied or modified.
 
 The cube search state tracks the eight F2L pieces plus yaw. Last-layer differences are safely merged: they affect neither case matching, future F2L transitions, costs, nor the goal. Yaw is retained because front/back algorithm choices can differ. Centre sticker orientation is ignored for a normal, non-picture cube.
@@ -111,7 +114,7 @@ pnpm check        # oxlint, oxfmt check, unit tests, typecheck, production build
 pnpm format
 ```
 
-Unit tests follow [Vitest's simple co-located layout](https://vitest.dev/guide/learn/testing-in-practice): one `*.test.ts` file beside the module it tests (`src/core/` and `scripts/`). Playwright browser tests live separately in `tests/e2e/` and are excluded from Vitest discovery. `vitest.config.ts` uses the Node environment; `pnpm build` type-checks the tests as well as the app.
+Unit tests follow [Vitest's simple co-located layout](https://vitest.dev/guide/learn/testing-in-practice): one `*.test.ts` or `*.test.tsx` file beside the module it tests (`src/core/`, `src/ui/`, and `scripts/`). Playwright browser tests live separately in `tests/e2e/` and are excluded from Vitest discovery. `vitest.config.ts` uses the Node environment; `pnpm build` type-checks the tests as well as the app.
 
 The tests cover dynamic state-dependent costs, U alignment, restricted sets, cycles/duplicate states, invalid costs, budget exhaustion, literal ETM, actual cubing.js replay, catalog validation, constrained-state legality, and executable scrambles. The browser test blocks SpeedCube Quest requests to verify that runtime does not depend on scraping.
 

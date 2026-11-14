@@ -2,7 +2,14 @@ import { expect, test } from "vitest";
 import { cube3x3x3 } from "cubing/puzzles";
 import catalogJson from "../data/f2l.json" with { type: "json" };
 import type { F2LCatalog } from "./catalog.ts";
-import { createF2LModel, hasF2L, hasWhiteCross, whiteDownSolved } from "./cube.ts";
+import {
+  createF2LModel,
+  hasF2L,
+  hasWhiteCross,
+  referenceFor,
+  tryReferenceFor,
+  whiteDownSolved,
+} from "./cube.ts";
 import { shortestPath } from "./search.ts";
 
 const kpuzzle = await cube3x3x3.kpuzzle();
@@ -20,6 +27,18 @@ test("snapshot algorithms match their source cases, costs, mirrors and all yaw f
     expect(model.problem.isGoal(model.stateFromPattern(base.applyAlg(yaw)))).toBe(true);
   }
   expect(() => model.stateFromPattern(base.applyAlg("R"))).toThrow(/cross/);
+});
+
+test("optional orientation lookup does not weaken strict solver checks", () => {
+  const base = whiteDownSolved(kpuzzle);
+  for (const yaw of ["", "y", "y2", "y'"]) {
+    const pattern = base.applyAlg(yaw);
+    expect(tryReferenceFor(pattern)?.patternData).toEqual(pattern.patternData);
+    expect(referenceFor(pattern).patternData).toEqual(pattern.patternData);
+  }
+  const rotated = base.applyAlg("x");
+  expect(tryReferenceFor(rotated)).toBeNull();
+  expect(() => referenceFor(rotated)).toThrow(/white-down/);
 });
 
 test("real-cube paths replay correctly and carry a source ETM cost", () => {
