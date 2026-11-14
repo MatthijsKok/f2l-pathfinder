@@ -4,6 +4,7 @@ node_modules/
 dist/
 
 .cache/
+.vitest/
 playwright-report/
 test-results/
 .DS_Store
