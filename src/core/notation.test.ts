@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { cube3x3x3 } from "cubing/puzzles";
+import { expect, test } from "vitest";
 import { executionTurns, mirrorAlg, normalizeScrambleNotation } from "./notation.ts";
 
 test("ETM preserves written moves and counts rotations and half turns once", () => {

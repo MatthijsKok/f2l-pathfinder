@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createEngineClient, type EngineClient } from "../engine/engine-client.ts";
 import type { CubeState, F2LAction } from "../core/cube.ts";
 import type { SearchResult } from "../core/search.ts";
+import { createEngineClient, type EngineClient } from "../engine/engine-client.ts";
 
 type Operation = "scramble" | "solve";
 

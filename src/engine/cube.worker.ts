@@ -1,12 +1,12 @@
 import { expose, releaseProxy, type ProxyMarked, type Remote } from "comlink";
 import { cube3x3x3 } from "cubing/puzzles";
 import { setSearchDebug } from "cubing/search";
-import catalogJson from "../data/f2l.json";
 import type { F2LCatalog } from "../core/catalog.ts";
 import { createF2LModel, hasWhiteCross, whiteDownSolved } from "../core/cube.ts";
-import { crossSolvedScramble } from "../core/scramble.ts";
 import { normalizeScrambleNotation } from "../core/notation.ts";
+import { crossSolvedScramble } from "../core/scramble.ts";
 import { shortestPath } from "../core/search.ts";
+import catalogJson from "../data/f2l.json";
 
 const catalog = catalogJson as F2LCatalog;
 setSearchDebug({

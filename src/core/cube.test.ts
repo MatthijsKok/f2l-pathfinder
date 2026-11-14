@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { cube3x3x3 } from "cubing/puzzles";
+import { expect, test } from "vitest";
 import catalogJson from "../data/f2l.json" with { type: "json" };
 import type { F2LCatalog } from "./catalog.ts";
 import { createF2LModel, hasF2L, hasWhiteCross, whiteDownSolved } from "./cube.ts";

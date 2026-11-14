@@ -1,9 +1,9 @@
-import { chromium } from "@playwright/test";
-import { cube3x3x3 } from "cubing/puzzles";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { parseArgs } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
+import { parseArgs } from "node:util";
+import { chromium } from "@playwright/test";
+import { cube3x3x3 } from "cubing/puzzles";
 import type { F2LCase, F2LCatalog, PreferredAlgorithm, Slot } from "../src/core/catalog.ts";
 import { createF2LModel } from "../src/core/cube.ts";
 import { executionTurns, mirrorAlg } from "../src/core/notation.ts";

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
 import type { TwistyPlayer } from "cubing/twisty";
+import { useEffect, useRef, useState } from "react";
 
 export function CubeView({ scramble, prefix }: { scramble: string; prefix: string }) {
   const host = useRef<HTMLDivElement>(null);

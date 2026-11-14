@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import catalogJson from "../data/f2l.json";
 import type { F2LCatalog } from "../core/catalog.ts";
+import catalogJson from "../data/f2l.json";
 import { buildPlayback } from "./playback.ts";
 import { ScramblePanel } from "./ScramblePanel.tsx";
 import { SolutionPath } from "./SolutionPath.tsx";

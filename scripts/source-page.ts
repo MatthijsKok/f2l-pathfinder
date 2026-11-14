@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
-import { executionTurns } from "../src/core/notation.ts";
 import type { PreferredAlgorithm } from "../src/core/catalog.ts";
+import { executionTurns } from "../src/core/notation.ts";
 
 /** Read the JSON reference table in React Router's server-rendered page, never eval JS. */
 export function readPageData(html: string): {

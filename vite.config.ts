@@ -1,5 +1,5 @@
-import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 import { cubingWorkerPlugin } from "./scripts/cubing-worker-plugin.ts";
 
 export default defineConfig({

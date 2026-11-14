@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { cube3x3x3 } from "cubing/puzzles";
+import { expect, test } from "vitest";
 import { inspectCube } from "./cube-inspection.ts";
 
 const kpuzzle = await cube3x3x3.kpuzzle();

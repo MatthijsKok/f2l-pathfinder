@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { cube3x3x3 } from "cubing/puzzles";
+import { expect, test } from "vitest";
 import { hasWhiteCross, whiteDownSolved } from "./cube.ts";
 import { crossSolvedScramble, randomCrossPattern } from "./scramble.ts";
 
