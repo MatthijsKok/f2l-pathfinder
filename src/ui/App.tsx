@@ -243,9 +243,11 @@ export function App() {
             ) : (
               <>
                 <p className="help">
-                  {actionsByKind.case?.length ?? 0} case applications ·{" "}
-                  {actionsByKind.u?.length ?? 0} U turns · {solved.expanded.toLocaleString()} states
-                  expanded
+                  {[
+                    `${actionsByKind.case?.length ?? 0} case applications`,
+                    `${actionsByKind.u?.length ?? 0} U turns`,
+                    `${solved.expanded.toLocaleString()} states expanded`,
+                  ].join(" · ")}
                 </p>
                 {groups.length === 0 && <p>The first two layers are already solved.</p>}
                 <ol className="path-list" role="list">
