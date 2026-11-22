@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/prepare-f2l.ts && tsc --noEmit && vite build",
     "check": "pnpm lint && pnpm format:check && pnpm test && pnpm build",
+    "data:prepare": "node scripts/prepare-f2l.ts",
     "data:refresh": "node scripts/refresh-f2l.ts",
     "dev": "vite --host 127.0.0.1",
     "format": "oxfmt .",

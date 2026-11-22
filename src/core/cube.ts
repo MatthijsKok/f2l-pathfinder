@@ -91,10 +91,18 @@ export type F2LAction =
 
 interface PreparedMove {
   action: F2LAction;
-  cornerMap: Uint8Array;
-  edgeMap: Uint8Array;
+  cornerMap: number[];
+  edgeMap: number[];
   frames: number[];
 }
+
+/** Plain JSON: case buckets are indexed by yaw, slot, then corner/edge signature. */
+export interface PreparedCatalog {
+  uMoves: PreparedMove[];
+  caseMoves: PreparedMove[];
+  lookups: Partial<Record<number, number[]>>[][];
+}
+
 interface Target {
   cornerIndex: number;
   edgeIndex: number;
@@ -111,9 +119,9 @@ function coordinateMap(
   transformation: KTransformation,
   orbitName: string,
   orientations: number,
-): Uint8Array {
+): number[] {
   const orbit = transformation.transformationData[orbitName]!;
-  const map = new Uint8Array(orbit.permutation.length * orientations);
+  const map: number[] = [];
   for (let nextPos = 0; nextPos < orbit.permutation.length; nextPos++) {
     const oldPos = orbit.permutation[nextPos]!;
     for (let ori = 0; ori < orientations; ori++) {
@@ -131,7 +139,7 @@ function setupForSlot(setup: string, slot: Slot): string {
   return slot === "BR" ? back : mirrorAlg(back, "LR");
 }
 
-export function createF2LModel(kpuzzle: KPuzzle, cases: readonly F2LCase[]) {
+function cubeGeometry(kpuzzle: KPuzzle) {
   const base = whiteDownSolved(kpuzzle);
   const references = YAWS.map((yaw) => base.applyAlg(yaw));
   const centerKeys = references.map((ref) => ref.patternData.CENTERS!.pieces.join(","));
@@ -159,8 +167,14 @@ export function createF2LModel(kpuzzle: KPuzzle, cases: readonly F2LCase[]) {
       edgeIndex: edgeIds.indexOf(ref.patternData.EDGES!.pieces[SLOT_POSITIONS[slot].edge]!),
     })),
   );
-  const lookups = references.map(() => SLOTS.map(() => new Map<number, PreparedMove[]>()));
-  const prepared: PreparedMove[] = [];
+  return { references, frameOf, cornerIds, edgeIds, goals, targets, stateFromPattern };
+}
+
+/** Validate and compile source notation. For the bundled catalog this runs offline. */
+export function prepareCatalog(kpuzzle: KPuzzle, cases: readonly F2LCase[]): PreparedCatalog {
+  const { references, frameOf, cornerIds, edgeIds, targets } = cubeGeometry(kpuzzle);
+  const lookups: PreparedCatalog["lookups"] = references.map(() => SLOTS.map(() => ({})));
+  const caseMoves: PreparedMove[] = [];
   function prepare(action: F2LAction): PreparedMove {
     const transformation = kpuzzle.algToTransformation(action.alg);
     const frames = references.map((ref) => {
@@ -171,14 +185,12 @@ export function createF2LModel(kpuzzle: KPuzzle, cases: readonly F2LCase[]) {
       }
       return frame;
     });
-    const move = {
+    return {
       action,
       frames,
       cornerMap: coordinateMap(transformation, "CORNERS", 3),
       edgeMap: coordinateMap(transformation, "EDGES", 2),
     };
-    prepared.push(move);
-    return move;
   }
   const uMoves = ["U", "U2", "U'"].map((alg) => prepare({ kind: "u", alg, cost: 1 }));
   for (const entry of cases) {
@@ -197,6 +209,8 @@ export function createF2LModel(kpuzzle: KPuzzle, cases: readonly F2LCase[]) {
         advanced: !entry.basic,
         sourceUrl: preference.sourceUrl,
       });
+      const moveIndex = caseMoves.length;
+      caseMoves.push(move);
       const inverse = new Alg(preference.alg).invert();
       for (let frame = 0; frame < references.length; frame++) {
         const { cornerIndex, edgeIndex } = targets[frame]![slotIndex]!;
@@ -216,10 +230,16 @@ export function createF2LModel(kpuzzle: KPuzzle, cases: readonly F2LCase[]) {
         }
         const lookup = lookups[frame]![slotIndex]!;
         const key = c * 24 + e;
-        lookup.getOrInsertComputed(key, () => []).push(move);
+        (lookup[key] ??= []).push(moveIndex);
       }
     }
   }
+  return { uMoves, caseMoves, lookups };
+}
+
+export function loadF2LModel(kpuzzle: KPuzzle, catalog: PreparedCatalog, advanced = true) {
+  const { goals, targets, stateFromPattern } = cubeGeometry(kpuzzle);
+  const { uMoves, caseMoves, lookups } = catalog;
   const apply = (state: CubeState, move: PreparedMove): CubeState => ({
     frame: move.frames[state.frame]!,
     corners: state.corners.map((c) => move.cornerMap[c]!),
@@ -242,11 +262,18 @@ export function createF2LModel(kpuzzle: KPuzzle, cases: readonly F2LCase[]) {
     for (let slot = 0; slot < SLOTS.length; slot++) {
       const { cornerIndex, edgeIndex } = targets[state.frame]![slot]!;
       const signature = state.corners[cornerIndex]! * 24 + state.edges[edgeIndex]!;
-      for (const move of lookups[state.frame]![slot]!.get(signature) ?? []) {
+      for (const index of lookups[state.frame]![slot]![signature] ?? []) {
+        const move = caseMoves[index]!;
+        if (!advanced && move.action.kind === "case" && move.action.advanced) continue;
         yield { state: apply(state, move), action: move.action, cost: move.action.cost };
       }
     }
   }
   const problem: SearchProblem<CubeState, F2LAction> = { key, isGoal, expand };
-  return { problem, stateFromPattern, preparedMoveCount: prepared.length, goals };
+  return { problem, stateFromPattern, preparedMoveCount: uMoves.length + caseMoves.length, goals };
+}
+
+/** Convenience API for a caller supplying its own case set. */
+export function createF2LModel(kpuzzle: KPuzzle, cases: readonly F2LCase[]) {
+  return loadF2LModel(kpuzzle, prepareCatalog(kpuzzle, cases));
 }

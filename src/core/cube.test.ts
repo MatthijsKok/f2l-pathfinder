@@ -1,16 +1,27 @@
 import { cube3x3x3 } from "cubing/puzzles";
 import { expect, test } from "vitest";
 import catalogJson from "../data/f2l.json" with { type: "json" };
+import preparedJson from "../data/f2l.prepared.json" with { type: "json" };
 import type { F2LCatalog } from "./catalog.ts";
-import { createF2LModel, hasF2L, hasWhiteCross, whiteDownSolved } from "./cube.ts";
+import {
+  createF2LModel,
+  hasF2L,
+  hasWhiteCross,
+  loadF2LModel,
+  prepareCatalog,
+  type PreparedCatalog,
+  whiteDownSolved,
+} from "./cube.ts";
 import { shortestPath } from "./search.ts";
 
 const kpuzzle = await cube3x3x3.kpuzzle();
 const catalog = catalogJson as F2LCatalog;
-const model = createF2LModel(kpuzzle, catalog.cases);
+const prepared = preparedJson as PreparedCatalog;
+const model = loadF2LModel(kpuzzle, prepared);
 
 test("snapshot algorithms match their source cases, costs, mirrors and all yaw frames", () => {
-  // createF2LModel above validates every non-null source entry at all four yaws.
+  // Recompile offline so stale checked-in data or incompatible cubing.js changes fail CI.
+  expect(prepared).toEqual(prepareCatalog(kpuzzle, catalog.cases));
   expect(catalog.cases.filter((entry) => entry.basic)).toHaveLength(41);
   expect(model.preparedMoveCount).toBeGreaterThan(41 * 4);
   const base = whiteDownSolved(kpuzzle);
@@ -51,6 +62,25 @@ test("lookup buckets retain all supplied algorithms for a matching case", () => 
     .toArray();
   expect(matches).toHaveLength(2);
   expect(matches[0]).toEqual(matches[1]);
+});
+
+test("basic mode excludes advanced matches from the shared tables in every yaw", () => {
+  const basic = loadF2LModel(kpuzzle, prepared, false);
+  const entry = catalog.cases.find((entry) => !entry.basic && entry.slots.FR)!;
+  for (const yaw of ["", "y", "y2", "y'"]) {
+    const pattern = whiteDownSolved(kpuzzle)
+      .applyAlg(yaw)
+      .applyAlg(entry.setup)
+      .applyAlg(entry.slots.FR!.auf);
+    const state = model.stateFromPattern(pattern);
+    const all = [...model.problem.expand(state)];
+    expect(all.some(({ action }) => action.kind === "case" && action.code === entry.code)).toBe(
+      true,
+    );
+    expect([...basic.problem.expand(state)]).toEqual(
+      all.filter(({ action }) => action.kind === "u" || !action.advanced),
+    );
+  }
 });
 
 test("restricting the supplied set does not secretly allow another algorithm", () => {

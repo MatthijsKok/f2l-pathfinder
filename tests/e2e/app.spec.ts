@@ -46,7 +46,7 @@ test("uses the local catalog, calculates a path, and shows a selectable final st
   await page.getByRole("button", { name: "Final state", exact: true }).click();
   await expect(page.getByTestId("cube-caption")).toContainText("4 / 4 pairs solved");
   await expect.poll(renderedPattern).toEqual(base.patternData);
-  // Compile the restricted model, then reuse the cached advanced model.
+  // Switch modes; both use the same prepared catalog.
   for (const advanced of [false, true]) {
     await page.getByLabel("Include advanced wrong-slot cases").setChecked(advanced);
     await page.getByRole("button", { name: "Calculate best path" }).click();

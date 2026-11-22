@@ -1,21 +1,25 @@
 import { expose, releaseProxy, type ProxyMarked, type Remote } from "comlink";
 import { cube3x3x3 } from "cubing/puzzles";
 import { setSearchDebug } from "cubing/search";
-import type { F2LCatalog } from "../core/catalog.ts";
-import { createF2LModel, hasWhiteCross, whiteDownSolved } from "../core/cube.ts";
+import {
+  hasWhiteCross,
+  loadF2LModel,
+  type PreparedCatalog,
+  whiteDownSolved,
+} from "../core/cube.ts";
 import { normalizeScrambleNotation } from "../core/notation.ts";
 import { crossSolvedScramble } from "../core/scramble.ts";
 import { shortestPath } from "../core/search.ts";
-import catalogJson from "../data/f2l.json";
+import preparedJson from "../data/f2l.prepared.json";
 
-const catalog = catalogJson as F2LCatalog;
+const catalog = preparedJson as PreparedCatalog;
 setSearchDebug({
   logPerf: false,
   scramblePrefetchLevel: "none",
   prioritizeEsbuildWorkaroundForWorkerInstantiation: true,
 });
 const kpuzzlePromise = cube3x3x3.kpuzzle();
-const models = new Map<boolean, ReturnType<typeof createF2LModel>>();
+const models = new Map<boolean, ReturnType<typeof loadF2LModel>>();
 
 type ProgressCallback = ((expanded: number) => void) & ProxyMarked;
 
@@ -35,11 +39,8 @@ const engine = {
       const kpuzzle = await kpuzzlePromise;
       const initial = whiteDownSolved(kpuzzle).applyAlg(scramble);
       if (!hasWhiteCross(initial)) throw new Error("The initial white cross is not solved");
-      const model = models.getOrInsertComputed(advanced, (advanced) =>
-        createF2LModel(
-          kpuzzle,
-          catalog.cases.filter((entry) => advanced || entry.basic),
-        ),
+      const model = models.getOrInsertComputed(advanced, () =>
+        loadF2LModel(kpuzzle, catalog, advanced),
       );
       return shortestPath(model.problem, model.stateFromPattern(initial), {
         maxExpanded: 750_000,

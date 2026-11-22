@@ -38,7 +38,7 @@ A preset is validated; it must leave the white cross solved. **New scramble** al
 ### Core architecture
 
 - **`src/core/search.ts`** — generic uniform-cost / Dijkstra shortest-path engine. It accepts a state key, goal predicate, and costed transitions. It also accepts an optional admissible heuristic for A*. It knows nothing about CFOP, case numbers, or SpeedCube Quest.
-- **`src/core/cube.ts`** — cubing.js adapter that compiles an arbitrary supplied `F2LCase[]` into transformations and corner/edge preconditions. Matching is repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames before being used.
+- **`src/core/cube.ts`** — cubing.js adapter that compiles an arbitrary supplied `F2LCase[]` into transformations and corner/edge preconditions. The bundled case set is compiled **offline**; the worker loads the resulting tables rather than compiling on the first Calculate click. Matching is still repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames during preparation.
 - **`src/core/scramble.ts`** — generates a legal random cubie state with the D-cross fixed, respecting corner twist, edge flip, and permutation parity. cubing.js solves it; the inverse is the scramble. The resulting scramble is verified before display.
 - **`src/engine/cube.worker.ts`** — exposes typed `generate()` and `solve()` methods through Comlink, with a progress callback. Generation and search run off the UI thread.
 - **`src/engine/engine-client.ts`** — creates the native Vite module worker and owns its lifetime. Cancellation terminates the worker and rejects pending calls; no Comlink-specific Vite plugin is needed.
@@ -63,7 +63,9 @@ Only the cube adapter knows case geometry. The generic search engine can also be
 
 ## Stable algorithm snapshot
 
-**`src/data/f2l.json`** is the local runtime source. The app never scrapes SpeedCube Quest at startup or during a solve.
+**`src/data/f2l.json`** is the source snapshot. **`src/data/f2l.prepared.json`** is its generated search index: literal actions, cubie coordinate maps, yaw changes, and lists of applicable actions keyed by yaw, slot, and corner/edge position and orientation. Both modes share this index; basic mode skips advanced actions. It contains no scramble-specific solutions. The app never scrapes SpeedCube Quest at startup or during a solve.
+
+`pnpm data:prepare` regenerates the index locally without a browser or network access. Normal builds and refreshes of the main snapshot also regenerate it. The snapshot test independently recompiles the index and checks it against the saved file.
 
 The snapshot stores case codes, canonical setups, basic/advanced flags, per-case source dates, and the first **rendered Pro usage row** for FR and BR, with each algorithm's literal moves, displayed ETM, AUF, usage count, and source link. The source's default reduction folding is retained. FL/BL are mirrored from FR/BR because the default ranking pools mirror-slot usage.
 

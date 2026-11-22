@@ -5,8 +5,9 @@ import { parseArgs } from "node:util";
 import { chromium } from "@playwright/test";
 import { cube3x3x3 } from "cubing/puzzles";
 import type { F2LCase, F2LCatalog, PreferredAlgorithm, Slot } from "../src/core/catalog.ts";
-import { createF2LModel } from "../src/core/cube.ts";
+import { prepareCatalog } from "../src/core/cube.ts";
 import { executionTurns, mirrorAlg } from "../src/core/notation.ts";
+import { savePreparedCatalog } from "./prepare-f2l.ts";
 import { readPageData, readLiveTopAlgorithm } from "./source-page.ts";
 
 const { values } = parseArgs({
@@ -130,7 +131,7 @@ try {
   }
   // Verify costs, all four orientations, cross preservation and the actual source
   // case's corner/edge preconditions before atomically replacing a good snapshot.
-  createF2LModel(await cube3x3x3.kpuzzle(), cases);
+  const prepared = prepareCatalog(await cube3x3x3.kpuzzle(), cases);
   const sourceDataDates = [...dates].sort();
   const catalog: F2LCatalog = {
     schemaVersion: 1,
@@ -149,6 +150,7 @@ try {
     await mkdir(dirname(output), { recursive: true });
     await writeFile(`${output}.tmp`, `${JSON.stringify(catalog, null, 2)}\n`);
     await rename(`${output}.tmp`, output);
+    if (output === resolve("src/data/f2l.json")) await savePreparedCatalog(prepared);
     console.log(`Saved ${cases.length} validated cases to ${output}`);
   }
 } finally {
