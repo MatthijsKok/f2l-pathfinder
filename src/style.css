@@ -21,7 +21,6 @@ input {
 button {
   min-block-size: 2.75rem;
   border: 1px solid #c9d7cf;
-  border-radius: 0.65rem;
   padding: 0.6rem 1rem;
   color: inherit;
   background: white;
@@ -89,7 +88,6 @@ footer {
   place-items: center;
   inline-size: 3.2rem;
   block-size: 3.2rem;
-  border-radius: 0.9rem;
   background: #08644f;
   color: white;
   font-size: 0.95rem;
@@ -112,7 +110,6 @@ footer {
 .panel {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 1.15rem;
   padding: 1.4rem;
   min-inline-size: 0;
 }
@@ -127,7 +124,6 @@ footer {
 .small-badge {
   background: #eef5f1;
   color: #315f4d;
-  border-radius: 0.4rem;
   padding: 0.25rem 0.5rem;
   font-size: 0.65rem;
   font-weight: 600;
@@ -260,7 +256,6 @@ figcaption span {
   color: var(--accent);
   background: #e7f4ed;
   padding: 0.35rem 0.65rem;
-  border-radius: 0.5rem;
 }
 .empty-path {
   padding-block: 4rem;
@@ -287,7 +282,6 @@ figcaption span {
 }
 .path-list li {
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
   padding: 0.85rem;
   min-inline-size: 0;
 }
@@ -310,7 +304,6 @@ figcaption span {
 .step-number {
   inline-size: 1.4rem;
   block-size: 1.4rem;
-  border-radius: 0.35rem;
   display: grid;
   place-items: center;
   background: #edf2ef;
@@ -337,7 +330,6 @@ figcaption span {
   padding: 0.35rem 0.55rem;
   min-block-size: 2.3rem;
   border-color: #e1e8e4;
-  border-radius: 0.4rem;
   font-size: 0.9rem;
   font-weight: 500;
 }
