@@ -34,7 +34,11 @@ export function useEngine(initialScramble?: string) {
       setExpanded(0);
       setBusy(operation);
       try {
-        const client = (clientRef.current ??= createEngineClient());
+        let client = clientRef.current;
+        if (client === null) {
+          client = createEngineClient();
+          clientRef.current = client;
+        }
         const value = await task(client, (expanded) => {
           if (isCurrent()) setExpanded(expanded);
         });
@@ -45,11 +49,11 @@ export function useEngine(initialScramble?: string) {
           stop();
           setBusy(null);
         }
-      } finally {
-        if (isCurrent()) {
-          activeTask.current = null;
-          setBusy(null);
-        }
+        return;
+      }
+      if (isCurrent()) {
+        activeTask.current = null;
+        setBusy(null);
       }
     },
     [stop],
