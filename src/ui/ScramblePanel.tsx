@@ -6,28 +6,24 @@ import { getSearchStatus } from "./search-status.ts";
 interface ScramblePanelProps {
   scramble: string | null;
   busy: "scramble" | "solve" | null;
-  expanded: number;
   error: string | null;
   result: SearchResult<unknown, unknown> | null;
   cases: readonly F2LCase[];
   advanced: boolean;
   onCalculate: () => void;
   onGenerate: () => void;
-  onCancel: () => void;
   onAdvancedChange: (advanced: boolean) => void;
 }
 
 export function ScramblePanel({
   scramble,
   busy,
-  expanded,
   error,
   result,
   cases,
   advanced,
   onCalculate,
   onGenerate,
-  onCancel,
   onAdvancedChange,
 }: ScramblePanelProps) {
   const advancedId = useId();
@@ -60,11 +56,6 @@ export function ScramblePanel({
         <button type="button" disabled={!!busy} onClick={onGenerate}>
           New scramble
         </button>
-        {busy === "solve" && (
-          <button type="button" className="quiet" onClick={onCancel}>
-            Cancel search
-          </button>
-        )}
         <label className="checkbox-label" htmlFor={advancedId}>
           <input
             id={advancedId}
@@ -87,18 +78,10 @@ export function ScramblePanel({
           fallbacks are added.
         </p>
       )}
-      {busy && (
+      {busy === "scramble" && (
         <div className="progress-row">
-          <progress
-            aria-label={
-              busy === "solve" ? "Searching for the lowest-cost path" : "Generating a scramble"
-            }
-          />
-          <span>
-            {busy === "solve"
-              ? `Searching… ${expanded.toLocaleString()} states expanded`
-              : "Preparing scramble…"}
-          </span>
+          <progress aria-label="Generating a scramble" />
+          <span>Preparing scramble…</span>
         </div>
       )}
       <p className={`status ${status.warning ? "warning" : ""}`} role="status">

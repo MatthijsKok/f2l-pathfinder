@@ -82,39 +82,16 @@ test("a worker startup failure clears busy state and can be retried", async ({ p
   await expect(page.getByTestId("cube-caption")).toContainText("White cross solved");
 });
 
-test("a cancelled search can be restarted without stale results or errors", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.addInitScript(() => {
-    const NativeWorker = window.Worker;
-    window.Worker = class extends NativeWorker {
-      postMessage(message: unknown, transfer: Transferable[]): void;
-      postMessage(message: unknown, options?: StructuredSerializeOptions): void;
-      postMessage(message: unknown, options: Transferable[] | StructuredSerializeOptions = []) {
-        const send = () => {
-          if (Array.isArray(options)) super.postMessage(message, options);
-          else super.postMessage(message, options);
-        };
-        // Give the cancel button a deterministic window, even for a tiny search.
-        const request = message as { path?: string[] };
-        if (request.path?.[0] === "solve") setTimeout(send, 500);
-        else send();
-      }
+test("calculating a path needs no worker once the scramble is loaded", async ({ page }) => {
+  await page.goto(`/?scramble=${encodeURIComponent("R U' R'")}`);
+  await expect(page.getByTestId("scramble")).toHaveText("R U' R'");
+  await page.evaluate(() => {
+    Worker.prototype.postMessage = () => {
+      throw new Error("Unexpected worker request while calculating a path");
     };
   });
-  await page.goto(`/?scramble=${encodeURIComponent("R U' R'")}`);
-  const calculate = page.getByRole("button", { name: "Calculate best path" });
-  await calculate.click();
-  await page.getByRole("button", { name: "Cancel search" }).click();
-  await expect(page.locator(".scramble-panel").getByRole("status")).toHaveText("Search cancelled.");
-  await expect(calculate).toBeEnabled();
-  await expect(page.getByTestId("path-cost")).toHaveCount(0);
-  await calculate.click();
+  await page.getByRole("button", { name: "Calculate best path" }).click();
   await expect(page.getByTestId("path-cost")).toHaveText("3 ETM");
-  await expect(page.locator(".scramble-panel").getByRole("status")).toHaveText(
-    "Lowest-cost path found: 3 ETM.",
-  );
-  expect(errors).toEqual([]);
 });
 
 test("an already-solved cube reports zero action counts", async ({ page }) => {

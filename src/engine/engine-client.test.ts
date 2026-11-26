@@ -1,4 +1,4 @@
-import { expose, releaseProxy } from "comlink";
+import { expose } from "comlink";
 import { afterEach, expect, test, vi } from "vitest";
 import type { CubeEngine } from "./cube.worker.ts";
 import { createEngineClient } from "./engine-client.ts";
@@ -16,14 +16,6 @@ function setup(overrides: Partial<CubeEngine> = {}) {
   const worker = Object.assign(channel.port1, { terminate }) as unknown as Worker;
   const implementation: CubeEngine = {
     generate: vi.fn(async (preset) => preset ?? "R U' R'"),
-    async solve(_scramble, _advanced, onProgress) {
-      try {
-        await onProgress(2048);
-        return { status: "limit", expanded: 2048, visited: 4096 };
-      } finally {
-        onProgress[releaseProxy]();
-      }
-    },
     ...overrides,
   };
   expose(implementation, channel.port2);
@@ -36,19 +28,11 @@ function setup(overrides: Partial<CubeEngine> = {}) {
   return { client, implementation, worker, terminate };
 }
 
-test("calls typed worker methods and forwards progress", async () => {
+test("generates scrambles and forwards presets to the worker", async () => {
   const { client, implementation } = setup();
   expect(await client.generate()).toBe("R U' R'");
   expect(await client.generate("")).toBe("");
   expect(implementation.generate).toHaveBeenCalledWith("");
-
-  const onProgress = vi.fn();
-  expect(await client.solve("R U' R'", true, onProgress)).toEqual({
-    status: "limit",
-    expanded: 2048,
-    visited: 4096,
-  });
-  expect(onProgress).toHaveBeenCalledWith(2048);
 });
 
 test("propagates worker exceptions and can make another call", async () => {

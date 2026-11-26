@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { CubeState, F2LAction } from "../core/cube.ts";
 import type { SearchResult } from "../core/search.ts";
 import { createEngineClient, type EngineClient } from "../engine/engine-client.ts";
+import { solveBestPath } from "../engine/solve.ts";
 
 type Operation = "scramble" | "solve";
 
@@ -11,7 +12,6 @@ export function useEngine(initialScramble?: string) {
   const [scramble, setScramble] = useState<string | null>(null);
   const [busy, setBusy] = useState<Operation | null>("scramble");
   const [error, setError] = useState<string | null>(null);
-  const [expanded, setExpanded] = useState(0);
   const [result, setResult] = useState<SearchResult<CubeState, F2LAction> | null>(null);
 
   const stop = useCallback(() => {
@@ -21,32 +21,17 @@ export function useEngine(initialScramble?: string) {
   }, []);
 
   const run = useCallback(
-    async <T>(
-      operation: Operation,
-      task: (client: EngineClient, onProgress: (expanded: number) => void) => Promise<T>,
-      onSuccess: (value: T) => void,
-    ) => {
+    async <T>(operation: Operation, task: () => Promise<T>, onSuccess: (value: T) => void) => {
       const current = {};
       activeTask.current = current;
       const isCurrent = () => activeTask.current === current;
-      setError(null);
-      setResult(null);
-      setExpanded(0);
-      setBusy(operation);
       try {
-        let client = clientRef.current;
-        if (client === null) {
-          client = createEngineClient();
-          clientRef.current = client;
-        }
-        const value = await task(client, (expanded) => {
-          if (isCurrent()) setExpanded(expanded);
-        });
+        const value = await task();
         if (isCurrent()) onSuccess(value);
       } catch (error) {
         if (isCurrent()) {
           setError(error instanceof Error ? error.message : String(error));
-          stop();
+          if (operation === "scramble") stop();
           setBusy(null);
         }
         return;
@@ -59,37 +44,41 @@ export function useEngine(initialScramble?: string) {
     [stop],
   );
 
-  function generate() {
-    return run("scramble", (client) => client.generate(), setScramble);
-  }
-
-  function solve(advanced: boolean) {
-    if (scramble === null) return;
-    return run(
-      "solve",
-      (client, onProgress) => client.solve(scramble, advanced, onProgress),
-      (result) => {
-        setResult(result);
-        setExpanded(result.expanded);
-      },
-    );
-  }
+  const generate = useCallback(
+    (preset?: string) =>
+      run(
+        "scramble",
+        () => {
+          if (clientRef.current === null) clientRef.current = createEngineClient();
+          return clientRef.current.generate(preset);
+        },
+        setScramble,
+      ),
+    [run],
+  );
 
   function clearResult() {
     setResult(null);
     setError(null);
   }
 
-  function cancel() {
-    stop();
-    setBusy(null);
-    setError("Search cancelled.");
+  function solve(advanced: boolean) {
+    if (scramble === null) return;
+    clearResult();
+    setBusy("solve");
+    return run("solve", () => solveBestPath(scramble, advanced), setResult);
   }
 
   useEffect(() => {
-    void run("scramble", (client) => client.generate(initialScramble), setScramble);
+    void generate(initialScramble);
     return stop;
-  }, [initialScramble, run, stop]);
+  }, [initialScramble, generate, stop]);
 
-  return { scramble, busy, error, expanded, result, generate, solve, cancel, clearResult };
+  function newScramble() {
+    clearResult();
+    setBusy("scramble");
+    return generate();
+  }
+
+  return { scramble, busy, error, result, generate: newScramble, solve, clearResult };
 }

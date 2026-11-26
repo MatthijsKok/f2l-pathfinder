@@ -38,11 +38,11 @@ A preset is validated; it must leave the white cross solved. **New scramble** al
 ### Core architecture
 
 - **`src/core/search.ts`** — generic uniform-cost / Dijkstra shortest-path engine. It accepts a state key, goal predicate, and costed transitions. It also accepts an optional admissible heuristic for A*. It knows nothing about CFOP, case numbers, or SpeedCube Quest.
-- **`src/core/cube.ts`** — cubing.js adapter that compiles an arbitrary supplied `F2LCase[]` into transformations and corner/edge preconditions. The bundled case set is compiled **offline**; the worker loads the resulting tables rather than compiling on the first Calculate click. Matching is still repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames during preparation.
+- **`src/core/cube.ts`** — cubing.js adapter that compiles an arbitrary supplied `F2LCase[]` into transformations and corner/edge preconditions. The bundled case set is compiled **offline**; the solver loads the resulting tables rather than compiling on the first Calculate click. Matching is still repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames during preparation.
 - **`src/core/scramble.ts`** — generates a legal random cubie state with the D-cross fixed, respecting corner twist, edge flip, and permutation parity. cubing.js solves it; the inverse is the scramble. The resulting scramble is verified before display.
-- **`src/engine/cube.worker.ts`** — exposes typed `generate()` and `solve()` methods through Comlink, with a progress callback. Generation and search run off the UI thread.
-- **`src/engine/engine-client.ts`** — creates the native Vite module worker and owns its lifetime. Cancellation terminates the worker and rejects pending calls; no Comlink-specific Vite plugin is needed.
-- **`src/ui/use-engine.ts`** — connects engine promises to React state, ignoring results and progress from cancelled or superseded tasks.
+- **`src/engine/solve.ts`** — runs Calculate best path on the main thread, reusing the prepared model for each algorithm set.
+- **`src/engine/cube.worker.ts`** — generates random scrambles and validates presets off the UI thread. `src/engine/engine-client.ts` owns this worker and calls `generate()` through Comlink.
+- **`src/ui/use-engine.ts`** — connects scramble generation and local search to React state, ignoring results from superseded tasks.
 - **`src/ui/App.tsx`** — connects the engine to the scramble, state-viewer, and solution-path panels, owning the shared configuration and playback selection.
 - **`src/ui/playback.ts`** — pure expansion of actions into move groups and playback offsets, preserving literal execution order.
 - **`src/ui/cube-inspection.ts`** — pure state inspection that explicitly distinguishes intermediate orientation changes from inspectable states. `use-cube-inspection.ts` owns puzzle loading and surfaces unexpected failures separately.

@@ -52,14 +52,12 @@ export function App() {
         <ScramblePanel
           scramble={engine.scramble}
           busy={engine.busy}
-          expanded={engine.expanded}
           error={engine.error}
           result={engine.result}
           cases={catalog.cases}
           advanced={advanced}
           onCalculate={() => void engine.solve(advanced)}
           onGenerate={engine.generate}
-          onCancel={engine.cancel}
           onAdvancedChange={(value) => {
             setAdvanced(value);
             engine.clearResult();

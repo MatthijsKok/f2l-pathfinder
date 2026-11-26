@@ -1,4 +1,4 @@
-import { proxy, releaseProxy, wrap } from "comlink";
+import { releaseProxy, wrap } from "comlink";
 import type { CubeEngine } from "./cube.worker.ts";
 
 export function createEngineClient(
@@ -7,7 +7,9 @@ export function createEngineClient(
   const engine = wrap<CubeEngine>(worker);
   const lifetime = new AbortController();
 
-  function dispose(reason: Error = new DOMException("Search cancelled.", "AbortError")) {
+  function dispose(
+    reason: Error = new DOMException("Scramble generation cancelled.", "AbortError"),
+  ) {
     if (lifetime.signal.aborted) return;
     lifetime.abort(reason);
     engine[releaseProxy]();
@@ -21,7 +23,7 @@ export function createEngineClient(
     dispose(new Error("The cube worker returned an unreadable response"));
   });
 
-  async function run<T>(task: () => T): Promise<Awaited<T>> {
+  async function generate(preset?: string): Promise<string> {
     const { signal } = lifetime;
     signal.throwIfAborted();
     // Comlink does not reject pending calls when a worker is terminated.
@@ -29,18 +31,13 @@ export function createEngineClient(
     const onAbort = () => interrupted.reject(signal.reason);
     signal.addEventListener("abort", onAbort, { once: true });
     try {
-      return await Promise.race([task(), interrupted.promise]);
+      return await Promise.race([engine.generate(preset), interrupted.promise]);
     } finally {
       signal.removeEventListener("abort", onAbort);
     }
   }
 
-  return {
-    generate: (preset?: string) => run(() => engine.generate(preset)),
-    solve: (scramble: string, advanced: boolean, onProgress: (expanded: number) => void) =>
-      run(() => engine.solve(scramble, advanced, proxy(onProgress))),
-    dispose,
-  };
+  return { generate, dispose };
 }
 
 export type EngineClient = ReturnType<typeof createEngineClient>;
