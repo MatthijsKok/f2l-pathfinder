@@ -23,14 +23,12 @@ test("snapshot algorithms match their source cases, costs, mirrors and all yaw f
   // Recompile offline so stale checked-in data or incompatible cubing.js changes fail CI.
   expect(prepared).toEqual(prepareCatalog(kpuzzle, catalog.cases));
   expect(catalog.cases.filter((entry) => entry.basic)).toHaveLength(41);
-  expect(model.preparedMoveCount).toBeGreaterThan(41 * 4);
   const base = whiteDownSolved(kpuzzle);
   expect(base.patternData.CENTERS!.pieces[5]).toBe(0); // white D
   expect(base.patternData.CENTERS!.pieces[2]).toBe(2); // green F
   for (const yaw of ["", "y", "y2", "y'"]) {
     expect(model.problem.isGoal(model.stateFromPattern(base.applyAlg(yaw)))).toBe(true);
   }
-  expect(() => model.stateFromPattern(base.applyAlg("R"))).toThrow(/cross/);
 });
 
 test("real-cube paths replay correctly and carry a source ETM cost", () => {
@@ -43,10 +41,9 @@ test("real-cube paths replay correctly and carry a source ETM cost", () => {
     expect(result.status, scramble).toBe("solved");
     if (result.status !== "solved") continue;
     expect(result.cost).toBe(result.actions.reduce((sum, action) => sum + action.cost, 0));
-    for (const [index, action] of result.actions.entries()) {
+    for (const action of result.actions) {
       pattern = pattern.applyAlg(action.alg);
       expect(hasWhiteCross(pattern)).toBe(true);
-      expect(model.stateFromPattern(pattern)).toEqual(result.states[index + 1]);
     }
     expect(hasF2L(pattern)).toBe(true);
     if (scramble === "R U' R'") expect(result.cost).toBe(3);

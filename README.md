@@ -49,7 +49,7 @@ To supply another case set:
 
 ```ts
 const model = createF2LModel(kpuzzle, myCases);
-const result = shortestPath(model.problem, model.stateFromPattern(initialPattern));
+const result = shortestPath(model.problem, model.stateFromPattern(crossSolvedPattern));
 ```
 
 Only the cube adapter knows case geometry. The generic search engine can also be used with an entirely different state/action representation.
@@ -60,7 +60,7 @@ Only the cube adapter knows case geometry. The generic search engine can also be
 
 `pnpm data:prepare` regenerates the index locally without a browser or network access. Normal builds and refreshes of the main snapshot also regenerate it. The snapshot test independently recompiles the index and checks it against the saved file.
 
-The snapshot stores case codes, canonical setups, basic/advanced flags, per-case source dates, and the first **rendered Pro usage row** for FR and BR, with each algorithm's literal moves, displayed ETM, AUF, usage count, and source link. The source's default reduction folding is retained. FL/BL are mirrored from FR/BR because the default ranking pools mirror-slot usage.
+The snapshot stores case codes, canonical setups, basic/advanced flags, per-case source dates from the FR page, and the first **rendered Pro usage row** for FR and BR, with each algorithm's literal moves, displayed ETM, AUF, usage count, and source link. The source's default reduction folding is retained. FL/BL are mirrored from FR/BR because the default ranking pools mirror-slot usage.
 
 Some advanced pages explicitly list **zero algorithms**, and some have an algorithm only for front or back slots. Their corresponding entries are `null`: the catalog preserves the case inventory, but does not invent missing legal moves. Some nonempty pages also have zero recorded Pro uses; the source's first default row is still retained.
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { CubeState, F2LAction } from "../core/cube.ts";
+import type { F2LAction } from "../core/cube.ts";
 import { crossSolvedScramble } from "../core/scramble.ts";
 import type { SearchResult } from "../core/search.ts";
 import { solveBestPath } from "../engine/solve.ts";
@@ -12,7 +12,7 @@ export function useEngine() {
   const [scramble, setScramble] = useState<string | null>(null);
   const [busy, setBusy] = useState<"scramble" | "solve" | null>("scramble");
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<SearchResult<CubeState, F2LAction> | null>(null);
+  const [result, setResult] = useState<SearchResult<F2LAction> | null>(null);
 
   function clearResult() {
     setResult(null);

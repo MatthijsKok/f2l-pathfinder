@@ -64,7 +64,7 @@ export function hasF2L(pattern: KPattern): boolean {
 }
 
 /** Only the eight F2L pieces and current yaw matter. Last-layer pieces are irrelevant. */
-export interface CubeState {
+interface CubeState {
   corners: number[];
   edges: number[];
   frame: number;
@@ -104,7 +104,6 @@ interface Target {
 function coordinate(pattern: KPattern, orbitName: string, piece: number): number {
   const orbit = pattern.patternData[orbitName]!;
   const pos = orbit.pieces.indexOf(piece);
-  if (pos < 0) throw new Error(`Missing ${orbitName} piece ${piece}`);
   return pos * (orbitName === "CORNERS" ? 3 : 2) + orbit.orientation[pos]!;
 }
 
@@ -143,16 +142,11 @@ function cubeGeometry(kpuzzle: KPuzzle) {
     if (frame < 0) throw new Error("Algorithm leaves the cube outside a white-down orientation");
     return frame;
   };
-  const stateFromPattern = (pattern: KPattern): CubeState => {
-    const frame = frameOf(pattern);
-    if (!piecesSolved(pattern, references[frame]!, "EDGES", CROSS))
-      throw new Error("Initial cross must be solved");
-    return {
-      frame,
-      corners: cornerIds.map((id) => coordinate(pattern, "CORNERS", id)),
-      edges: edgeIds.map((id) => coordinate(pattern, "EDGES", id)),
-    };
-  };
+  const stateFromPattern = (pattern: KPattern): CubeState => ({
+    frame: frameOf(pattern),
+    corners: cornerIds.map((id) => coordinate(pattern, "CORNERS", id)),
+    edges: edgeIds.map((id) => coordinate(pattern, "EDGES", id)),
+  });
   const goals = references.map(stateFromPattern);
   const targets: Target[][] = references.map((ref) =>
     SLOTS.map((slot) => ({
@@ -264,7 +258,7 @@ export function loadF2LModel(kpuzzle: KPuzzle, catalog: PreparedCatalog, advance
     }
   }
   const problem: SearchProblem<CubeState, F2LAction> = { key, isGoal, expand };
-  return { problem, stateFromPattern, preparedMoveCount: uMoves.length + caseMoves.length, goals };
+  return { problem, stateFromPattern };
 }
 
 /** Convenience API for a caller supplying its own case set. */

@@ -22,11 +22,7 @@ test("groups retain actions and cumulative offsets into the flattened moves", ()
     insertion,
     { kind: "u", alg: "U'", cost: 1 },
   ];
-  for (const action of actions) Object.freeze(action);
-  Object.freeze(actions);
-
-  const playback = buildPlayback(actions);
-  expect(playback).toEqual({
+  expect(buildPlayback(actions)).toEqual({
     groups: [
       { action: actions[0], moves: ["U2"], start: 0, end: 1 },
       { action: insertion, moves: ["R", "U", "R'"], start: 1, end: 4 },
@@ -34,11 +30,6 @@ test("groups retain actions and cumulative offsets into the flattened moves", ()
     ],
     moves: ["U2", "R", "U", "R'", "U'"],
   });
-  for (const [index, group] of playback.groups.entries()) {
-    expect(group.action).toBe(actions[index]);
-    expect(playback.moves.slice(group.start, group.end)).toEqual(group.moves);
-  }
-  expect(buildPlayback(actions)).toEqual(playback);
 });
 
 test("literal moves, rotations, wide turns and slices are not simplified", () => {

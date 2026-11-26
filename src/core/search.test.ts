@@ -25,7 +25,6 @@ test("search re-evaluates the changed state, not a static ranking of starting ca
   if (result.status !== "solved") return;
   expect(result.cost).toBe(7);
   expect(result.actions).toEqual(["B", "A-easy"]);
-  expect(result.states).toEqual(["start", "after-B", "F2L"]);
 });
 
 test("U alignment is a costed action; different algorithm sets change the answer", () => {

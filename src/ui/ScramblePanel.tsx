@@ -7,7 +7,7 @@ interface ScramblePanelProps {
   scramble: string | null;
   busy: "scramble" | "solve" | null;
   error: string | null;
-  result: SearchResult<unknown, unknown> | null;
+  result: SearchResult<unknown> | null;
   cases: readonly F2LCase[];
   advanced: boolean;
   onCalculate: () => void;

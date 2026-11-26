@@ -1,61 +1,38 @@
 import type { Page } from "@playwright/test";
 import type { PreferredAlgorithm } from "../src/core/catalog.ts";
 
-/** Read the JSON reference table in React Router's server-rendered page, never eval JS. */
-export function readPageData(html: string): {
-  selected: { code: string; name: string; basic: boolean };
-  selectedSetup: string;
-  algDataDate: string;
-} {
+/** Read just the case metadata from React Router's server-rendered reference table. */
+export function readPageData(html: string) {
   const match = /\.enqueue\(("(?:[^"\\]|\\.)*")\)/.exec(html);
   if (!match) throw new Error("Source page no longer contains a server data stream");
   const stream: string = JSON.parse(match[1]!);
   const entries: unknown[] = JSON.parse(stream.split("\n")[0]!);
-  const memo = new Map<number, unknown>();
-  function decode(index: number): unknown {
-    if (index === -5) return null;
-    if (index < 0) return undefined;
-    if (!Number.isInteger(index) || index >= entries.length)
-      throw new Error("Invalid data reference");
-    if (memo.has(index)) return memo.get(index);
-    const value = entries[index];
-    if (Array.isArray(value)) {
-      const result: unknown[] = [];
-      memo.set(index, result);
-      for (const ref of value) result.push(typeof ref === "number" ? decode(ref) : ref);
-      return result;
+  // Each object property is encoded as { _<key index>: <value index> }.
+  function field(record: unknown, name: string): unknown {
+    for (const [key, ref] of Object.entries(record as Record<string, number>)) {
+      if (entries[Number(key.slice(1))] === name) return entries[ref];
     }
-    if (value !== null && typeof value === "object") {
-      const result: Record<string, unknown> = Object.create(null);
-      memo.set(index, result);
-      for (const [key, ref] of Object.entries(value)) {
-        const name = decode(Number(key.slice(1)));
-        if (!key.startsWith("_") || typeof name !== "string" || typeof ref !== "number") {
-          throw new Error("Unrecognized source data encoding");
-        }
-        result[name] = decode(ref);
-      }
-      return result;
-    }
-    return value;
+    throw new Error(`Missing source field: ${name}`);
   }
-  const root = decode(0) as { loaderData?: Record<string, unknown> };
-  const data = root.loaderData?.["routes/algorithms/f2lDb"] as ReturnType<typeof readPageData>;
+  const route = field(field(entries[0], "loaderData"), "routes/algorithms/f2lDb");
+  const selected = field(route, "selected");
+  const code = field(selected, "code");
+  const name = field(selected, "name");
+  const basic = field(selected, "basic");
+  const selectedSetup = field(route, "selectedSetup");
+  const algDataDate = field(route, "algDataDate");
   if (
-    !data ||
-    !/^[A-Z][a-z]$/.test(data.selected?.code) ||
-    typeof data.selected.name !== "string" ||
-    typeof data.selected.basic !== "boolean" ||
-    typeof data.selectedSetup !== "string" ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(data.algDataDate)
+    typeof code !== "string" ||
+    !/^[A-Z][a-z]$/.test(code) ||
+    typeof name !== "string" ||
+    typeof basic !== "boolean" ||
+    typeof selectedSetup !== "string" ||
+    typeof algDataDate !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(algDataDate)
   ) {
     throw new Error("Source case metadata changed; refusing to replace the catalog");
   }
-  return {
-    selected: { code: data.selected.code, name: data.selected.name, basic: data.selected.basic },
-    selectedSetup: data.selectedSetup,
-    algDataDate: data.algDataDate,
-  };
+  return { selected: { code, name, basic }, selectedSetup, algDataDate };
 }
 
 /** Read the first rendered Pro row and the exact algorithm it loads into TwistyPlayer.

@@ -15,16 +15,9 @@ export interface SearchOptions {
   maxExpanded?: number;
 }
 
-export type SearchResult<State, Action> =
-  | {
-      status: "solved";
-      cost: number;
-      states: State[];
-      actions: Action[];
-      expanded: number;
-      visited: number;
-    }
-  | { status: "unreachable" | "limit"; expanded: number; visited: number };
+export type SearchResult<Action> =
+  | { status: "solved"; cost: number; actions: Action[]; expanded: number }
+  | { status: "unreachable" | "limit"; expanded: number };
 
 interface Node<State, Action> {
   state: State;
@@ -80,7 +73,7 @@ export function shortestPath<State, Action>(
   problem: SearchProblem<State, Action>,
   start: State,
   { maxExpanded = Infinity }: SearchOptions = {},
-): SearchResult<State, Action> {
+): SearchResult<Action> {
   const queue = new MinHeap<Node<State, Action>>((a, b) => a.cost - b.cost || a.serial - b.serial);
   const best = new Map<string | number, number>([[problem.key(start), 0]]);
   let serial = 0;
@@ -90,22 +83,11 @@ export function shortestPath<State, Action>(
     const current = queue.pop();
     if (current.cost !== best.get(problem.key(current.state))) continue;
     if (problem.isGoal(current.state)) {
-      const states: State[] = [];
       const actions: Action[] = [];
-      for (let node: Node<State, Action> | undefined = current; node; node = node.parent) {
-        states.push(node.state);
-        if (node.parent) actions.push(node.action!);
-      }
-      return {
-        status: "solved",
-        cost: current.cost,
-        states: states.reverse(),
-        actions: actions.reverse(),
-        expanded,
-        visited: best.size,
-      };
+      for (let node = current; node.parent; node = node.parent) actions.push(node.action!);
+      return { status: "solved", cost: current.cost, actions: actions.reverse(), expanded };
     }
-    if (expanded >= maxExpanded) return { status: "limit", expanded, visited: best.size };
+    if (expanded >= maxExpanded) return { status: "limit", expanded };
     expanded++;
     for (const next of problem.expand(current.state)) {
       const cost = current.cost + next.cost;
@@ -121,5 +103,5 @@ export function shortestPath<State, Action>(
       });
     }
   }
-  return { status: "unreachable", expanded, visited: best.size };
+  return { status: "unreachable", expanded };
 }

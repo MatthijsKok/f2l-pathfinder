@@ -6,7 +6,7 @@ export interface SearchStatus {
 }
 
 export function getSearchStatus(
-  result: SearchResult<unknown, unknown> | null,
+  result: SearchResult<unknown> | null,
   error: string | null,
   advanced: boolean,
 ): SearchStatus {

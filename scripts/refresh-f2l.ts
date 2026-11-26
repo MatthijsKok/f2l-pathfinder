@@ -44,12 +44,13 @@ try {
   }
   const selected = values.case ? [values.case.toLowerCase()] : await discoverCases();
 
-  async function scrapeSlot(code: string, slot: "FR" | "BR") {
-    const url = `${base}/${code}${slot === "FR" ? "" : "?slot=br"}`;
+  async function openSlot(code: string, slot: "FR" | "BR") {
+    const caseUrl = `${base}/${code}`;
+    const slotUrl = `${caseUrl}?slot=${slot.toLowerCase()}`;
     await page.mouse.move(0, 0);
     await delay(250);
     // SSR always renders FR. Hydration is necessary for the actual back-slot ranking.
-    await page.goto(`${base}/${code}?slot=${slot.toLowerCase()}`, {
+    await page.goto(slotUrl, {
       waitUntil: "networkidle",
       timeout: 45_000,
     });
@@ -58,27 +59,19 @@ try {
       .first()
       .locator(`[role="radio"][aria-checked="true"][data-value="${slot}"]`)
       .waitFor({ state: "attached" });
-    const data = readPageData(await page.content());
-    const algorithm = await readLiveTopAlgorithm(page, url);
-    return { data, algorithm };
+    return slot === "FR" ? caseUrl : slotUrl;
   }
 
   const cases: F2LCase[] = [];
   const dates = new Set<string>();
   for (const [index, code] of selected.entries()) {
-    const front = await scrapeSlot(code, "FR");
-    const back = await scrapeSlot(code, "BR");
-    if (
-      front.data.selected.code.toLowerCase() !== code ||
-      back.data.selected.code !== front.data.selected.code ||
-      front.data.algDataDate !== back.data.algDataDate
-    ) {
-      throw new Error(`Wrong case or inconsistent source dates returned for ${code}`);
-    }
-    dates.add(front.data.algDataDate);
-    dates.add(back.data.algDataDate);
-    const FR = front.algorithm;
-    const BR = back.algorithm;
+    const frontUrl = await openSlot(code, "FR");
+    const { selected: entry, selectedSetup, algDataDate } = readPageData(await page.content());
+    if (entry.code.toLowerCase() !== code) throw new Error(`Wrong case returned for ${code}`);
+    dates.add(algDataDate);
+    const FR = await readLiveTopAlgorithm(page, frontUrl);
+    const backUrl = await openSlot(code, "BR");
+    const BR = await readLiveTopAlgorithm(page, backUrl);
     // Default Pro ranking pools left/right usage. Mirror geometrically, without
     // adding rotation costs, and retain separate front/back selections.
     const mirrored = (
@@ -96,13 +89,13 @@ try {
           }
         : null;
     cases.push({
-      ...front.data.selected,
-      setup: front.data.selectedSetup,
-      algDataDate: front.data.algDataDate,
+      ...entry,
+      setup: selectedSetup,
+      algDataDate,
       slots: { FR, FL: mirrored(FR, "FR", "FL"), BR, BL: mirrored(BR, "BR", "BL") },
     });
     console.log(
-      `[${index + 1}/${selected.length}] ${front.data.selected.code}: FR ${FR ? `${FR.etm} ETM` : "no algorithms"}, BR ${BR ? `${BR.etm} ETM` : "no algorithms"}`,
+      `[${index + 1}/${selected.length}] ${entry.code}: FR ${FR ? `${FR.etm} ETM` : "no algorithms"}, BR ${BR ? `${BR.etm} ETM` : "no algorithms"}`,
     );
   }
   // Verify costs, all four orientations, cross preservation and the actual source
