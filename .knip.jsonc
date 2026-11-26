@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "scripts/prepare-f2l.ts!",
+    "scripts/refresh-f2l.ts!",
+    // Vite runs this plugin at build time; it isn't part of the shipped worker.
+    "scripts/cubing-worker-plugin.ts",
+  ],
+  "tags": ["-lintignore"],
+}

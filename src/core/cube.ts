@@ -31,7 +31,7 @@ export function tryReferenceFor(pattern: KPattern): KPattern | null {
   return null;
 }
 
-export function referenceFor(pattern: KPattern): KPattern {
+function referenceFor(pattern: KPattern): KPattern {
   const reference = tryReferenceFor(pattern);
   if (!reference) throw new Error("Expected a white-down cube orientation");
   return reference;
