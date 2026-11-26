@@ -1,5 +1,6 @@
 import { KPattern } from "cubing/kpuzzle";
 import type { KPuzzle } from "cubing/kpuzzle";
+import { cube3x3x3 } from "cubing/puzzles";
 import { experimentalSolve3x3x3IgnoringCenters } from "cubing/search";
 import { hasWhiteCross, whiteDownSolved } from "./cube.ts";
 import { normalizeScrambleNotation } from "./notation.ts";
@@ -55,7 +56,8 @@ export function randomCrossPattern(kpuzzle: KPuzzle, random: RandomInt = randomI
   return new KPattern(kpuzzle, data);
 }
 
-export async function crossSolvedScramble(kpuzzle: KPuzzle): Promise<string> {
+export async function crossSolvedScramble(): Promise<string> {
+  const kpuzzle = await cube3x3x3.kpuzzle();
   // Solve in cubing.js's unrotated frame, then execute the inverse in the user's
   // white-down frame. Geometric moves are independent of sticker colours.
   const target = randomCrossPattern(kpuzzle);

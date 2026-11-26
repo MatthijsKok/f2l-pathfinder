@@ -3,20 +3,20 @@ import type { TwistyPlayer } from "cubing/twisty";
 import { afterEach, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { whiteDownSolved } from "../core/cube.ts";
-import { createEngineClient } from "../engine/engine-client.ts";
+import { crossSolvedScramble } from "../core/scramble.ts";
 import { App } from "./App.tsx";
 import "../style.css";
 
-vi.mock(import("../engine/engine-client.ts"), () => ({ createEngineClient: vi.fn() }));
+vi.mock(import("../core/scramble.ts"), () => ({ crossSolvedScramble: vi.fn() }));
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.mocked(crossSolvedScramble).mockReset();
+  vi.restoreAllMocks();
+});
 
 test("calculates locally in both modes and displays the selected cube state", async () => {
   const scramble = "R U' R'";
-  vi.mocked(createEngineClient).mockReturnValue({
-    generate: async () => scramble,
-    dispose: vi.fn(),
-  });
+  vi.mocked(crossSolvedScramble).mockResolvedValue(scramble);
   const screen = await render(<App />);
   await expect.element(screen.getByTestId("scramble")).toHaveTextContent(scramble);
   const calculate = screen.getByRole("button", { name: "Calculate best path" });
@@ -53,8 +53,7 @@ test("calculates locally in both modes and displays the selected cube state", as
 });
 
 test("New scramble clears the old solution and an already-solved cube needs no moves", async () => {
-  const generate = vi.fn(async () => "").mockResolvedValueOnce("R U' R'");
-  vi.mocked(createEngineClient).mockReturnValue({ generate, dispose: vi.fn() });
+  vi.mocked(crossSolvedScramble).mockResolvedValueOnce("R U' R'").mockResolvedValue("");
   const screen = await render(<App />);
   const calculate = screen.getByRole("button", { name: "Calculate best path" });
   await calculate.click();
@@ -65,5 +64,5 @@ test("New scramble clears the old solution and an already-solved cube needs no m
   await expect.element(screen.getByTestId("path-cost")).toHaveTextContent("0 ETM");
   await expect.element(screen.getByText(/0 case applications · 0 U turns/)).toBeVisible();
   await expect.element(screen.getByText("The first two layers are already solved.")).toBeVisible();
-  expect(generate).toHaveBeenCalledTimes(2);
+  expect(crossSolvedScramble).toHaveBeenCalledTimes(2);
 });

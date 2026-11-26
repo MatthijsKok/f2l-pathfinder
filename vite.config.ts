@@ -15,7 +15,6 @@ export default defineConfig({
   },
   worker: {
     format: "es",
-    plugins: () => [cubingWorkerPlugin()],
   },
   test: {
     projects: [
@@ -28,7 +27,7 @@ export default defineConfig({
       },
       {
         plugins: [react({ compiler: { logDiagnostics: true } })],
-        optimizeDeps: { exclude: ["cubing"], include: ["comlink"] },
+        optimizeDeps: { exclude: ["cubing"] },
         test: {
           name: "browser",
           include: ["src/**/*.browser.test.tsx"],

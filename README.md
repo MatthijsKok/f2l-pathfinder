@@ -33,14 +33,13 @@ The app generates a random cross-solved scramble on startup. Click **New scrambl
 
 - **`src/core/search.ts`** — generic uniform-cost / Dijkstra shortest-path engine. It accepts a state key, goal predicate, and costed transitions. It also accepts an optional admissible heuristic for A*. It knows nothing about CFOP, case numbers, or SpeedCube Quest.
 - **`src/core/cube.ts`** — cubing.js adapter that compiles an arbitrary supplied `F2LCase[]` into transformations and corner/edge preconditions. The bundled case set is compiled **offline**; the solver loads the resulting tables rather than compiling on the first Calculate click. Matching is still repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames during preparation.
-- **`src/core/scramble.ts`** — generates a legal random cubie state with the D-cross fixed, respecting corner twist, edge flip, and permutation parity. cubing.js solves it; the inverse is the scramble. The resulting scramble is verified before display.
+- **`src/core/scramble.ts`** — generates a legal random cubie state with the D-cross fixed, respecting corner twist, edge flip, and permutation parity. cubing.js solves it in its own search worker; the inverse is the scramble. The resulting scramble is verified before display.
 - **`src/engine/solve.ts`** — runs Calculate best path on the main thread, reusing the prepared model for each algorithm set.
-- **`src/engine/cube.worker.ts`** — generates random scrambles off the UI thread. `src/engine/engine-client.ts` owns this worker and calls `generate()` through Comlink.
 - **`src/ui/use-engine.ts`** — connects scramble generation and local search to React state, ignoring results from superseded tasks.
 - **`src/ui/App.tsx`** — connects the engine to the scramble, state-viewer, and solution-path panels, owning the shared configuration and playback selection.
 - **`src/ui/playback.ts`** — pure expansion of actions into move groups and playback offsets, preserving literal execution order.
 - **`src/ui/cube-inspection.ts`** — pure state inspection that explicitly distinguishes intermediate orientation changes from inspectable states. `use-cube-inspection.ts` owns puzzle loading and surfaces unexpected failures separately.
-- **`scripts/cubing-worker-plugin.ts`** — binds cubing.js's worker URL through Vite's `?worker&url`. This avoids the library's `import.meta.url` fallback pointing back to the enclosing application-worker bundle in production. No dependency files are copied or modified.
+- **`scripts/cubing-worker-plugin.ts`** — binds cubing.js's worker URL through Vite's `?worker&url`. This makes the production build load the bundled search worker rather than the calling module. No dependency files are copied or modified.
 
 The cube search state tracks the eight F2L pieces plus yaw. Last-layer differences are safely merged: they affect neither case matching, future F2L transitions, costs, nor the goal. Yaw is retained because front/back algorithm choices can differ. Centre sticker orientation is ignored for a normal, non-picture cube.
 
@@ -107,7 +106,7 @@ No explicit redistribution license for SpeedCube Quest's combined ranking datase
 
 ```sh
 pnpm test         # Vitest: unit tests and browser component tests
-pnpm test:e2e     # Playwright against a production build: random scramble, worker startup/retry, mobile layout
+pnpm test:e2e     # Playwright against a production build: real scramble generation and mobile layout
 pnpm check        # oxlint, oxfmt check, Vitest tests, typecheck, production build
 pnpm format
 ```
@@ -118,6 +117,6 @@ Oxlint enforces hook order and dependencies alongside React correctness rules.
 
 Tests are co-located with the code they exercise. Vitest runs `*.test.ts` in Node and `*.browser.test.tsx` in Chromium using [Vitest Browser Mode and `vitest-browser-react`](https://vitest.dev/guide/browser/component-testing). Component tests use real interactions, not mocked React hooks or HTML-string assertions. Playwright E2E tests remain in `tests/e2e/`; `pnpm build` type-checks all tests as well as the app.
 
-The tests cover dynamic state-dependent costs, U alignment, restricted sets, cycles/duplicate states, invalid costs, budget exhaustion, literal ETM, actual cubing.js replay, catalog validation, constrained-state legality, and executable scrambles. App component tests fix the scramble at the engine-client boundary and exercise the real solver and playback UI. Production-build tests use the real scramble worker, including retry after a startup failure.
+The tests cover dynamic state-dependent costs, U alignment, restricted sets, cycles/duplicate states, invalid costs, budget exhaustion, literal ETM, actual cubing.js replay, catalog validation, constrained-state legality, and executable scrambles. App component tests mock the scramble generator and exercise the real solver and playback UI. The production-build test generates a real scramble using cubing.js's search worker.
 
-Stack: React, TypeScript, Vite, Comlink, cubing.js, Vitest, oxfmt, oxlint, and Playwright. No routing/data-fetching/state-management library is needed for this single-screen prototype.
+Stack: React, TypeScript, Vite, cubing.js, Vitest, oxfmt, oxlint, and Playwright. No routing/data-fetching/state-management library is needed for this single-screen prototype.

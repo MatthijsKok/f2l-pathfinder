@@ -31,7 +31,7 @@ test("constrained random states have legal parity/orientations and fixed cross e
 });
 
 test("cubing.js derives an executable scramble with the white cross solved", async () => {
-  const scramble = await crossSolvedScramble(kpuzzle);
+  const scramble = await crossSolvedScramble();
   expect(scramble.length).toBeGreaterThan(0);
   expect(scramble).not.toContain("2'");
   expect(hasWhiteCross(whiteDownSolved(kpuzzle).applyAlg(scramble))).toBe(true);

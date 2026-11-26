@@ -1,24 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { CubeState, F2LAction } from "../core/cube.ts";
+import { crossSolvedScramble } from "../core/scramble.ts";
 import type { SearchResult } from "../core/search.ts";
-import { createEngineClient, type EngineClient } from "../engine/engine-client.ts";
 import { solveBestPath } from "../engine/solve.ts";
 
 type Operation = "scramble" | "solve";
 
 export function useEngine() {
-  const clientRef = useRef<EngineClient | null>(null);
   const activeTask = useRef<object | null>(null);
   const [scramble, setScramble] = useState<string | null>(null);
   const [busy, setBusy] = useState<Operation | null>("scramble");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<SearchResult<CubeState, F2LAction> | null>(null);
-
-  function stop() {
-    activeTask.current = null;
-    clientRef.current?.dispose();
-    clientRef.current = null;
-  }
 
   function clearResult() {
     setResult(null);
@@ -39,12 +32,7 @@ export function useEngine() {
       const value = await task();
       if (isCurrent()) onSuccess(value);
     } catch (error) {
-      if (isCurrent()) {
-        setError(error instanceof Error ? error.message : String(error));
-        if (operation === "scramble") stop();
-        setBusy(null);
-      }
-      return;
+      if (isCurrent()) setError(error instanceof Error ? error.message : String(error));
     }
     if (isCurrent()) {
       activeTask.current = null;
@@ -53,14 +41,7 @@ export function useEngine() {
   }
 
   function generate() {
-    return run(
-      "scramble",
-      () => {
-        if (clientRef.current === null) clientRef.current = createEngineClient();
-        return clientRef.current.generate();
-      },
-      setScramble,
-    );
+    return run("scramble", crossSolvedScramble, setScramble);
   }
 
   function solve(advanced: boolean) {
@@ -68,17 +49,18 @@ export function useEngine() {
     return run("solve", () => solveBestPath(scramble, advanced), setResult);
   }
 
+  const generateInitialScramble = useEffectEvent(generate);
   useEffect(() => {
-    // Skip starting a worker if this mount is immediately cleaned up (e.g. Strict Mode).
+    // Skip generating a scramble for the discarded Strict Mode mount.
     let mounted = true;
     queueMicrotask(() => {
-      if (mounted) void generate();
+      if (mounted) void generateInitialScramble();
     });
     return () => {
       mounted = false;
-      stop();
+      activeTask.current = null;
     };
-  }, [generate, stop]);
+  }, []);
 
   return { scramble, busy, error, result, generate, solve, clearResult };
 }
