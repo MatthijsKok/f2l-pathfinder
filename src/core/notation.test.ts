@@ -1,11 +1,11 @@
 import { Alg } from "cubing/alg";
 import { cube3x3x3 } from "cubing/puzzles";
 import { expect, test } from "vitest";
-import { executionTurns, mirrorAlg, normalizeScrambleNotation } from "./notation.ts";
+import { executionMoves, mirrorAlg, normalizeScrambleNotation } from "./notation.ts";
 
 test("ETM preserves written moves and counts rotations and half turns once", () => {
-  expect(executionTurns("R' U2 R R U R'")).toBe(6);
-  expect(executionTurns("y' r U2 M'")).toBe(4);
+  expect(executionMoves("R' U2 R R U R'")).toHaveLength(6);
+  expect(executionMoves("y' r U2 M'")).toHaveLength(4);
 });
 
 test("mirroring reflects moves without changing half-turn notation", () => {

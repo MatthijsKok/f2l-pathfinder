@@ -8,15 +8,11 @@ export interface SearchProblem<State, Action> {
   key(state: State): string | number;
   isGoal(state: State): boolean;
   expand(state: State): Iterable<Transition<State, Action>>;
-  /** Optional admissible lower bound. Omit for Dijkstra / uniform-cost search. */
-  heuristic?(state: State): number;
 }
 
 export interface SearchOptions {
   maxExpanded?: number;
   maxDurationMs?: number;
-  signal?: AbortSignal;
-  onProgress?(expanded: number): void;
 }
 
 export type SearchResult<State, Action> =
@@ -28,12 +24,11 @@ export type SearchResult<State, Action> =
       expanded: number;
       visited: number;
     }
-  | { status: "unreachable" | "limit" | "cancelled"; expanded: number; visited: number };
+  | { status: "unreachable" | "limit"; expanded: number; visited: number };
 
 interface Node<State, Action> {
   state: State;
   cost: number;
-  priority: number;
   serial: number;
   parent?: Node<State, Action>;
   action?: Action;
@@ -87,21 +82,12 @@ export function shortestPath<State, Action>(
   options: SearchOptions = {},
 ): SearchResult<State, Action> {
   const started = performance.now();
-  const queue = new MinHeap<Node<State, Action>>(
-    (a, b) => a.priority - b.priority || b.cost - a.cost || a.serial - b.serial,
-  );
-  const estimate = (state: State): number => {
-    const value = problem.heuristic?.(state) ?? 0;
-    if (!Number.isFinite(value) || value < 0)
-      throw new Error("Heuristic must be finite and non-negative");
-    return value;
-  };
+  const queue = new MinHeap<Node<State, Action>>((a, b) => a.cost - b.cost || a.serial - b.serial);
   const best = new Map<string | number, number>([[problem.key(start), 0]]);
   let serial = 0;
   let expanded = 0;
-  queue.push({ state: start, cost: 0, priority: estimate(start), serial: serial++ });
+  queue.push({ state: start, cost: 0, serial: serial++ });
   while (queue.size) {
-    if (options.signal?.aborted) return { status: "cancelled", expanded, visited: best.size };
     if (performance.now() - started >= (options.maxDurationMs ?? Infinity)) {
       return { status: "limit", expanded, visited: best.size };
     }
@@ -126,7 +112,6 @@ export function shortestPath<State, Action>(
     if (expanded >= (options.maxExpanded ?? Infinity))
       return { status: "limit", expanded, visited: best.size };
     expanded++;
-    if (expanded % 2048 === 0) options.onProgress?.(expanded);
     for (const next of problem.expand(current.state)) {
       if (!Number.isFinite(next.cost) || next.cost < 0)
         throw new Error("Transition costs must be finite and non-negative");
@@ -137,7 +122,6 @@ export function shortestPath<State, Action>(
       queue.push({
         state: next.state,
         cost,
-        priority: cost + estimate(next.state),
         serial: serial++,
         parent: current,
         action: next.action,

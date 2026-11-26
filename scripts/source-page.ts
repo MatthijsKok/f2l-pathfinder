@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 import type { PreferredAlgorithm } from "../src/core/catalog.ts";
-import { executionTurns } from "../src/core/notation.ts";
+import { executionMoves } from "../src/core/notation.ts";
 
 /** Read the JSON reference table in React Router's server-rendered page, never eval JS. */
 export function readPageData(html: string): {
@@ -113,7 +113,7 @@ export async function readLiveTopAlgorithm(
     !parsed.alg ||
     !Number.isInteger(parsed.etm) ||
     parsed.etm <= 0 ||
-    executionTurns(parsed.alg) !== parsed.etm
+    executionMoves(parsed.alg).length !== parsed.etm
   ) {
     throw new Error(
       `Displayed ETM does not match player algorithm at ${sourceUrl}: ${JSON.stringify(parsed)}`,

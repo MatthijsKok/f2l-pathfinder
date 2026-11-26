@@ -1,4 +1,3 @@
-import { Alg, Move } from "cubing/alg";
 import type { F2LAction } from "../core/cube.ts";
 
 /** Direction of a single animated turn, or 0 for an immediate seek. */
@@ -17,14 +16,11 @@ export interface Playback {
   moves: string[];
 }
 
-/** Expand actions into move-level playback without simplifying their algorithms. */
+/** Prepared actions contain one space-separated token per move. */
 export function buildPlayback(actions: readonly F2LAction[]): Playback {
   let offset = 0;
   const groups = actions.map((action) => {
-    const moves = Iterator.from(new Alg(action.alg).experimentalExpand())
-      .filter((node) => node instanceof Move)
-      .map((move) => move.toString())
-      .toArray();
+    const moves = action.alg.split(" ");
     const start = offset;
     offset += moves.length;
     return { action, moves, start, end: offset };

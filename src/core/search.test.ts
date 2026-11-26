@@ -68,9 +68,6 @@ test("already solved, no path, and budget exhaustion are distinct results", () =
   expect(
     shortestPath(graph({ start: [["insert", "F2L", 1]] }), "start", { maxExpanded: 0 }).status,
   ).toBe("limit");
-  expect(shortestPath(graph({}), "start", { signal: AbortSignal.abort() }).status).toBe(
-    "cancelled",
-  );
 });
 
 test("invalid costs are rejected", () => {

@@ -3,7 +3,7 @@ import type { KPuzzle, KTransformation } from "cubing/kpuzzle";
 import { KPattern } from "cubing/kpuzzle";
 import { SLOTS } from "./catalog.ts";
 import type { F2LCase, Slot } from "./catalog.ts";
-import { executionTurns, mirrorAlg } from "./notation.ts";
+import { executionMoves, mirrorAlg } from "./notation.ts";
 import type { SearchProblem, Transition } from "./search.ts";
 
 const SLOT_POSITIONS: Record<Slot, { corner: number; edge: number }> = {
@@ -20,21 +20,14 @@ export function whiteDownSolved(kpuzzle: KPuzzle): KPattern {
   return kpuzzle.defaultPattern().applyAlg("z2");
 }
 
-/** Intermediate rotations and slices can temporarily leave the white-down frame. */
-export function tryReferenceFor(pattern: KPattern): KPattern | null {
+function referenceFor(pattern: KPattern): KPattern {
   const base = whiteDownSolved(pattern.kpuzzle);
   const centers = pattern.patternData.CENTERS!.pieces.join(",");
   for (const yaw of YAWS) {
     const ref = base.applyAlg(yaw);
     if (ref.patternData.CENTERS!.pieces.join(",") === centers) return ref;
   }
-  return null;
-}
-
-function referenceFor(pattern: KPattern): KPattern {
-  const reference = tryReferenceFor(pattern);
-  if (!reference) throw new Error("Expected a white-down cube orientation");
-  return reference;
+  throw new Error("Expected a white-down cube orientation");
 }
 
 function piecesSolved(
@@ -197,12 +190,13 @@ export function prepareCatalog(kpuzzle: KPuzzle, cases: readonly F2LCase[]): Pre
     for (const [slotIndex, slot] of SLOTS.entries()) {
       const preference = entry.slots[slot];
       if (!preference) continue;
-      if (executionTurns(preference.alg) !== preference.etm || preference.etm <= 0) {
+      const moves = executionMoves(preference.alg);
+      if (moves.length !== preference.etm || preference.etm <= 0) {
         throw new Error(`Invalid ETM for ${entry.code}/${slot}`);
       }
       const move = prepare({
         kind: "case",
-        alg: preference.alg,
+        alg: moves.join(" "),
         cost: preference.etm,
         code: entry.code,
         slot,
@@ -211,7 +205,7 @@ export function prepareCatalog(kpuzzle: KPuzzle, cases: readonly F2LCase[]): Pre
       });
       const moveIndex = caseMoves.length;
       caseMoves.push(move);
-      const inverse = new Alg(preference.alg).invert();
+      const inverse = new Alg(moves).invert();
       for (let frame = 0; frame < references.length; frame++) {
         const { cornerIndex, edgeIndex } = targets[frame]![slotIndex]!;
         const required = references[move.frames[frame]!]!.applyAlg(inverse);

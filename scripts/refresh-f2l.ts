@@ -6,7 +6,7 @@ import { chromium } from "@playwright/test";
 import { cube3x3x3 } from "cubing/puzzles";
 import type { F2LCase, F2LCatalog, PreferredAlgorithm, Slot } from "../src/core/catalog.ts";
 import { prepareCatalog } from "../src/core/cube.ts";
-import { executionTurns, mirrorAlg } from "../src/core/notation.ts";
+import { executionMoves, mirrorAlg } from "../src/core/notation.ts";
 import { savePreparedCatalog } from "./prepare-f2l.ts";
 import { readPageData, readLiveTopAlgorithm } from "./source-page.ts";
 
@@ -59,7 +59,7 @@ try {
         };
         if (
           cached.data.selected.code.toLowerCase() !== code ||
-          (cached.algorithm && executionTurns(cached.algorithm.alg) !== cached.algorithm.etm)
+          (cached.algorithm && executionMoves(cached.algorithm.alg).length !== cached.algorithm.etm)
         ) {
           throw new Error(`Invalid cached data for ${code}/${slot}; rerun without --resume`);
         }

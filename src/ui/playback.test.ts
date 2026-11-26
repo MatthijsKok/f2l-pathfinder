@@ -47,31 +47,3 @@ test("literal moves, rotations, wide turns and slices are not simplified", () =>
   expect(playback.moves).toEqual(["R'", "U2", "R", "R", "U", "R'", "y'", "r", "M'"]);
   expect(playback.groups[0]).toEqual({ action, moves: playback.moves, start: 0, end: 9 });
 });
-
-test("grouped notation is expanded in execution order", () => {
-  const action: F2LAction = { ...insertion, alg: "(R U R')2 [R, U]", cost: 10 };
-  expect(buildPlayback([action]).moves).toEqual([
-    "R",
-    "U",
-    "R'",
-    "R",
-    "U",
-    "R'",
-    "R",
-    "U",
-    "R'",
-    "U'",
-  ]);
-});
-
-test("non-move notation is ignored without dropping empty action groups", () => {
-  const empty: F2LAction = { ...insertion, alg: "" };
-  const annotated: F2LAction = { ...insertion, alg: "R . // pause\nU" };
-  expect(buildPlayback([empty, annotated])).toEqual({
-    groups: [
-      { action: empty, moves: [], start: 0, end: 0 },
-      { action: annotated, moves: ["R", "U"], start: 0, end: 2 },
-    ],
-    moves: ["R", "U"],
-  });
-});

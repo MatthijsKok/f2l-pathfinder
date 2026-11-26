@@ -15,8 +15,6 @@ function describeInspection(inspection: CubeInspectionState): string {
   switch (inspection.status) {
     case "ready":
       return `${inspection.pairCount} / 4 pairs solved · ${inspection.cross ? "White cross solved" : "Cross temporarily disturbed"}`;
-    case "orientation-change":
-      return "Orientation changes inside this algorithm";
     case "loading":
       return "Preparing cube state…";
     case "error":

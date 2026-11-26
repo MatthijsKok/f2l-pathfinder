@@ -17,7 +17,7 @@ test("inspects the initial state and a completed insertion", () => {
   });
 });
 
-test("invalid notation throws instead of being disguised as an orientation change", () => {
+test("invalid notation throws", () => {
   expect(() => inspectCube(kpuzzle, "R(", "")).toThrow();
   expect(() => inspectCube(kpuzzle, "", "R(")).toThrow();
 });
