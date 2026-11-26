@@ -23,7 +23,7 @@ export function createEngineClient(
     dispose(new Error("The cube worker returned an unreadable response"));
   });
 
-  async function generate(preset?: string): Promise<string> {
+  async function generate(): Promise<string> {
     const { signal } = lifetime;
     signal.throwIfAborted();
     // Comlink does not reject pending calls when a worker is terminated.
@@ -31,7 +31,7 @@ export function createEngineClient(
     const onAbort = () => interrupted.reject(signal.reason);
     signal.addEventListener("abort", onAbort, { once: true });
     try {
-      return await Promise.race([engine.generate(preset), interrupted.promise]);
+      return await Promise.race([engine.generate(), interrupted.promise]);
     } finally {
       signal.removeEventListener("abort", onAbort);
     }

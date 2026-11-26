@@ -1,3 +1,4 @@
+import { Alg } from "cubing/alg";
 import { cube3x3x3 } from "cubing/puzzles";
 import { expect, test } from "vitest";
 import { executionTurns, mirrorAlg, normalizeScrambleNotation } from "./notation.ts";
@@ -18,9 +19,9 @@ test("mirroring handles empty and expanded algorithms", () => {
 });
 
 test("scramble half turns never have prime ticks", async () => {
-  const input = "R2' U2' F2' D2' L2' B2' R U' F2";
+  const input = new Alg("R2' U2' F2' D2' L2' B2' R U' F2");
   const normalized = normalizeScrambleNotation(input);
-  expect(normalized).toBe("R2 U2 F2 D2 L2 B2 R U' F2");
+  expect(normalized.toString()).toBe("R2 U2 F2 D2 L2 B2 R U' F2");
   const kpuzzle = await cube3x3x3.kpuzzle();
   expect(kpuzzle.defaultPattern().applyAlg(normalized).patternData).toEqual(
     kpuzzle.defaultPattern().applyAlg(input).patternData,
@@ -28,5 +29,5 @@ test("scramble half turns never have prime ticks", async () => {
 });
 
 test("scramble notation preserves separate moves and quarter-turn primes", () => {
-  expect(normalizeScrambleNotation("R R' U2' U2")).toBe("R R' U2 U2");
+  expect(normalizeScrambleNotation(new Alg("R R' U2' U2")).toString()).toBe("R R' U2 U2");
 });

@@ -11,10 +11,7 @@ import { useEngine } from "./use-engine.ts";
 const catalog = catalogJson as F2LCatalog;
 
 export function App() {
-  const [preset] = useState(
-    () => new URLSearchParams(window.location.search).get("scramble") ?? undefined,
-  );
-  const engine = useEngine(preset);
+  const engine = useEngine();
   const [advanced, setAdvanced] = useState(true);
   const [selection, setSelection] = useState({
     scramble: engine.scramble,

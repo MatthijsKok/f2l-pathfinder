@@ -28,7 +28,7 @@ export default defineConfig({
       },
       {
         plugins: [react({ compiler: { logDiagnostics: true } })],
-        optimizeDeps: { exclude: ["cubing"] },
+        optimizeDeps: { exclude: ["cubing"], include: ["comlink"] },
         test: {
           name: "browser",
           include: ["src/**/*.browser.test.tsx"],

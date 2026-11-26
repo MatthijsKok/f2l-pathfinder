@@ -15,7 +15,7 @@ function setup(overrides: Partial<CubeEngine> = {}) {
   // A real message channel exercises Comlink without loading the cube solver.
   const worker = Object.assign(channel.port1, { terminate }) as unknown as Worker;
   const implementation: CubeEngine = {
-    generate: vi.fn(async (preset) => preset ?? "R U' R'"),
+    generate: vi.fn(async () => "R U' R'"),
     ...overrides,
   };
   expose(implementation, channel.port2);
@@ -28,24 +28,18 @@ function setup(overrides: Partial<CubeEngine> = {}) {
   return { client, implementation, worker, terminate };
 }
 
-test("generates scrambles and forwards presets to the worker", async () => {
+test("requests a scramble from the worker", async () => {
   const { client, implementation } = setup();
   expect(await client.generate()).toBe("R U' R'");
-  expect(await client.generate("")).toBe("");
-  expect(implementation.generate).toHaveBeenCalledWith("");
+  expect(implementation.generate).toHaveBeenCalledWith();
 });
 
 test("propagates worker exceptions and can make another call", async () => {
   const { client } = setup({
-    async generate(preset) {
-      if (preset === "R") throw new Error("This scramble does not leave the white cross solved");
-      return preset ?? "";
-    },
+    generate: vi.fn(async () => "R U' R'").mockRejectedValueOnce(new Error("Generation failed")),
   });
-  await expect(client.generate("R")).rejects.toThrow(
-    "This scramble does not leave the white cross solved",
-  );
-  expect(await client.generate("")).toBe("");
+  await expect(client.generate()).rejects.toThrow("Generation failed");
+  expect(await client.generate()).toBe("R U' R'");
 });
 
 test("disposing rejects pending and future calls and terminates only once", async () => {

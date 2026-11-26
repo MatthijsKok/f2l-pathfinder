@@ -15,13 +15,7 @@ pnpm dev
 
 Apply the displayed scramble to a solved cube held **white down, green front**. The scramble leaves the white cross correctly aligned. Click **Calculate best path**, then use **Next move** or **Previous move** to watch one turn at a time. Click a move in the path, **Start**, or **Final state** to jump directly to that position.
 
-For a reproducible example:
-
-```text
-http://localhost:5173/?scramble=R%20U'%20R'
-```
-
-A preset is validated; it must leave the white cross solved. **New scramble** always generates a fresh random state.
+The app generates a random cross-solved scramble on startup. Click **New scramble** to generate another.
 
 ## Search rules
 
@@ -41,7 +35,7 @@ A preset is validated; it must leave the white cross solved. **New scramble** al
 - **`src/core/cube.ts`** — cubing.js adapter that compiles an arbitrary supplied `F2LCase[]` into transformations and corner/edge preconditions. The bundled case set is compiled **offline**; the solver loads the resulting tables rather than compiling on the first Calculate click. Matching is still repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames during preparation.
 - **`src/core/scramble.ts`** — generates a legal random cubie state with the D-cross fixed, respecting corner twist, edge flip, and permutation parity. cubing.js solves it; the inverse is the scramble. The resulting scramble is verified before display.
 - **`src/engine/solve.ts`** — runs Calculate best path on the main thread, reusing the prepared model for each algorithm set.
-- **`src/engine/cube.worker.ts`** — generates random scrambles and validates presets off the UI thread. `src/engine/engine-client.ts` owns this worker and calls `generate()` through Comlink.
+- **`src/engine/cube.worker.ts`** — generates random scrambles off the UI thread. `src/engine/engine-client.ts` owns this worker and calls `generate()` through Comlink.
 - **`src/ui/use-engine.ts`** — connects scramble generation and local search to React state, ignoring results from superseded tasks.
 - **`src/ui/App.tsx`** — connects the engine to the scramble, state-viewer, and solution-path panels, owning the shared configuration and playback selection.
 - **`src/ui/playback.ts`** — pure expansion of actions into move groups and playback offsets, preserving literal execution order.
@@ -113,7 +107,7 @@ No explicit redistribution license for SpeedCube Quest's combined ranking datase
 
 ```sh
 pnpm test         # Vitest: unit tests and browser component tests
-pnpm test:e2e     # Playwright against a production build: calculation, playback, random scramble, mobile layout
+pnpm test:e2e     # Playwright against a production build: random scramble, worker startup/retry, mobile layout
 pnpm check        # oxlint, oxfmt check, Vitest tests, typecheck, production build
 pnpm format
 ```
@@ -124,6 +118,6 @@ Oxlint enforces hook order and dependencies alongside React correctness rules.
 
 Tests are co-located with the code they exercise. Vitest runs `*.test.ts` in Node and `*.browser.test.tsx` in Chromium using [Vitest Browser Mode and `vitest-browser-react`](https://vitest.dev/guide/browser/component-testing). Component tests use real interactions, not mocked React hooks or HTML-string assertions. Playwright E2E tests remain in `tests/e2e/`; `pnpm build` type-checks all tests as well as the app.
 
-The tests cover dynamic state-dependent costs, U alignment, restricted sets, cycles/duplicate states, invalid costs, budget exhaustion, literal ETM, actual cubing.js replay, catalog validation, constrained-state legality, and executable scrambles. The browser test blocks SpeedCube Quest requests to verify that runtime does not depend on scraping.
+The tests cover dynamic state-dependent costs, U alignment, restricted sets, cycles/duplicate states, invalid costs, budget exhaustion, literal ETM, actual cubing.js replay, catalog validation, constrained-state legality, and executable scrambles. App component tests fix the scramble at the engine-client boundary and exercise the real solver and playback UI. Production-build tests use the real scramble worker, including retry after a startup failure.
 
 Stack: React, TypeScript, Vite, Comlink, cubing.js, Vitest, oxfmt, oxlint, and Playwright. No routing/data-fetching/state-management library is needed for this single-screen prototype.

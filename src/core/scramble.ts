@@ -60,7 +60,7 @@ export async function crossSolvedScramble(kpuzzle: KPuzzle): Promise<string> {
   // white-down frame. Geometric moves are independent of sticker colours.
   const target = randomCrossPattern(kpuzzle);
   const solution = await experimentalSolve3x3x3IgnoringCenters(target);
-  const scramble = normalizeScrambleNotation(solution.invert().toString());
+  const scramble = normalizeScrambleNotation(solution.invert());
   const reproduced = kpuzzle.defaultPattern().applyAlg(scramble);
   for (const orbit of ["CORNERS", "EDGES"]) {
     if (
@@ -71,5 +71,5 @@ export async function crossSolvedScramble(kpuzzle: KPuzzle): Promise<string> {
   }
   if (!hasWhiteCross(whiteDownSolved(kpuzzle).applyAlg(scramble)))
     throw new Error("Generated scramble does not leave the white cross solved");
-  return scramble;
+  return scramble.toString();
 }
