@@ -1,7 +1,16 @@
 import { TwistyPlayer } from "cubing/twisty";
+import type { ExperimentalLeafIndex } from "cubing/twisty";
 import { useEffect, useRef, useState } from "react";
+import type { PlaybackStep } from "./playback.ts";
 
-export function CubeView({ scramble, prefix }: { scramble: string; prefix: string }) {
+interface CubeViewProps {
+  scramble: string;
+  alg: string;
+  position: number;
+  step: PlaybackStep;
+}
+
+export function CubeView({ scramble, alg, position, step }: CubeViewProps) {
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<TwistyPlayer | null>(null);
   const [view, setView] = useState<"3D" | "2D">("3D");
@@ -12,24 +21,46 @@ export function CubeView({ scramble, prefix }: { scramble: string; prefix: strin
       background: "none",
       controlPanel: "none",
       hintFacelets: "floating",
-      visualization: view,
       cameraLatitude: 25,
       cameraLongitude: 30,
     });
+    // Keep one timeline boundary per move, even for turns on the same axis.
+    cube.indexer = "tree";
     player.current = cube;
     host.current?.appendChild(cube);
     return () => {
-      player.current?.remove();
+      cube.remove();
       player.current = null;
     };
+  }, []);
+
+  useEffect(() => {
+    player.current!.visualization = view;
   }, [view]);
 
   useEffect(() => {
-    if (!player.current) return;
-    player.current.experimentalSetupAlg = `z2 ${scramble}`;
-    player.current.alg = prefix;
-    player.current.timestamp = "end";
-  }, [scramble, prefix, view]);
+    const cube = player.current!;
+    cube.experimentalSetupAlg = `z2 ${scramble}`;
+    cube.alg = alg;
+  }, [scramble, alg]);
+
+  useEffect(() => {
+    const cube = player.current!;
+    let cancelled = false;
+    void cube.experimentalModel.indexer.get().then((indexer) => {
+      if (cancelled) return;
+      // A step starts at the boundary we just left, even if the last turn was interrupted.
+      const start = (position - step) as ExperimentalLeafIndex;
+      cube.timestamp = indexer.indexToMoveStartTimestamp(start);
+      if (step !== 0) {
+        cube.controller.animationController.play({ direction: step, untilBoundary: "move" });
+      }
+    });
+    return () => {
+      cancelled = true;
+      cube.pause();
+    };
+  }, [scramble, alg, position, step]);
 
   return (
     <>

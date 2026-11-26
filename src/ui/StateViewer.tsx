@@ -1,4 +1,5 @@
 import { CubeView } from "./CubeView.tsx";
+import type { PlaybackStep } from "./playback.ts";
 import { useCubeInspection } from "./use-cube-inspection.ts";
 import type { CubeInspectionState } from "./use-cube-inspection.ts";
 
@@ -6,7 +7,8 @@ interface StateViewerProps {
   scramble: string | null;
   moves: readonly string[];
   position: number;
-  onPositionChange: (position: number) => void;
+  step: PlaybackStep;
+  onPositionChange: (position: number, step?: PlaybackStep) => void;
 }
 
 function describeInspection(inspection: CubeInspectionState): string {
@@ -24,7 +26,13 @@ function describeInspection(inspection: CubeInspectionState): string {
   }
 }
 
-export function StateViewer({ scramble, moves, position, onPositionChange }: StateViewerProps) {
+export function StateViewer({
+  scramble,
+  moves,
+  position,
+  step,
+  onPositionChange,
+}: StateViewerProps) {
   const prefix = moves.slice(0, position).join(" ");
   const inspection = useCubeInspection(scramble, prefix);
   const caption =
@@ -43,7 +51,7 @@ export function StateViewer({ scramble, moves, position, onPositionChange }: Sta
       </div>
       <figure>
         {scramble !== null ? (
-          <CubeView scramble={scramble} prefix={prefix} />
+          <CubeView scramble={scramble} alg={moves.join(" ")} position={position} step={step} />
         ) : (
           <div className="cube-placeholder" />
         )}
@@ -62,14 +70,14 @@ export function StateViewer({ scramble, moves, position, onPositionChange }: Sta
         <button
           type="button"
           disabled={position === 0}
-          onClick={() => onPositionChange(position - 1)}
+          onClick={() => onPositionChange(position - 1, -1)}
         >
           Previous move
         </button>
         <button
           type="button"
           disabled={position >= moves.length}
-          onClick={() => onPositionChange(position + 1)}
+          onClick={() => onPositionChange(position + 1, 1)}
         >
           Next move
         </button>

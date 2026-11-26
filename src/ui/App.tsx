@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { F2LCatalog } from "../core/catalog.ts";
 import catalogJson from "../data/f2l.json";
 import { buildPlayback } from "./playback.ts";
+import type { PlaybackStep } from "./playback.ts";
 import { ScramblePanel } from "./ScramblePanel.tsx";
 import { SolutionPath } from "./SolutionPath.tsx";
 import { StateViewer } from "./StateViewer.tsx";
@@ -19,16 +20,17 @@ export function App() {
     scramble: engine.scramble,
     result: engine.result,
     position: 0,
+    step: 0 as PlaybackStep,
   });
   const solved = engine.result?.status === "solved" ? engine.result : null;
   const { groups, moves } = buildPlayback(solved?.actions ?? []);
-  const position =
+  const { position, step } =
     selection.scramble === engine.scramble && selection.result === engine.result
-      ? selection.position
-      : 0;
+      ? selection
+      : { position: 0, step: 0 as const };
 
-  function handlePositionChange(position: number) {
-    setSelection({ scramble: engine.scramble, result: engine.result, position });
+  function handlePositionChange(position: number, step: PlaybackStep = 0) {
+    setSelection({ scramble: engine.scramble, result: engine.result, position, step });
   }
   return (
     <>
@@ -68,6 +70,7 @@ export function App() {
             scramble={engine.scramble}
             moves={moves}
             position={position}
+            step={step}
             onPositionChange={handlePositionChange}
           />
           <SolutionPath

@@ -13,7 +13,7 @@ pnpm install
 pnpm dev
 ```
 
-Apply the displayed scramble to a solved cube held **white down, green front**. The scramble leaves the white cross correctly aligned. Click **Calculate best path**, then click individual moves or use the playback buttons to inspect the resulting states.
+Apply the displayed scramble to a solved cube held **white down, green front**. The scramble leaves the white cross correctly aligned. Click **Calculate best path**, then use **Next move** or **Previous move** to watch one turn at a time. Click a move in the path, **Start**, or **Final state** to jump directly to that position.
 
 For a reproducible example:
 

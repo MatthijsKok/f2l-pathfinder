@@ -1,6 +1,9 @@
 import { Alg, Move } from "cubing/alg";
 import type { F2LAction } from "../core/cube.ts";
 
+/** Direction of a single animated turn, or 0 for an immediate seek. */
+export type PlaybackStep = -1 | 0 | 1;
+
 export interface PlaybackGroup {
   action: F2LAction;
   moves: string[];
