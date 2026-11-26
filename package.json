@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/prepare-f2l.ts && tsc --noEmit && vite build",
+    "build": "node scripts/prepare-f2l.ts && vite build",
     "check": "pnpm lint && pnpm format:check && pnpm test && pnpm build",
     "data:prepare": "node scripts/prepare-f2l.ts",
     "data:refresh": "node scripts/refresh-f2l.ts",

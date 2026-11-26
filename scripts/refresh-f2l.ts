@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { parseArgs } from "node:util";
@@ -6,7 +6,7 @@ import { chromium } from "@playwright/test";
 import { cube3x3x3 } from "cubing/puzzles";
 import type { F2LCase, F2LCatalog, PreferredAlgorithm, Slot } from "../src/core/catalog.ts";
 import { prepareCatalog } from "../src/core/cube.ts";
-import { executionMoves, mirrorAlg } from "../src/core/notation.ts";
+import { mirrorAlg } from "../src/core/notation.ts";
 import { savePreparedCatalog } from "./prepare-f2l.ts";
 import { readPageData, readLiveTopAlgorithm } from "./source-page.ts";
 
@@ -14,60 +14,38 @@ const { values } = parseArgs({
   options: {
     case: { type: "string" },
     output: { type: "string" },
-    resume: { type: "boolean", default: false },
   },
 });
 const base = "https://speedcube.quest/algorithms/3x3/f2l";
-const cache = resolve(".cache/f2l-source");
-await mkdir(cache, { recursive: true });
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
-  const response = await fetch(base, { signal: AbortSignal.timeout(45_000) });
-  if (!response.ok) throw new Error(`HTTP ${response.status} for the overview`);
-  const codes = await page.evaluate(
-    (html) => {
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      return [
-        ...new Set(
-          doc
-            .querySelectorAll("a[href]")
-            .values()
-            .map(
-              (a) => /^\/algorithms\/3x3\/f2l\/([a-z]{2})$/.exec(a.getAttribute("href") ?? "")?.[1],
-            )
-            .filter((code) => code !== undefined),
-        ),
-      ].sort();
-    },
-    await response.text(),
-  );
-  if (codes.length < 167)
-    throw new Error(`Only found ${codes.length} cases; source overview may have changed`);
-  const requestedCase = values.case?.toLowerCase();
-  const selected = requestedCase ? codes.filter((code) => code === requestedCase) : codes;
-  if (!selected.length) throw new Error(`Unknown case ${values.case}`);
+
+  async function discoverCases() {
+    const response = await fetch(base, { signal: AbortSignal.timeout(45_000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status} for the overview`);
+    const codes = await page.evaluate(
+      (html) => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const codeLinks = doc
+          .querySelectorAll("a[href]")
+          .values()
+          .map(
+            (a) => /^\/algorithms\/3x3\/f2l\/([a-z]{2})$/.exec(a.getAttribute("href") ?? "")?.[1],
+          )
+          .filter((code) => code !== undefined);
+        return [...new Set(codeLinks)].sort();
+      },
+      await response.text(),
+    );
+    if (codes.length < 167)
+      throw new Error(`Only found ${codes.length} cases; source overview may have changed`);
+    return codes;
+  }
+  const selected = values.case ? [values.case.toLowerCase()] : await discoverCases();
 
   async function scrapeSlot(code: string, slot: "FR" | "BR") {
     const url = `${base}/${code}${slot === "FR" ? "" : "?slot=br"}`;
-    const file = resolve(cache, `${code}-${slot.toLowerCase()}.preferred.json`);
-    if (values.resume) {
-      try {
-        const cached = JSON.parse(await readFile(file, "utf8")) as {
-          data: ReturnType<typeof readPageData>;
-          algorithm: PreferredAlgorithm | null;
-        };
-        if (
-          cached.data.selected.code.toLowerCase() !== code ||
-          (cached.algorithm && executionMoves(cached.algorithm.alg).length !== cached.algorithm.etm)
-        ) {
-          throw new Error(`Invalid cached data for ${code}/${slot}; rerun without --resume`);
-        }
-        return cached;
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-      }
-    }
     await page.mouse.move(0, 0);
     await delay(250);
     // SSR always renders FR. Hydration is necessary for the actual back-slot ranking.
@@ -82,9 +60,7 @@ try {
       .waitFor({ state: "attached" });
     const data = readPageData(await page.content());
     const algorithm = await readLiveTopAlgorithm(page, url);
-    const result = { data, algorithm };
-    await writeFile(file, `${JSON.stringify(result, null, 2)}\n`);
-    return result;
+    return { data, algorithm };
   }
 
   const cases: F2LCase[] = [];

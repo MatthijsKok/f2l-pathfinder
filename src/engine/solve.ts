@@ -13,6 +13,5 @@ export async function solveBestPath(scramble: string, advanced: boolean) {
   );
   return shortestPath(model.problem, model.stateFromPattern(initial), {
     maxExpanded: 750_000,
-    maxDurationMs: 30_000,
   });
 }

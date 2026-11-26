@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { shortestPath } from "./search.ts";
-import type { SearchProblem, Transition } from "./search.ts";
+import type { SearchProblem } from "./search.ts";
 
 function graph(edges: Record<string, [string, string, number][]>): SearchProblem<string, string> {
   return {
@@ -68,15 +68,4 @@ test("already solved, no path, and budget exhaustion are distinct results", () =
   expect(
     shortestPath(graph({ start: [["insert", "F2L", 1]] }), "start", { maxExpanded: 0 }).status,
   ).toBe("limit");
-});
-
-test("invalid costs are rejected", () => {
-  for (const cost of [-1, NaN, Infinity]) {
-    const problem: SearchProblem<string, string> = {
-      key: (s) => s,
-      isGoal: () => false,
-      expand: (): Transition<string, string>[] => [{ state: "bad", action: "bad", cost }],
-    };
-    expect(() => shortestPath(problem, "start")).toThrow(/non-negative/);
-  }
 });

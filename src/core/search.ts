@@ -1,6 +1,7 @@
 export interface Transition<State, Action> {
   state: State;
   action: Action;
+  /** Dijkstra requires finite, non-negative costs from the caller. */
   cost: number;
 }
 
@@ -12,7 +13,6 @@ export interface SearchProblem<State, Action> {
 
 export interface SearchOptions {
   maxExpanded?: number;
-  maxDurationMs?: number;
 }
 
 export type SearchResult<State, Action> =
@@ -79,18 +79,14 @@ class MinHeap<T> {
 export function shortestPath<State, Action>(
   problem: SearchProblem<State, Action>,
   start: State,
-  options: SearchOptions = {},
+  { maxExpanded = Infinity }: SearchOptions = {},
 ): SearchResult<State, Action> {
-  const started = performance.now();
   const queue = new MinHeap<Node<State, Action>>((a, b) => a.cost - b.cost || a.serial - b.serial);
   const best = new Map<string | number, number>([[problem.key(start), 0]]);
   let serial = 0;
   let expanded = 0;
   queue.push({ state: start, cost: 0, serial: serial++ });
   while (queue.size) {
-    if (performance.now() - started >= (options.maxDurationMs ?? Infinity)) {
-      return { status: "limit", expanded, visited: best.size };
-    }
     const current = queue.pop();
     if (current.cost !== best.get(problem.key(current.state))) continue;
     if (problem.isGoal(current.state)) {
@@ -109,12 +105,9 @@ export function shortestPath<State, Action>(
         visited: best.size,
       };
     }
-    if (expanded >= (options.maxExpanded ?? Infinity))
-      return { status: "limit", expanded, visited: best.size };
+    if (expanded >= maxExpanded) return { status: "limit", expanded, visited: best.size };
     expanded++;
     for (const next of problem.expand(current.state)) {
-      if (!Number.isFinite(next.cost) || next.cost < 0)
-        throw new Error("Transition costs must be finite and non-negative");
       const cost = current.cost + next.cost;
       const key = problem.key(next.state);
       if (cost >= (best.get(key) ?? Infinity)) continue;
