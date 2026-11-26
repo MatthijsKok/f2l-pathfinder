@@ -1,17 +1,11 @@
-import type { KPuzzle } from "cubing/kpuzzle";
+import { cube3x3x3 } from "cubing/puzzles";
 import { hasWhiteCross, solvedSlots, whiteDownSolved } from "../core/cube.ts";
 
-export interface CubeInspection {
-  status: "ready";
-  pairCount: number;
-  cross: boolean;
-}
+const solved = whiteDownSolved(await cube3x3x3.kpuzzle());
 
-/** Inspect a playback position; invalid notation and unexpected model errors propagate. */
-export function inspectCube(kpuzzle: KPuzzle, scramble: string, prefix: string): CubeInspection {
-  const pattern = whiteDownSolved(kpuzzle).applyAlg(`${scramble} ${prefix}`);
+export function inspectCube(scramble: string, prefix: string) {
+  const pattern = solved.applyAlg(`${scramble} ${prefix}`);
   return {
-    status: "ready",
     pairCount: solvedSlots(pattern).length,
     cross: hasWhiteCross(pattern),
   };

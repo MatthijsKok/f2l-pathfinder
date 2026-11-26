@@ -1,7 +1,6 @@
+import { inspectCube } from "./cube-inspection.ts";
 import { CubeView } from "./CubeView.tsx";
 import type { PlaybackStep } from "./playback.ts";
-import { useCubeInspection } from "./use-cube-inspection.ts";
-import type { CubeInspectionState } from "./use-cube-inspection.ts";
 
 interface StateViewerProps {
   scramble: string | null;
@@ -11,19 +10,6 @@ interface StateViewerProps {
   onPositionChange: (position: number, step?: PlaybackStep) => void;
 }
 
-function describeInspection(inspection: CubeInspectionState): string {
-  switch (inspection.status) {
-    case "ready":
-      return `${inspection.pairCount} / 4 pairs solved · ${inspection.cross ? "White cross solved" : "Cross temporarily disturbed"}`;
-    case "loading":
-      return "Preparing cube state…";
-    case "error":
-      return "Cube state unavailable";
-    case "waiting":
-      return "White down · Green front";
-  }
-}
-
 export function StateViewer({
   scramble,
   moves,
@@ -31,8 +17,8 @@ export function StateViewer({
   step,
   onPositionChange,
 }: StateViewerProps) {
-  const prefix = moves.slice(0, position).join(" ");
-  const inspection = useCubeInspection(scramble, prefix);
+  const inspection =
+    scramble === null ? null : inspectCube(scramble, moves.slice(0, position).join(" "));
   const caption =
     scramble === null
       ? "Waiting for a scramble"
@@ -55,12 +41,13 @@ export function StateViewer({
         )}
         <figcaption data-testid="cube-caption">
           <strong>{caption}</strong>
-          <span>{describeInspection(inspection)}</span>
+          <span>
+            {inspection
+              ? `${inspection.pairCount} / 4 pairs solved · ${inspection.cross ? "White cross solved" : "Cross temporarily disturbed"}`
+              : "White down · Green front"}
+          </span>
         </figcaption>
       </figure>
-      <p className="status warning" role="status">
-        {inspection.status === "error" ? inspection.message : ""}
-      </p>
       <div className="playback-controls">
         <button type="button" disabled={position === 0} onClick={() => onPositionChange(0)}>
           Start

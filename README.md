@@ -38,7 +38,7 @@ The app generates a random cross-solved scramble on startup. Click **New scrambl
 - **`src/ui/use-engine.ts`** — connects scramble generation and local search to React state. The controls are disabled while either operation is busy.
 - **`src/ui/App.tsx`** — connects the engine to the scramble, state-viewer, and solution-path panels, owning the shared configuration and playback selection.
 - **`src/ui/playback.ts`** — groups the space-separated moves of prepared actions and tracks their playback offsets. Catalog preparation expands notation without simplifying it, so each token is one literal turn.
-- **`src/ui/cube-inspection.ts`** — reports the solved pair count and whether the white cross is intact after each move. `use-cube-inspection.ts` owns puzzle loading and surfaces unexpected failures separately.
+- **`src/ui/cube-inspection.ts`** — reports the solved pair count and whether the white cross is intact after each move, starting from a shared white-down solved cube.
 - **`scripts/cubing-worker-plugin.ts`** — binds cubing.js's worker URL through Vite's `?worker&url`. This makes the production build load the bundled search worker rather than the calling module. No dependency files are copied or modified.
 
 The cube search state tracks the eight F2L pieces plus yaw. Last-layer differences are safely merged: they affect neither case matching, future F2L transitions, costs, nor the goal. Yaw is retained because front/back algorithm choices can differ. Centre sticker orientation is ignored for a normal, non-picture cube.

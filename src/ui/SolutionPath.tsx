@@ -41,7 +41,6 @@ export function SolutionPath({ result, groups, position, onPositionChange }: Sol
               `${result.expanded.toLocaleString()} states expanded`,
             ].join(" · ")}
           </p>
-          {groups.length === 0 && <p>The first two layers are already solved.</p>}
           <ol className="path-list" role="list">
             {groups.map((group, index) => (
               <SolutionStep

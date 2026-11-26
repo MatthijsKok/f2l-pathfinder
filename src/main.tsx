@@ -6,7 +6,6 @@ import "./style.css";
 
 setSearchDebug({
   logPerf: false,
-  scramblePrefetchLevel: "none",
   // Use the search worker URL supplied by cubingWorkerPlugin.
   prioritizeEsbuildWorkaroundForWorkerInstantiation: true,
 });
