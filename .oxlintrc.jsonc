@@ -8,7 +8,7 @@
   "plugins": ["eslint", "unicorn", "typescript", "oxc", "react", "import", "promise"],
   "categories": {
     "correctness": "error",
-    // "suspicious": "warn",
+    "suspicious": "warn",
     // "pedantic": "warn",
     // "perf": "warn",
     // "style": "warn",
@@ -16,6 +16,8 @@
     // "nursery": "warn",
   },
   "rules": {
+    // === SUSPICIOUS RULES ===
+    "react/react-in-jsx-scope": "off", // not necessary on React 17+ with new JSX transform
     // "constructor-super": "warn",
     // "for-direction": "warn",
     // "getter-return": "warn",

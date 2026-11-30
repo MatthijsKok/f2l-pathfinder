@@ -56,29 +56,34 @@ export async function readLiveTopAlgorithm(
   await cell.waitFor({ state: "visible" });
   await cell.locator(".sa-run, .sa-move, [data-scrub-post]").first().waitFor({ state: "attached" });
   const finish = cell.locator("[data-scrub-post]").first();
-  if (await finish.count()) await finish.click();
-  else await cell.locator(".sa-run, .sa-move").first().click();
+  if (await finish.count()) {
+    await finish.click();
+  } else {
+    await cell.locator(".sa-run, .sa-move").first().click();
+  }
   await page.locator("twisty-player").first().waitFor({ state: "attached" });
+
   const parsed = await page.evaluate(async () => {
     const table = document
       .querySelectorAll("table")
       .values()
-      .find((table) => table.querySelector("thead")?.textContent?.includes("ETM"));
+      .find((t) => t.querySelector("thead")?.textContent?.includes("ETM"));
     const headers = [...(table?.querySelectorAll("thead th") ?? [])];
     const metricIndex = headers.findIndex((cell) => cell.textContent?.trim() === "ETM");
     const row = table?.querySelector<HTMLTableRowElement>("tbody tr[data-alg-row]");
-    const cell = row?.querySelector<HTMLTableCellElement>("[data-alg-cell]");
+    const cellInner = row?.querySelector<HTMLTableCellElement>("[data-alg-cell]");
     const player = document.querySelector("twisty-player") as
       | (HTMLElement & {
           experimentalModel: { alg: { get(): Promise<{ alg: { toString(): string } }> } };
         })
       | null;
-    if (!row || !cell || metricIndex < 0 || !player)
+    if (!row || !cellInner || metricIndex < 0 || !player) {
       throw new Error("Source algorithm table/player changed");
+    }
     const alg = (await player.experimentalModel.alg.get()).alg.toString();
     return {
       alg,
-      auf: row.cells[cell.cellIndex - 1]?.textContent?.trim() ?? "",
+      auf: row.cells[cellInner.cellIndex - 1]?.textContent?.trim() ?? "",
       etm: Number(row.cells[metricIndex]?.textContent?.trim()),
       proUses: Number(
         row.querySelector('[aria-label="Pro usage details"]')?.textContent?.trim() || 0,
