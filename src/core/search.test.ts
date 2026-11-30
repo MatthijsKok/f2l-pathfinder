@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { assert, expect, test } from "vitest";
 import { shortestPath } from "./search.ts";
 import type { SearchProblem } from "./search.ts";
 
@@ -21,8 +21,7 @@ test("search re-evaluates the changed state, not a static ranking of starting ca
     "after-B": [["A-easy", "F2L", 3]],
   });
   const result = shortestPath(problem, "start");
-  expect(result.status).toBe("solved");
-  if (result.status !== "solved") return;
+  assert(result.status === "solved");
   expect(result.cost).toBe(7);
   expect(result.actions).toEqual(["B", "A-easy"]);
 });

@@ -1,4 +1,4 @@
-import { Alg, Move } from "cubing/alg";
+import { type Alg, Move } from "cubing/alg";
 import { cube3x3x3 } from "cubing/puzzles";
 
 /** Use standard 3x3 notation without cancelling or combining scramble moves. */
@@ -9,14 +9,9 @@ export function normalizeScrambleNotation(alg: Alg): Alg {
   });
 }
 
-/** Literal execution order, without cancelling moves or combining turns. */
+/** Catalog notation is a flat sequence of space-separated turns. */
 export function executionMoves(alg: string): Move[] {
-  const moves: Move[] = [];
-  for (const node of new Alg(alg).experimentalExpand()) {
-    if (!(node instanceof Move)) throw new Error(`Expected only moves in ${alg}`);
-    moves.push(node);
-  }
-  return moves;
+  return alg ? alg.split(" ").map((token) => Move.fromString(token)) : [];
 }
 
 /** Reflect notation geometrically, without adding any rotation moves. */

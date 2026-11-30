@@ -12,9 +12,8 @@ test("mirroring reflects moves without changing half-turn notation", () => {
   expect(mirrorAlg("R U2 R' y'", "LR")).toBe("L' U2 L y");
 });
 
-test("mirroring handles empty and expanded algorithms", () => {
+test("mirroring preserves empty AUFs and reflects front/back moves", () => {
   expect(mirrorAlg("", "LR")).toBe("");
-  expect(mirrorAlg("(R U R')2", "LR")).toBe("L' U' L L' U' L");
   expect(mirrorAlg("F S z U2", "FB")).toBe("B' S z U2");
 });
 

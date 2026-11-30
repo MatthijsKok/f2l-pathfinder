@@ -6,5 +6,4 @@
     // Vite runs this plugin at build time; it isn't part of the shipped worker.
     "scripts/cubing-worker-plugin.ts",
   ],
-  "tags": ["-lintignore"],
 }

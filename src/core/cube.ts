@@ -258,8 +258,3 @@ export function loadF2LModel(kpuzzle: KPuzzle, catalog: PreparedCatalog, advance
   const problem: SearchProblem<CubeState, F2LAction> = { key, isGoal, expand };
   return { problem, stateFromPattern };
 }
-
-/** Convenience API for a caller supplying its own case set. */
-export function createF2LModel(kpuzzle: KPuzzle, cases: readonly F2LCase[]) {
-  return loadF2LModel(kpuzzle, prepareCatalog(kpuzzle, cases));
-}

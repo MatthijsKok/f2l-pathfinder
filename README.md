@@ -37,20 +37,13 @@ The app generates a random cross-solved scramble on startup. Click **New scrambl
 - **`src/engine/solve.ts`** — runs Calculate best path on the main thread, loading the selected model from the prepared index on each solve.
 - **`src/ui/use-engine.ts`** — connects scramble generation and local search to React state. The controls are disabled while either operation is busy.
 - **`src/ui/App.tsx`** — connects the engine to the scramble, state-viewer, and solution-path panels, owning the shared configuration and playback selection.
-- **`src/ui/playback.ts`** — groups the space-separated moves of prepared actions and tracks their playback offsets. Catalog preparation expands notation without simplifying it, so each token is one literal turn.
+- **`src/ui/playback.ts`** — groups the space-separated moves of prepared actions and tracks their playback offsets. Catalog notation is flat: each space-separated token is one literal turn.
 - **`src/ui/cube-inspection.ts`** — reports the solved pair count and whether the white cross is intact after each move, starting from a shared white-down solved cube.
 - **`scripts/cubing-worker-plugin.ts`** — binds cubing.js's worker URL through Vite's `?worker&url`. This makes the production build load the bundled search worker rather than the calling module. No dependency files are copied or modified.
 
 The cube search state tracks the eight F2L pieces plus yaw. Last-layer differences are safely merged: they affect neither case matching, future F2L transitions, costs, nor the goal. Yaw is retained because front/back algorithm choices can differ. Centre sticker orientation is ignored for a normal, non-picture cube.
 
 The engine explores the graph of reached states rather than evaluating only the four starting cases or greedily picking the cheapest first insertion. Cycles and more expensive duplicate arrivals are pruned. A returned `solved` result is optimal under these rules. `unreachable` means the graph was exhausted; `limit` means optimality has **not** been established. The UI search stops after 750,000 expansions if it has not established an optimal path.
-
-To supply another case set, use at most one algorithm per yaw, slot, and corner/edge signature:
-
-```ts
-const model = createF2LModel(kpuzzle, myCases);
-const result = shortestPath(model.problem, model.stateFromPattern(crossSolvedPattern));
-```
 
 Only the cube adapter knows case geometry. The generic search engine can also be used with an entirely different state/action representation.
 

@@ -1,10 +1,9 @@
 import { cube3x3x3 } from "cubing/puzzles";
-import { expect, test } from "vitest";
+import { assert, expect, test } from "vitest";
 import catalogJson from "../data/f2l.json" with { type: "json" };
 import preparedJson from "../data/f2l.prepared.json" with { type: "json" };
 import type { F2LCatalog } from "./catalog.ts";
 import {
-  createF2LModel,
   hasF2L,
   hasWhiteCross,
   loadF2LModel,
@@ -38,8 +37,7 @@ test("real-cube paths replay correctly and carry a source ETM cost", () => {
     const result = shortestPath(model.problem, model.stateFromPattern(pattern), {
       maxExpanded: 50_000,
     });
-    expect(result.status, scramble).toBe("solved");
-    if (result.status !== "solved") continue;
+    assert(result.status === "solved", scramble);
     expect(result.cost).toBe(result.actions.reduce((sum, action) => sum + action.cost, 0));
     for (const action of result.actions) {
       pattern = pattern.applyAlg(action.alg);
@@ -67,10 +65,4 @@ test("basic mode excludes advanced matches from the shared tables in every yaw",
       all.filter(({ action }) => action.kind === "u" || !action.advanced),
     );
   }
-});
-
-test("restricting the supplied set does not secretly allow another algorithm", () => {
-  const restricted = createF2LModel(kpuzzle, []);
-  const initial = restricted.stateFromPattern(whiteDownSolved(kpuzzle).applyAlg("R U' R'"));
-  expect(shortestPath(restricted.problem, initial).status).toBe("unreachable");
 });

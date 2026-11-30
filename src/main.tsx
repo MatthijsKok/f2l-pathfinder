@@ -1,5 +1,4 @@
 import { setSearchDebug } from "cubing/search";
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./ui/App.tsx";
 import "./style.css";
@@ -10,8 +9,4 @@ setSearchDebug({
   prioritizeEsbuildWorkaroundForWorkerInstantiation: true,
 });
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+createRoot(document.getElementById("root")!).render(<App />);
