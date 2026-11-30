@@ -1,4 +1,3 @@
-import { useId } from "react";
 import type { F2LCase } from "../core/catalog.ts";
 import type { SearchResult } from "../core/search.ts";
 import { getSearchStatus } from "./search-status.ts";
@@ -26,8 +25,6 @@ export function ScramblePanel({
   onGenerate,
   onAdvancedChange,
 }: ScramblePanelProps) {
-  const advancedId = useId();
-  const rulesId = useId();
   const included = cases.filter((entry) => advanced || entry.basic);
   const caseCount = included.length;
   const unavailableCount = included
@@ -56,10 +53,9 @@ export function ScramblePanel({
         <button type="button" disabled={!!busy} onClick={onGenerate}>
           New scramble
         </button>
-        <label className="checkbox-label" htmlFor={advancedId}>
+        <label className="checkbox-label">
           <input
-            id={advancedId}
-            aria-describedby={rulesId}
+            aria-describedby="scramble-rules"
             type="checkbox"
             checked={advanced}
             disabled={!!busy}
@@ -68,7 +64,7 @@ export function ScramblePanel({
           Include advanced wrong-slot cases
         </label>
       </div>
-      <p className="help" id={rulesId}>
+      <p className="help" id="scramble-rules">
         {caseCount} cases · top Pro algorithm per slot · U / U2 / U′ = 1 · algorithms = displayed
         ETM. The toggle changes the algorithm set, not the scramble.
       </p>

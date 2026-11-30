@@ -68,7 +68,7 @@ export function StateViewer({
         </button>
         <button
           type="button"
-          disabled={!moves.length || position === moves.length}
+          disabled={position === moves.length}
           onClick={() => onPositionChange(moves.length)}
         >
           Final state

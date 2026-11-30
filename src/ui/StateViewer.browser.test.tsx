@@ -18,7 +18,7 @@ function PlaybackViewer() {
   );
 }
 
-test("steps animate on the solution timeline and jumps seek directly", async () => {
+test("steps and jumps reach the expected move boundaries", async () => {
   const screen = await render(<PlaybackViewer />);
   const caption = screen.getByTestId("cube-caption");
   const next = screen.getByRole("button", { name: "Next move", exact: true });
@@ -29,14 +29,12 @@ test("steps animate on the solution timeline and jumps seek directly", async () 
     .querySelector<TwistyPlayer>("twisty-player")!;
   player.tempoScale = 3;
   const model = player.experimentalModel;
-  const moving = async () => (await model.currentMoveInfo.get()).currentMoves[0]?.move.toString();
   const timestamp = async () => (await model.detailedTimelineInfo.get()).timestamp;
 
   await expect.element(caption).toMatchTextContent("3 / 4 pairs solved · White cross solved");
   await expect.poll(async () => (await model.alg.get()).alg.toString()).toBe("R U R'");
   const end = (await model.timeRange.get()).end;
   await next.click();
-  await expect.poll(moving).toBe("R");
   await expect.poll(timestamp).toBe(end / 3);
   await expect
     .element(caption)

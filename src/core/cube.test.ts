@@ -50,17 +50,6 @@ test("real-cube paths replay correctly and carry a source ETM cost", () => {
   }
 });
 
-test("lookup buckets retain all supplied algorithms for a matching case", () => {
-  const entry = catalog.cases.find((entry) => entry.slots.FR !== null)!;
-  const duplicated = createF2LModel(kpuzzle, [entry, entry]);
-  const initial = whiteDownSolved(kpuzzle).applyAlg(entry.setup).applyAlg(entry.slots.FR!.auf);
-  const matches = Iterator.from(duplicated.problem.expand(duplicated.stateFromPattern(initial)))
-    .filter((transition) => transition.action.kind === "case" && transition.action.slot === "FR")
-    .toArray();
-  expect(matches).toHaveLength(2);
-  expect(matches[0]).toEqual(matches[1]);
-});
-
 test("basic mode excludes advanced matches from the shared tables in every yaw", () => {
   const basic = loadF2LModel(kpuzzle, prepared, false);
   const entry = catalog.cases.find((entry) => !entry.basic && entry.slots.FR)!;

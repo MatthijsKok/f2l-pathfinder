@@ -14,7 +14,6 @@ export function App() {
   const engine = useEngine();
   const [advanced, setAdvanced] = useState(true);
   const [selection, setSelection] = useState({
-    scramble: engine.scramble,
     result: engine.result,
     position: 0,
     step: 0 as PlaybackStep,
@@ -22,12 +21,10 @@ export function App() {
   const solved = engine.result?.status === "solved" ? engine.result : null;
   const { groups, moves } = buildPlayback(solved?.actions ?? []);
   const { position, step } =
-    selection.scramble === engine.scramble && selection.result === engine.result
-      ? selection
-      : { position: 0, step: 0 as const };
+    selection.result === engine.result ? selection : { position: 0, step: 0 as const };
 
   function handlePositionChange(position: number, step: PlaybackStep = 0) {
-    setSelection({ scramble: engine.scramble, result: engine.result, position, step });
+    setSelection({ result: engine.result, position, step });
   }
   return (
     <>

@@ -22,7 +22,6 @@ export type SearchResult<Action> =
 interface Node<State, Action> {
   state: State;
   cost: number;
-  serial: number;
   parent?: Node<State, Action>;
   action?: Action;
 }
@@ -74,11 +73,10 @@ export function shortestPath<State, Action>(
   start: State,
   { maxExpanded = Infinity }: SearchOptions = {},
 ): SearchResult<Action> {
-  const queue = new MinHeap<Node<State, Action>>((a, b) => a.cost - b.cost || a.serial - b.serial);
+  const queue = new MinHeap<Node<State, Action>>((a, b) => a.cost - b.cost);
   const best = new Map<string | number, number>([[problem.key(start), 0]]);
-  let serial = 0;
   let expanded = 0;
-  queue.push({ state: start, cost: 0, serial: serial++ });
+  queue.push({ state: start, cost: 0 });
   while (queue.size) {
     const current = queue.pop();
     if (current.cost !== best.get(problem.key(current.state))) continue;
@@ -97,7 +95,6 @@ export function shortestPath<State, Action>(
       queue.push({
         state: next.state,
         cost,
-        serial: serial++,
         parent: current,
         action: next.action,
       });

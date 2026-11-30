@@ -1,5 +1,5 @@
 import { cube3x3x3 } from "cubing/puzzles";
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import { hasWhiteCross, whiteDownSolved } from "./cube.ts";
 import { randomCrossPattern, scrambleForPattern } from "./scramble.ts";
 
@@ -13,24 +13,15 @@ function parity(pieces: number[]): number {
 }
 
 test("constrained random states have legal parity/orientations and fixed cross edges", () => {
-  let seed = 12345;
-  const random = vi.spyOn(Math, "random").mockImplementation(() => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 2 ** 32;
-  });
-  try {
-    for (let trial = 0; trial < 24; trial++) {
-      const { EDGES: edges, CORNERS: corners } = randomCrossPattern(kpuzzle).patternData;
-      for (const pos of [4, 5, 6, 7]) {
-        expect(edges!.pieces[pos]).toBe(pos);
-        expect(edges!.orientation[pos]).toBe(0);
-      }
-      expect(parity(corners!.pieces)).toBe(parity(edges!.pieces));
-      expect(corners!.orientation.reduce((sum, ori) => sum + ori, 0) % 3).toBe(0);
-      expect(edges!.orientation.reduce((sum, ori) => sum + ori, 0) % 2).toBe(0);
+  for (let trial = 0; trial < 24; trial++) {
+    const { EDGES: edges, CORNERS: corners } = randomCrossPattern(kpuzzle).patternData;
+    for (const pos of [4, 5, 6, 7]) {
+      expect(edges!.pieces[pos]).toBe(pos);
+      expect(edges!.orientation[pos]).toBe(0);
     }
-  } finally {
-    random.mockRestore();
+    expect(parity(corners!.pieces)).toBe(parity(edges!.pieces));
+    expect(corners!.orientation.reduce((sum, ori) => sum + ori, 0) % 3).toBe(0);
+    expect(edges!.orientation.reduce((sum, ori) => sum + ori, 0) % 2).toBe(0);
   }
 });
 

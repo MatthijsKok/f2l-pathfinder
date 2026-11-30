@@ -89,11 +89,11 @@ interface PreparedMove {
   frames: number[];
 }
 
-/** Plain JSON: case buckets are indexed by yaw, slot, then corner/edge signature. */
+/** Plain JSON: each yaw, slot and corner/edge signature selects at most one case move. */
 export interface PreparedCatalog {
   uMoves: PreparedMove[];
   caseMoves: PreparedMove[];
-  lookups: Partial<Record<number, number[]>>[][];
+  lookups: Partial<Record<number, number>>[][];
 }
 
 interface Target {
@@ -216,9 +216,7 @@ export function prepareCatalog(kpuzzle: KPuzzle, cases: readonly F2LCase[]): Pre
             `Extracted algorithm does not match source case ${entry.code}/${slot}: ${preference.alg}`,
           );
         }
-        const lookup = lookups[frame]![slotIndex]!;
-        const key = c * 24 + e;
-        (lookup[key] ??= []).push(moveIndex);
+        lookups[frame]![slotIndex]![c * 24 + e] = moveIndex;
       }
     }
   }
@@ -250,11 +248,11 @@ export function loadF2LModel(kpuzzle: KPuzzle, catalog: PreparedCatalog, advance
     for (let slot = 0; slot < SLOTS.length; slot++) {
       const { cornerIndex, edgeIndex } = targets[state.frame]![slot]!;
       const signature = state.corners[cornerIndex]! * 24 + state.edges[edgeIndex]!;
-      for (const index of lookups[state.frame]![slot]![signature] ?? []) {
-        const move = caseMoves[index]!;
-        if (!advanced && move.action.kind === "case" && move.action.advanced) continue;
-        yield { state: apply(state, move), action: move.action, cost: move.action.cost };
-      }
+      const index = lookups[state.frame]![slot]![signature];
+      if (index === undefined) continue;
+      const move = caseMoves[index]!;
+      if (!advanced && move.action.kind === "case" && move.action.advanced) continue;
+      yield { state: apply(state, move), action: move.action, cost: move.action.cost };
     }
   }
   const problem: SearchProblem<CubeState, F2LAction> = { key, isGoal, expand };

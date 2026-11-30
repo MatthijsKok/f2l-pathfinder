@@ -32,9 +32,9 @@ The app generates a random cross-solved scramble on startup. Click **New scrambl
 ### Core architecture
 
 - **`src/core/search.ts`** — generic uniform-cost / Dijkstra shortest-path engine. It accepts a state key, goal predicate, and costed transitions. It knows nothing about CFOP, case numbers, or SpeedCube Quest.
-- **`src/core/cube.ts`** — cubing.js adapter that compiles an arbitrary supplied `F2LCase[]` into transformations and corner/edge preconditions. The bundled case set is compiled **offline**; the solver loads the resulting tables rather than compiling on the first Calculate click. Matching is still repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames during preparation.
+- **`src/core/cube.ts`** — cubing.js adapter that compiles a supplied `F2LCase[]` into transformations and corner/edge preconditions. The bundled case set is compiled **offline**; the solver loads the resulting tables rather than compiling on the first Calculate click. Matching is still repeated at every reached state. Algorithms are checked against the source setup in all four yaw frames during preparation.
 - **`src/core/scramble.ts`** — generates a legal random cubie state with the D-cross fixed, respecting corner twist, edge flip, and permutation parity. cubing.js solves it in its own search worker; the inverse is the scramble. A unit test replays the scramble against the target cubies and checks the white cross.
-- **`src/engine/solve.ts`** — runs Calculate best path on the main thread, reusing the prepared model for each algorithm set.
+- **`src/engine/solve.ts`** — runs Calculate best path on the main thread, loading the selected model from the prepared index on each solve.
 - **`src/ui/use-engine.ts`** — connects scramble generation and local search to React state. The controls are disabled while either operation is busy.
 - **`src/ui/App.tsx`** — connects the engine to the scramble, state-viewer, and solution-path panels, owning the shared configuration and playback selection.
 - **`src/ui/playback.ts`** — groups the space-separated moves of prepared actions and tracks their playback offsets. Catalog preparation expands notation without simplifying it, so each token is one literal turn.
@@ -45,7 +45,7 @@ The cube search state tracks the eight F2L pieces plus yaw. Last-layer differenc
 
 The engine explores the graph of reached states rather than evaluating only the four starting cases or greedily picking the cheapest first insertion. Cycles and more expensive duplicate arrivals are pruned. A returned `solved` result is optimal under these rules. `unreachable` means the graph was exhausted; `limit` means optimality has **not** been established. The UI search stops after 750,000 expansions if it has not established an optimal path.
 
-To supply another case set:
+To supply another case set, use at most one algorithm per yaw, slot, and corner/edge signature:
 
 ```ts
 const model = createF2LModel(kpuzzle, myCases);
@@ -56,9 +56,9 @@ Only the cube adapter knows case geometry. The generic search engine can also be
 
 ## Stable algorithm snapshot
 
-**`src/data/f2l.json`** is the source snapshot. **`src/data/f2l.prepared.json`** is its generated search index: literal actions, cubie coordinate maps, yaw changes, and lists of applicable actions keyed by yaw, slot, and corner/edge position and orientation. Both modes share this index; basic mode skips advanced actions. It contains no scramble-specific solutions. The app never scrapes SpeedCube Quest at startup or during a solve.
+**`src/data/f2l.json`** is the source snapshot. **`src/data/f2l.prepared.json`** is its generated search index: literal actions, cubie coordinate maps, yaw changes, and the applicable case move keyed by yaw, slot, and corner/edge position and orientation. Both modes share this index; basic mode skips advanced actions. It contains no scramble-specific solutions. The app never scrapes SpeedCube Quest at startup or during a solve.
 
-`pnpm data:prepare` regenerates the index locally without a browser or network access. Normal builds and refreshes of the main snapshot also regenerate it. The snapshot test independently recompiles the index and checks it against the saved file.
+Builds use the checked-in index. Refreshing the main snapshot regenerates it automatically; after editing the snapshot by hand, run `pnpm data:prepare`. The snapshot test independently recompiles the index and checks it against the saved file.
 
 The snapshot stores case codes, canonical setups, basic/advanced flags, per-case source dates from the FR page, and the first **rendered Pro usage row** for FR and BR, with each algorithm's literal moves, displayed ETM, AUF, usage count, and source link. The source's default reduction folding is retained. FL/BL are mirrored from FR/BR because the default ranking pools mirror-slot usage.
 
@@ -112,7 +112,7 @@ React Compiler is enabled for the app and browser component tests, with recovera
 Rely on compiler memoization for derived values and event handlers.
 Oxlint enforces hook order and dependencies alongside React correctness rules.
 
-Tests are co-located with the code they exercise. Vitest runs `*.test.ts` in Node and `*.browser.test.tsx` in Chromium using [Vitest Browser Mode and `vitest-browser-react`](https://vitest.dev/guide/browser/component-testing). Component tests use real interactions, not mocked React hooks or HTML-string assertions. Playwright E2E tests remain in `tests/e2e/`; `pnpm build` type-checks all tests as well as the app.
+Tests are co-located with the code they exercise. Vitest runs `*.test.ts` in Node and `*.browser.test.tsx` in Chromium using [Vitest Browser Mode and `vitest-browser-react`](https://vitest.dev/guide/browser/component-testing). Component tests use real interactions, not mocked React hooks or HTML-string assertions. Playwright E2E tests remain in `tests/e2e/`; `pnpm check` type-checks all tests as well as the app.
 
 The tests cover dynamic state-dependent costs, U alignment, restricted sets, cycles/duplicate states, the expansion limit, literal ETM, actual cubing.js replay, catalog validation, constrained-state legality, and executable scrambles. App component tests mock the scramble generator and exercise the real solver and playback UI. The production-build test generates a real scramble using cubing.js's search worker.
 
